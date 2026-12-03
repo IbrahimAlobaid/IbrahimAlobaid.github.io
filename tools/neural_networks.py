@@ -8,7 +8,7 @@ from neural_figures import frames, player, svg
 
 from latex2mathml.converter import convert
 
-from articles import Article, PERSON, ROOT, SITE, UI, breadcrumb_ld, esc, fmt_date, footer, head, make_md, nav, text_of
+from articles import Article, PERSON, ROOT, SITE, UI, breadcrumb_ld, esc, fmt_date, footer, head, make_md, nav, series_card, text_of
 
 SLUG = "neural-networks"
 ASSETS = "/articles/assets/neural-networks"
@@ -105,14 +105,11 @@ def article(lang, series=SLUG):
     return Article({"category": c["topic"]}, lang, series, 0, c["title"], c["dek"], c["topic"], DATE, bigram.COVER if series == bigram.SLUG else COVER)
 
 
-def teaser(art):
+def teaser(art, heading="h3"):
     c = series_text(art.lang, art.slug)
     image = bigram.ASSETS + "/pairs.svg" if art.slug == bigram.SLUG else ASSETS + "/network.svg"
-    return f'''<a class="nn-teaser" href="{art.path}">
-      <img src="{image}" width="640" height="336" alt="" loading="lazy">
-      <div><p class="caps gold">{c["topic"]} · {c["format"]}</p><h3>{art.title}</h3><p>{c["card"]}</p></div>
-      <span class="nn-teaser__link">{UI[art.lang]["seriesHub"]}</span></a>'''
-
+    cover = f'<img src="{image}" width="640" height="336" alt="" loading="lazy">'
+    return series_card(art.lang, art.path, art.title, f'{c["topic"]} · {c["format"]}', c["card"], cover, heading)
 
 
 def number(n, lang):

@@ -1,4 +1,16 @@
 (() => {
+  const directory = document.querySelector("[data-voice-hub]");
+  if (directory) {
+    // Bookmarks shared before the Voice AI roadmap moved to its own series page.
+    const followOldRoadmap = () => {
+      if (/^#(?:roadmap|level-\d+|series-title|gt-title)$/.test(location.hash)) {
+        location.replace(directory.dataset.voiceHub + location.hash);
+      }
+    };
+    followOldRoadmap();
+    window.addEventListener("hashchange", followOldRoadmap);
+  }
+
   const prose = document.querySelector(".prose");
 
   /* ---------------- Reading progress ---------------- */

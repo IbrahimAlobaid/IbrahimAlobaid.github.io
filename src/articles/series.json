@@ -13,6 +13,10 @@
     "en": "A complete 16-part engineering guide to voice AI agents: digital audio, speech-to-text, text-to-speech, LLM conversation state, real-time transport, turn detection, interruptions, latency, tools and RAG, security, evaluation and a production capstone.",
     "ar": "دليل هندسي متكامل من ١٦ مقالة لبناء الوكلاء الصوتيين: الصوت الرقمي، وتحويل الكلام إلى نص وبالعكس، وحالة المحادثة، والنقل الفوري، وكشف نهاية الدور، والمقاطعة، وزمن الاستجابة، والأدوات وRAG، والأمان، والتقييم، ومشروع ختامي جاهز للإنتاج."
   },
+  "card": {
+    "en": "Build a voice agent in 16 articles, from processing the first audio frame to managing interruptions, measuring latency and running the system in production.",
+    "ar": "ابنِ وكيلًا صوتيًا عبر ١٦ مقالة، من معالجة أول مقطع صوتي إلى إدارة المقاطعات وقياس زمن الاستجابة وتشغيل النظام في الإنتاج."
+  },
   "audience": {
     "en": "Students, Python developers and AI engineers moving into voice-agent engineering.",
     "ar": "الطلاب ومطورو Python ومهندسو الذكاء الاصطناعي الراغبون في دخول هندسة الوكلاء الصوتيين."

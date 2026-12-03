@@ -17,7 +17,7 @@
 
 ## Articles (English / العربية)
 ### Voice AI Engineering — the complete 16-part guide
-- [Series hub](https://ibrahim-dev.me/articles/) · [صفحة السلسلة](https://ibrahim-dev.me/ar/articles/)
+- [Series hub](https://ibrahim-dev.me/articles/voice-ai-engineering/) · [صفحة السلسلة](https://ibrahim-dev.me/ar/articles/voice-ai-engineering/)
 - [Voice AI glossary](https://ibrahim-dev.me/articles/glossary/) · [مصطلحات الوكلاء الصوتيين](https://ibrahim-dev.me/ar/articles/glossary/)
 - [01 · What Is a Voice AI Agent? From Speech to Natural Conversation](https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/) · [ما هو الوكيل الصوتي الذكي؟ من الكلام إلى المحادثة الطبيعية](https://ibrahim-dev.me/ar/articles/what-is-a-voice-ai-agent/)
 - [02 · Digital Audio for Developers: The Foundation of Every Voice AI Agent](https://ibrahim-dev.me/articles/digital-audio-for-developers/) · [الصوت الرقمي للمطورين: الأساس الذي يقوم عليه كل Voice AI Agent](https://ibrahim-dev.me/ar/articles/digital-audio-for-developers/)

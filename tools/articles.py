@@ -2,7 +2,8 @@
 Article pipeline: Obsidian Markdown series → bilingual, SEO-complete static pages.
 
 Called from tools/build.py. Produces:
-  /articles/index.html, /ar/articles/index.html                (series hub + roadmap)
+  /articles/index.html, /ar/articles/index.html                (series directory)
+  /articles/voice-ai-engineering/, /ar/articles/voice-ai-engineering/ (Voice AI hub + roadmap)
   /articles/<slug>/index.html, /ar/articles/<slug>/index.html  (articles)
   /articles/feed.xml, /ar/articles/feed.xml                    (RSS)
   /articles/assets/<series>/*.webp|jpg                         (optimized images)
@@ -278,7 +279,7 @@ def link_for(stem: str, lang: str, series: dict) -> str:
                 name += ".zip"
         return f"/articles/code/{series['slug']}/{name}"
     if stem.startswith("00-"):
-        return ("/ar" if lang == "ar" else "") + "/articles/#roadmap"
+        return voice_hub_path(series, lang) + "#roadmap"
     for a in series["articles"]:
         for lg, f in a["files"].items():
             if Path(f).stem == stem:
@@ -628,7 +629,8 @@ PERSON = {"@type": "Person", "@id": f"{SITE}/#person", "name": "Ibrahim Alobaid"
 def series_ld(series: dict, lang: str) -> dict:
     return {
         "@type": "CreativeWorkSeries",
-        "@id": f"{SITE}/articles/#{series['slug']}",
+        "@id": SITE + voice_hub_path(series, lang) + "#series",
+        "url": SITE + voice_hub_path(series, lang),
         "name": series["name"][lang],
         "description": series["description"][lang],
         "author": {"@id": f"{SITE}/#person"},
@@ -746,7 +748,7 @@ def article_page(art: Article, other: Article, series: dict, published: list[Art
         <div class="post-hero__pattern pattern" aria-hidden="true"></div>
         <div class="wrap post-hero__inner">
           <nav class="crumbs" aria-label="{t['breadcrumb']}">
-            <ol><li><a href="{p}/">{t['home']}</a></li><li><a href="{p}/articles/">{t['articles']}</a></li><li><a href="{p}/articles/#roadmap">{esc(series['short'][lang])}</a></li></ol>
+            <ol><li><a href="{p}/">{t['home']}</a></li><li><a href="{p}/articles/">{t['articles']}</a></li><li><a href="{voice_hub_path(series, lang)}#roadmap">{esc(series['short'][lang])}</a></li></ol>
           </nav>
           <p class="post-hero__series caps"><span>{esc(series['short'][lang])}</span><span class="dot" aria-hidden="true"></span><span>{t['articleOf'].format(n=f'{art.n:02d}', total=total)}</span></p>
           <h1 class="post-hero__title">{esc(art.title)}</h1>
@@ -855,48 +857,33 @@ def acard(a: "Article", series: dict, sizes: dict, t: dict, total: int) -> str:
         </article>"""
 
 
-def index_page(series: dict, lang: str, published: list[Article], sizes: dict, n_terms: int, guides: list[Article], guide_card: str) -> str:
+def series_card(lang, path, title, meta, description, cover, heading="h2"):
+    return f'''<a class="nn-teaser" href="{esc(path)}">
+      {cover}
+      <div><p class="caps gold">{esc(meta)}</p><{heading} class="nn-teaser__title">{esc(title)}</{heading}><p>{esc(description)}</p></div>
+      <span class="nn-teaser__link">{UI[lang]["seriesHub"]}</span></a>'''
+
+
+def voice_hub_path(series, lang):
+    return ("/ar" if lang == "ar" else "") + f"/articles/{series['slug']}/"
+
+
+def collection_list(items):
+    return {"@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": title, "url": SITE + path}
+                                for i, (title, path) in enumerate(items, 1)]}
+
+
+def index_page(series, lang, guides, cards):
     t = UI[lang]
     p = "/ar" if lang == "ar" else ""
     alt = "/articles/" if lang == "ar" else "/ar/articles/"
     path = f"{p}/articles/"
-    total = len(series["roadmap"])
-    by_n = {a.n: a for a in published}
-    groups = ""
-    for lvl, names in series["levels"].items():
-        nums = [r["n"] for r in series["roadmap"] if str(r["level"]) == lvl]
-        cards = "".join(acard(by_n[n], series, sizes, t, total) for n in nums if n in by_n)
-        if not cards:
-            continue
-        rng = f"{min(nums):02d}–{max(nums):02d}"
-        groups += f"""
-      <section class="level-group" aria-labelledby="level-{lvl}">
-        <header class="level-group__head">
-          <span class="level-group__n">{lvl}</span>
-          <h2 id="level-{lvl}" class="level-group__title">{esc(names[lang])}</h2>
-          <span class="level-group__range caps">{rng}</span>
-        </header>
-        <div class="acards">{cards}</div>
-      </section>"""
-    first = published[0]
     desc = t["indexLede"]
-    status = series_status(t, len(published), total)
-    item_list = {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "@id": SITE + path + "#page",
-        "url": SITE + path,
-        "name": t["articles"],
-        "description": desc,
-        "inLanguage": lang,
-        "author": PERSON,
-        "hasPart": series_ld(series, lang),
-        "mainEntity": {
-            "@type": "ItemList",
-            "numberOfItems": len(published) + len(guides),
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": a.url, "name": a.title} for i, a in enumerate([*guides, *published])],
-        },
-    }
+    items = [(a.title, a.path) for a in guides] + [(series["name"][lang], voice_hub_path(series, lang))]
+    item_list = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + path + "#page",
+                 "url": SITE + path, "name": t["articles"], "description": desc, "inLanguage": lang,
+                 "author": PERSON, "mainEntity": collection_list(items)}
     crumbs = [(t["home"], f"{p}/"), (t["articles"], path)]
     title = (
         "مقالات إبراهيم العبيد | نماذج اللغة والشبكات العصبونية والوكلاء الصوتيون"
@@ -920,22 +907,60 @@ def index_page(series: dict, lang: str, published: list[Article], sizes: dict, n
       </div>
     </header>
 
-    <div class="wrap">{guide_card}</div>
-    <section class="wrap series-feature" aria-labelledby="series-title">
-      <a class="series-feature__img" href="{first.path}">{img_tag(series, series['cover'], series['name'][lang], sizes, eager=True, sizes_attr="(max-width: 920px) 100vw, 640px")}</a>
-      <div class="series-feature__body">
-        <p class="caps gold">{t['series']} · {status}</p>
-        <h2 id="series-title" class="series-feature__title">{esc(series['name'][lang])}</h2>
-        <p class="series-feature__desc">{esc(series['description'][lang])}</p>
-        <p class="series-feature__aud"><span class="caps">{t['audience']}</span>{esc(series['audience'][lang])}</p>
-        <div class="series-feature__progress" role="img" aria-label="{status}"><span style="width:{len(published) / total * 100:.1f}%"></span></div>
-        <div class="series-feature__cta">
-          <a class="btn btn--solid" href="{first.path}"><span>{t['start']}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="{p}/articles/glossary/"><span>{t['browseGlossary']}</span></a>
-        </div>
-      </div>
-    </section>
+    <div class="wrap series-directory" data-voice-hub="{voice_hub_path(series, lang)}">{cards}</div>
+  </main>"""
+    return page + footer(lang)
 
+
+def voice_hub_page(series, lang, published, sizes, n_terms):
+    t = UI[lang]
+    p = "/ar" if lang == "ar" else ""
+    path = voice_hub_path(series, lang)
+    alt = voice_hub_path(series, "en" if lang == "ar" else "ar")
+    total = len(series["roadmap"])
+    by_n = {a.n: a for a in published}
+    groups = ""
+    for lvl, names in series["levels"].items():
+        nums = [r["n"] for r in series["roadmap"] if str(r["level"]) == lvl]
+        cards = "".join(acard(by_n[n], series, sizes, t, total) for n in nums if n in by_n)
+        if not cards:
+            continue
+        rng = f"{min(nums):02d}–{max(nums):02d}"
+        groups += f"""
+      <section class="level-group" aria-labelledby="level-{lvl}">
+        <header class="level-group__head">
+          <span class="level-group__n">{lvl}</span>
+          <h2 id="level-{lvl}" class="level-group__title">{esc(names[lang])}</h2>
+          <span class="level-group__range caps">{rng}</span>
+        </header>
+        <div class="acards">{cards}</div>
+      </section>"""
+    first = published[0]
+    status = series_status(t, len(published), total)
+    name = series["name"][lang]
+    title, _, subtitle = name.partition(" — ")
+    crumbs = [(t["home"], f"{p}/"), (t["articles"], f"{p}/articles/"), (name, path)]
+    structured = {"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE + path,
+                  "name": name, "inLanguage": lang, "about": series_ld(series, lang),
+                  "mainEntity": collection_list([(a.title, a.path) for a in published])}
+    page = head(lang=lang, title=name + " | " + ("إبراهيم العبيد" if lang == "ar" else PERSON["name"]), description=series["description"][lang],
+                path=path, alt_path=alt, image=f"/articles/assets/{series['slug']}/{Path(series['cover']).stem}-og.jpg",
+                image_alt=name, og_type="website", jsonld=[structured, breadcrumb_ld(crumbs)],
+                feed=f"{p}/articles/feed.xml", local_stylesheet="/articles/assets/neural-networks/article.css")
+    page += nav(lang, alt)
+    page += f"""
+  <main id="main" class="nn-reader">
+    <header class="nn-hero" id="top"><div class="wrap">
+      <nav class="crumbs" aria-label="{t['breadcrumb']}"><ol><li><a href="{p}/">{t['home']}</a></li>
+        <li><a href="{p}/articles/">{t['articles']}</a></li><li aria-current="page">{esc(series['short'][lang])}</li></ol></nav>
+      <div class="nn-hero__grid"><div><p class="caps gold nn-kicker">{status}</p>
+        <h1 class="post-hero__title" id="series-title">{esc(title)} <em>{esc(subtitle)}</em></h1>
+        <p class="post-hero__dek">{esc(series['description'][lang])}</p>
+        <p class="voice-audience"><span class="caps">{t['audience']}</span>{esc(series['audience'][lang])}</p>
+        <div class="nn-actions"><a class="btn btn--solid" href="{first.path}">{t['start']}</a>
+        <a class="link-u" href="#roadmap">{t['roadmap']}</a><a class="link-u" href="{p}/articles/glossary/">{t['browseGlossary']}</a></div></div>
+        <div class="voice-cover">{img_tag(series, series['cover'], "", sizes, eager=True, sizes_attr="(max-width: 920px) 100vw, 640px")}</div>
+      </div></div></header>
     <div class="wrap levels" id="roadmap">{groups}
     </div>
 
@@ -1022,7 +1047,6 @@ def glossary_page(series: dict, lang: str, published: list[Article], terms: list
 # --------------------------------------------------------------------------- home cards + feed
 def home_cards(series: dict, lang: str, published: list[Article], sizes: dict) -> str:
     t = UI[lang]
-    p = "/ar" if lang == "ar" else ""
     total = len(series["roadmap"])
     rows = "".join(
         f'<li><a href="{a.path}"><span class="wl__n">{a.n:02d}</span><span class="wl__t">{esc(a.title)}</span>'
@@ -1030,7 +1054,7 @@ def home_cards(series: dict, lang: str, published: list[Article], sizes: dict) -
         for a in published[:5]
     )
     return f"""<div class="writing">
-          <a class="writing__feature reveal" href="{p}/articles/">
+          <a class="writing__feature reveal" href="{voice_hub_path(series, lang)}">
             <div class="writing__img">{img_tag(series, series['cover'], series['name'][lang], sizes, sizes_attr="(max-width: 920px) 100vw, 560px")}</div>
             <div class="writing__body">
               <p class="caps gold">{t['series']} · {series_status(t, len(published), total)}</p>
@@ -1142,13 +1166,21 @@ def build() -> dict:
                 neural_networks.build_part(part, alternate, guide, parts)
             guides.append(guide)
             chapters.extend(parts)
-        (base / "index.html").write_text(index_page(series, lang, published[lang], sizes, len(terms), guides, guide_cards[lang]), encoding="utf-8")
+        cover = img_tag(series, series["cover"], "", sizes, sizes_attr="(max-width: 700px) 90vw, 250px")
+        status = series_status(UI[lang], len(published[lang]), len(series["roadmap"]))
+        voice_card = series_card(lang, voice_hub_path(series, lang), series["name"][lang], status, series["card"][lang], cover)
+        cards = "".join(neural_networks.teaser(guide, "h2") for guide in guides) + voice_card
+        (base / "index.html").write_text(index_page(series, lang, guides, cards), encoding="utf-8")
+        hub = base / series["slug"]
+        hub.mkdir(exist_ok=True)
+        (hub / "index.html").write_text(voice_hub_page(series, lang, published[lang], sizes, len(terms)), encoding="utf-8")
         (base / "feed.xml").write_text(feed(series, lang, [*published[lang], *chapters]), encoding="utf-8")
         (base / "glossary").mkdir(exist_ok=True)
         (base / "glossary" / "index.html").write_text(glossary_page(series, lang, published[lang], terms), encoding="utf-8")
 
     cover_og = f"/articles/assets/{series['slug']}/{Path(series['cover']).stem}-og.jpg"
     pages = [("/articles/", "/ar/articles/", cover_og), ("/articles/glossary/", "/ar/articles/glossary/", cover_og)]
+    pages.append((voice_hub_path(series, "en"), voice_hub_path(series, "ar"), cover_og))
     pages += [
         (a.path, by_slug["ar"][a.slug].path, f"/articles/assets/{series['slug']}/{Path(a.cover).stem}-og.jpg")
         for a in published["en"]
@@ -1163,5 +1195,6 @@ def build() -> dict:
         "urls": [SITE + x for pair in pages for x in pair[:2]],
         "home_cards": {lang: guide_cards[lang] + home_cards(series, lang, published[lang], sizes) for lang in ("en", "ar")},
         "collections": list(collections.values()),
+        "voice_hubs": (voice_hub_path(series, "en"), voice_hub_path(series, "ar")),
         "llms": [(a.title, a.url, by_slug["ar"][a.slug].title, by_slug["ar"][a.slug].url) for a in published["en"]],
     }

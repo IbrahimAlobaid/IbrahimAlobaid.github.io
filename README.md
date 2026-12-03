@@ -33,7 +33,8 @@ git add -A && git commit -m "Update site" && git push
 Source Markdown lives in `Voice-Agent-Series/` (Obsidian format: callouts, `[[wikilinks]]`, `![[images]]`,
 Mermaid, `$$math$$`, footnotes). The build turns it into:
 
-- `/articles/` and `/ar/articles/` — series hub, article cards, 16-part roadmap
+- `/articles/` and `/ar/articles/` — directory of the three series
+- `/articles/voice-ai-engineering/` and `/ar/articles/voice-ai-engineering/` — Voice AI series hub and 16-part roadmap
 - `/articles/<slug>/` and `/ar/articles/<slug>/` — article pages with TOC, reading progress, copyable code,
   pre-rendered SVG diagrams (no client-side Mermaid), MathML formulas, lab downloads, Q&A, author box, prev/next
 - `/articles/feed.xml`, `/ar/articles/feed.xml` — RSS

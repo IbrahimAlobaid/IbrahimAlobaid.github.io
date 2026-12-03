@@ -184,7 +184,7 @@ def main() -> None:
     lines = [
         "## Articles (English / العربية)",
         "### Voice AI Engineering — the complete 16-part guide",
-        f"- [Series hub]({SITE}/articles/) · [صفحة السلسلة]({SITE}/ar/articles/)",
+        f"- [Series hub]({SITE}{info['voice_hubs'][0]}) · [صفحة السلسلة]({SITE}{info['voice_hubs'][1]})",
         f"- [Voice AI glossary]({SITE}/articles/glossary/) · [مصطلحات الوكلاء الصوتيين]({SITE}/ar/articles/glossary/)",
     ]
     for i, (t_en, u_en, t_ar, u_ar) in enumerate(info["llms"], 1):
