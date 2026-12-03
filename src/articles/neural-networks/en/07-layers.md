@@ -2,6 +2,28 @@
 
 Work out shapes and parameter counts, then see how two hidden units can represent XOR.
 
+<h2 id="worked-example">Two units measure a deviation from opposite sides</h2>
+
+A workshop wants pieces five centimetres long. A three-centimetre piece and a seven-centimetre piece miss the target by the same amount. A signed difference alone gives minus two for the first and plus two for the second. How can two simple signals measure the size of the error?
+
+@photo A beam crosses several separated stencil plates on an optical bench before reaching a screen. | Each stage shapes what reaches the next. In the numerical example two units separate excess from shortfall before the output adds their signals.
+
+Send the same length to two units. The first returns \(\max(0,x-5)\), keeping only excess. The second returns \(\max(0,5-x)\), keeping only shortfall. The operation that keeps a positive input and returns zero below it is called ReLU. Adding the outputs gives \(|x-5|\). Predict which unit will light up before you advance each frame.
+
+@example-motion
+
+```python
+def deviation(length):
+    excess = max(0, length - 5)
+    shortfall = max(0, 5 - length)
+    return excess, shortfall, excess + shortfall
+
+for length in (3, 5, 7):
+    print(length, deviation(length))
+```
+
+At length five both units are silent. If you added the two signed differences before removing their negative parts, they would cancel at every length. The ordering of the operations is what makes the little network useful.
+
 ## Give several neurons the same input
 
 The neuron you tested computes one output. Give four neurons the same example, each with its own weights and bias, and you get four numbers. These form the output of a **layer**. To write the calculation compactly, use \(j\) for the neuron, \(i\) for the input, and \(m\) for the number of inputs.

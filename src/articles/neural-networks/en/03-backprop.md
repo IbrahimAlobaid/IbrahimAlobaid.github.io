@@ -2,6 +2,29 @@
 
 Trace a gradient through sums and products, then combine two losses that share one weight.
 
+<h2 id="worked-example">One dial, two contributions</h2>
+
+One dial controls two filling lines. Each tick produces two units on the first line and three on the second. At four ticks they produce eight and twelve, for a total of twenty. To understand the backward pass, keep the machine as it is and change the question from “What came out?” to “How much would the dial change it?”
+
+@photo Two illuminated glass routes join a brass adjusting dial to a single lamp. | Trace both paths from the lamp back to the dial. Each branch carries part of the total sensitivity to their shared input.
+
+Write \(a=2w\), \(b=3w\) and \(y=a+b\). One extra unit on either branch adds one unit to the total. On the way back, multiply that sensitivity by the branch slope. Two comes back along the first branch and three along the second. They meet at \(w\), giving a slope of five. The local prediction is exact even for a larger change here because the relationships are linear.
+
+@example-motion
+
+```python
+def output(dial):
+    first = 2 * dial
+    second = 3 * dial
+    return first + second
+
+before, step = 4.0, 0.1
+change = output(before + step) - output(before)
+print(round(change, 3), round(change / step, 3))  # 0.5, 5.0
+```
+
+Try disabling the second branch by setting its multiplier to zero. The numerical measurement then gives a slope of two. A larger network follows the same rule, with each path carrying the product of its local slopes.
+
 ## Extend the calculation by one step
 
 We left off at \(e=ab=-6\) and \(d=e+c=4\). Multiply the result by a new number \(f=-2\). Here \(f\) stands for a **number**. Call the final output \(L\). Read these expressions from left to right to reconstruct the graph you'll see in the lab.

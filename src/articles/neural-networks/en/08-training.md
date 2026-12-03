@@ -2,6 +2,29 @@
 
 Train the network on four examples and distinguish a correct gradient from better predictions on unseen data.
 
+<h2 id="worked-example">When should you stop adjusting the scale?</h2>
+
+Imagine learning a scale factor on one instrument and transferring it to another. On the training instrument, readings one and two should map to two and four. On a reserved second instrument they map to 1.5 and three. This deliberate discrepancy lets us see when the model begins to specialize in the first instrument.
+
+@photo Two separate targets, with pins close to the centre of one and spread farther from the other, beside an adjustment dial. | Adjust on one board and measure on another. Pins approaching the training bullseye tell us only part of the story about a new instrument.
+
+Use \(\hat y=wx\) and start at \(w=0\). Training uses mean squared error on the first instrument’s two readings only. A learning rate of 0.1 moves the weight to one, then 1.5, then 1.75. Before playing the animation, guess which weight best serves the second instrument. Gold shows training loss and green shows validation loss.
+
+@example-motion
+
+```python
+def mse(weight, targets):
+    return sum((weight*x - y)**2 for x, y in zip((1, 2), targets)) / 2
+
+weight = 0.0
+for step in range(4):
+    print(step, weight, mse(weight, (2, 4)), mse(weight, (1.5, 3)))
+    gradient = sum(x * (weight*x - y) for x, y in zip((1, 2), (2, 4)))
+    weight -= 0.1 * gradient
+```
+
+Among these steps, 1.5 is the best validation weight. Training loss keeps falling after that while validation loss rises. A real evaluation needs many more readings and instruments. The tiny example isolates the reason for separating updates from the choice of stopping point.
+
 ## Give each prediction a target
 
 In section 7 you saw how the network turns three measurements into a single number. Now we need a way to decide whether a prediction has improved. We have four examples, each with a target of \(1\) or \(-1\). Write \(y_i\) for the target of example \(i\) and \(\hat y_i\) for its prediction.

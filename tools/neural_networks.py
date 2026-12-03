@@ -1,9 +1,12 @@
 """Render the bilingual neural networks series using the site's reading layout."""
 from functools import lru_cache
+from html import unescape
+import json
 import re
 
 import character_bigram as bigram
 
+from neural_examples import example_frames
 from neural_figures import frames, player, svg
 
 from latex2mathml.converter import convert
@@ -20,9 +23,9 @@ TEXT = {
         "title": "كيف تتعلّم الشبكات العصبونية؟", "opening": "كيف تتعلّم", "subject": "الشبكات العصبونية؟",
         "topic": "التعلّم العميق", "format": "سلسلة من ثمانية أجزاء", "author": "إبراهيم العبيد",
         "dek": "غيّر وزنًا واحدًا. كيف تعرف إن كان تنبّؤ الشبكة سيتحسّن؟ تتبّع أثره من ميل منحنى إلى تدرّج الخسارة، ثم درّب شبكة من ٤١ معاملًا بيدك.",
-        "card": "من ميل منحنى إلى شبكة تتعلّم بأربعة أمثلة، مع رسوم متحركة ومختبرات بايثون في كل جزء.",
+        "card": "من ميل طريق جبلي إلى شبكة تتعلّم بأربعة أمثلة. في كل جزء شرح مصوّر وتسجيل صوتي وتجارب ببايثون.",
         "read": "ابدأ بالجزء الأول", "download": "حمّل ملف بايثون", "sections": "الأقسام الثمانية",
-        "scope": "٨ مقالات · ١٦ تجربة تفاعلية",
+        "scope": "٨ مقالات مصوّرة · ٢٤ تجربة تفاعلية",
         "diagram": "مسار الإشارة في الشبكة", "forward": "التمرير الأمامي", "backward": "الانتشار العكسي",
         "forward_note": "تصل قيم المدخلات عبر طبقتين مخفيتين إلى التنبّؤ.", "backward_note": "يعود أثر الخسارة من الخرج لحساب حساسية كل وزن.",
         "section": "القسم", "experiment": "تجربة تفاعلية", "nojs": "يمكنك تنفيذ هذه التجربة باستخدام ملف بايثون المرافق.",
@@ -31,9 +34,9 @@ TEXT = {
         "title": "How do neural networks learn?", "opening": "How do", "subject": "neural networks learn?",
         "topic": "Deep learning", "format": "Eight-part series", "author": "Ibrahim Alobaid",
         "dek": "Change a single weight. How can you tell whether the prediction will improve? Follow its effect from the slope of a curve to the gradient of a loss, then train all 41 parameters yourself.",
-        "card": "Trace a slope all the way to a network that learns from four examples, with animated explanations and runnable Python in every part.",
+        "card": "From the slope of a hillside to a network that learns from four examples. Each chapter includes an illustrated walkthrough, audio and runnable Python.",
         "read": "Start with part one", "download": "Download the Python lab", "sections": "The eight sections",
-        "scope": "8 articles · 16 interactive experiments",
+        "scope": "8 illustrated articles · 24 interactive experiments",
         "diagram": "Signal path through the network", "forward": "Forward pass", "backward": "Backward pass",
         "forward_note": "Inputs travel through two hidden layers to produce a prediction.", "backward_note": "The loss gradient travels back from the output to each weight.",
         "section": "Section", "experiment": "Interactive experiment", "nojs": "Explore the same calculation in the companion Python file.",
@@ -71,6 +74,38 @@ def illustrations(series, slug, lang):
     return (bigram.frames if series == bigram.SLUG else frames)(slug, lang)
 
 
+def scene_image(key, alt="", thumbnail=False):
+    base = f"{ASSETS}/illustrations/{key}"
+    sizes = "(max-width: 740px) 90vw, 340px" if thumbnail else "(max-width: 780px) 92vw, 740px"
+    return (f'<img src="{base}-600.webp" srcset="{base}-600.webp 600w, {base}-1200.webp 1200w" '
+            f'sizes="{sizes}" width="1200" height="800" loading="lazy" decoding="async" alt="{esc(alt)}">')
+
+
+@lru_cache(maxsize=1)
+def narrations():
+    return json.loads((ROOT / "src/articles/neural-networks/narration.json").read_text("utf-8"))
+
+
+def listening_panel(key, lang):
+    ar = lang == "ar"
+    other = "en" if ar else "ar"
+    tracks = narrations()[key]
+
+    def track(locale):
+        item = tracks[locale]
+        url = f"{ASSETS}/audio/{key}-{locale}.mp3"
+        transcript = "".join(f'<p>{esc(p)}</p>' for p in item["text"].split("\n\n"))
+        label = "الشرح بالعربية" if locale == "ar" else "English explanation"
+        seconds = item["seconds"]
+        return f'''<div class="nn-track" lang="{locale}" dir="{'rtl' if locale == 'ar' else 'ltr'}">
+          <p class="nn-track__label">{label} <bdi>{seconds//60}:{seconds%60:02d}</bdi></p>
+          <audio controls preload="{'metadata' if locale == lang else 'none'}" aria-label="{label}" src="{url}"><a href="{url}">{label}</a></audio>
+          <details class="nn-transcript"><summary>{'نص التسجيل' if locale == 'ar' else 'Read transcript'}</summary>{transcript}</details></div>'''
+    return f'''<section class="nn-listen" id="listen" aria-label="{'الشرح الصوتي' if ar else 'Audio explanation'}">
+      <p class="caps gold">{'شرح صوتي · صوت مولّد' if ar else 'Audio explanation · Synthetic voice'}</p>{track(lang)}
+      <details class="nn-alternate"><summary>{'استمع بالإنجليزية' if ar else 'Listen in Arabic'}</summary>{track(other)}</details></section>'''
+
+
 def render_section(slug, body, lang, series):
     copy = series_text(lang, series)
     formulas = {}
@@ -97,6 +132,12 @@ def render_section(slug, body, lang, series):
     markup = re.sub(r"<p>@lab (.+?)</p>", experiment, markup)
     if series == bigram.SLUG and slug == "sample":
         markup = markup.replace("<p>@decoder</p>", bigram.decoder_figure(lang))
+    if series == SLUG:
+        def figure(match):
+            alt, caption = (unescape(value) for value in match.groups())
+            return f'<figure class="nn-scene">{scene_image(slug, alt)}<figcaption>{esc(caption)}</figcaption></figure>'
+        markup = re.sub(r"<p>@photo (.+?) \| (.+?)</p>", figure, markup)
+        markup = markup.replace("<p>@example-motion</p>", player(example_frames(slug, lang), lang))
     return markup.replace("<p>@motion</p>", player(illustrations(series, slug, lang), lang))
 
 
@@ -128,11 +169,16 @@ def load_parts(lang, series=SLUG):
         art = Article({"category": c["title"], "key": key}, lang, f"{series}/{key}",
                       int(position), title, dek, c["topic"], DATE, cover)
         art.body_html = render_section(key, content, lang, series)
+        step = 0
         def heading(match):
-            anchor = f"step-{len(art.toc) + 1}"
-            art.toc.append((anchor, text_of(match[1])))
-            return f'<h2 id="{anchor}">{match[1]}</h2>'
-        art.body_html = re.sub(r'<h2 id="[^"]+">(.*?)</h2>', heading, art.body_html)
+            nonlocal step
+            anchor, title = match.groups()
+            if anchor != "worked-example":
+                step += 1
+                anchor = f"step-{step}"
+            art.toc.append((anchor, text_of(title)))
+            return f'<h2 id="{anchor}">{title}</h2>'
+        art.body_html = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', heading, art.body_html)
         prose = re.sub(r"\x60{3}.*?\x60{3}|\\\[.*?\\\]|\]\(https?[^\s)]+\)", " ", content, flags=re.S)
         art.minutes = max(1, round(len(prose.split()) / (180 if lang == "ar" else 220)))
         parts.append(art)
@@ -225,13 +271,17 @@ def build_hub(hub, other, parts):
     if hub.slug == bigram.SLUG:
         label = "مسار الخوارزميات" if lang == "ar" else "Explore the algorithms"
         algorithms = f'<a class="link-u" href="#algorithms">{label}</a>'
+    listen_link = ""
+    if hub.slug == SLUG:
+        label = "استمع إلى القسم الأول" if lang == "ar" else "Listen to part one"
+        listen_link = f'<a class="link-u" href="{parts[0].path}#listen">{label}</a>'
     related_slug = SLUG if hub.slug == bigram.SLUG else bigram.SLUG
     related = article(lang, related_slug)
     related_label = ("الدرس الأول" if lang == "ar" else "Lesson one") if hub.slug == bigram.SLUG else ("الدرس الثاني" if lang == "ar" else "Lesson two")
     cards = []
     for part in parts:
         key = part.meta["key"]
-        illustration = svg(illustrations(hub.slug, key, lang)[1][0])
+        illustration = scene_image(key, thumbnail=True) if hub.slug == SLUG else svg(illustrations(hub.slug, key, lang)[1][0])
         cards.append(f'''<li><a class="nn-card" id="{key}" href="{part.path}"><span class="nn-card__art">{illustration}</span>
             <div><span class="caps gold">{ui["articleOf"].format(n=number(part.n,lang), total=number(8,lang))}</span>
             <h3>{esc(part.title)}</h3><p>{esc(part.description)}</p></div></a></li>''')
@@ -241,7 +291,7 @@ def build_hub(hub, other, parts):
        <h1 class="post-hero__title">{c["opening"]} <em>{c["subject"]}</em></h1><p class="post-hero__dek">{hub.description}</p>
        <div class="nn-actions"><a class="btn btn--solid" href="{parts[0].path}">{c["read"]}</a>
        <a class="link-u" href="#roadmap">{c["sections"]}</a>
-       <a class="link-u" href="#topics">{'فهرس الموضوعات' if lang == 'ar' else 'Topic index'}</a>{algorithms}</div></div>
+       <a class="link-u" href="#topics">{'فهرس الموضوعات' if lang == 'ar' else 'Topic index'}</a>{algorithms}{listen_link}</div></div>
        {plate}</div>
        {byline(hub,other)}</div></header>
        <section class="wrap nn-directory" id="roadmap"><h2 class="display">{c["sections"]}</h2><ol>{"".join(cards)}</ol></section>
@@ -253,6 +303,8 @@ def build_part(art, other, hub, parts):
     lang = art.lang
     ar = lang == "ar"
     c, ui = series_text(lang, hub.slug), UI[lang]
+    audio = listening_panel(art.meta["key"], lang) if hub.slug == SLUG else ""
+    audio_link = ('<a class="link-u" href="#listen">' + ("استمع إلى الشرح" if ar else "Listen to the explanation") + "</a>") if audio else ""
     lab_file = PYTHON_LAB
     dataset_link = ""
     if hub.slug == bigram.SLUG:
@@ -273,12 +325,12 @@ def build_part(art, other, hub, parts):
       <header class="post-hero nn-part-head"><div class="post-hero__pattern pattern" aria-hidden="true"></div><div class="wrap post-hero__inner">
         {breadcrumbs(crumbs,lang)}<p class="post-hero__series caps"><a href="{hub.path}">{hub.title}</a><span class="dot"></span>{progress}</p>
         <h1 class="post-hero__title">{esc(art.title)}</h1><p class="post-hero__dek">{esc(art.description)}</p>
-        <div class="nn-actions"><a class="link-u" href="#experiment">{'انتقل إلى المختبر' if ar else 'Jump to the lab'}</a>
+        <div class="nn-actions">{audio_link}<a class="link-u" href="#experiment">{'انتقل إلى المختبر' if ar else 'Jump to the lab'}</a>
         <a class="link-u" href="{lab_file}" download>{c["download"]}</a>{dataset_link}</div>{byline(art,other)}
       </div></header>
       <div class="post-layout wrap nn-layout"><aside class="toc"><details class="toc__box" open>
       <summary class="caps">{ui["onThisPage"]}</summary><ol>{toc}</ol></details></aside>
-      <div class="prose nn-chapter" data-copy="{ui["copy"]}" data-copied="{ui["copied"]}">{art.body_html}
+      <div class="prose nn-chapter" data-copy="{ui["copy"]}" data-copied="{ui["copied"]}">{audio}{art.body_html}
       <nav class="pn-wrap" aria-label="{c["sections"]}">
         <a class="pn" href="{previous.path}"><span class="pn__label caps">{ui["prev"] if previous.n else ui["seriesHub"]}</span><span class="pn__title">{esc(previous.title)}</span></a>
         <a class="pn pn--next" href="{following.path}"><span class="pn__label caps">{ui["next"] if following.n else ui["seriesHub"]}</span><span class="pn__title">{esc(following.title)}</span></a>

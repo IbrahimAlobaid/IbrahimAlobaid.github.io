@@ -2,6 +2,29 @@
 
 Turn an expression into nodes and edges, then use its gradient to predict the effect of changing several inputs.
 
+<h2 id="worked-example">A print order makes the graph visible</h2>
+
+Five booklets need four sheets each, with three spare sheets for the order. Twenty-three sheets is a quick answer. Then the printer asks a different question. What happens if the customer changes one thing? Keeping the route to the answer makes that question much easier.
+
+@photo Paper strips feed a pair of brass gears before a separate roll joins the output. | Think of the gears as the multiplication station. The extra strip joins after the sheets for the copies have already been counted.
+
+Write \(S=pc+r\), where \(p\) is sheets per booklet, \(c\) is copies and \(r\) is the reserve. A sixth copy needs four more sheets. Return to the original order and add one sheet to each booklet instead. Now you need five more. Starting from the same order each time isolates the effect of the adjustment.
+
+@example-motion
+
+```python
+def order(sheets, copies, spare=3):
+    used = sheets * copies
+    return used + spare
+
+original = order(4, 5)
+for sheets, copies in [(4, 5), (4, 6), (5, 5)]:
+    total = order(sheets, copies)
+    print(total, total - original)
+```
+
+Changing both inputs gives a third case. Six copies of five sheets, plus three spares, makes 33. The increase is ten sheets; one of those is the new sheet in the new copy. Try adding that case to the program.
+
 ## Change one input and hold the others fixed
 
 The first function took a single number. Now imagine a bill with three inputs: the number of items, their unit price, and a delivery fee. Increasing the fee affects the bill differently from increasing the price. Let's call the inputs \(a,b,c\), the product \(e\), and the final total \(d\). Each step now has a name.

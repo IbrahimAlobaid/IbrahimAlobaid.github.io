@@ -2,6 +2,28 @@
 
 Measure sensitivity to a small change, then test where a tangent works and where a single slope breaks down.
 
+<h2 id="worked-example">How steep is the ground under your feet?</h2>
+
+A friend says a trail climbs six metres. Can you tell how steep it is? You also need the horizontal distance. Imagine walking two metres horizontally and climbing two, then walking another two and climbing four. The average slope on the first stretch is one. On the second it is two.
+
+@photo A miniature rock hillside with a taut cord between two brass survey markers. | The straight cord measures a slope between two markers. To estimate the slope at one marker, bring the measuring points closer to it.
+
+Give the model a height in metres of \(h(x)=100+0.5x+0.25x^2\). At positions zero, two and four the heights are 100, 102 and 106 metres. Keep one foot at position two and move the second marker towards it. Will the measured slope settle near one, near two, or somewhere between them?
+
+@example-motion
+
+```python
+def height(x):
+    return 100 + 0.5*x + 0.25*x*x
+
+x = 2.0
+for step in (2, 1, 0.2, 0.01):
+    slope = (height(x + step) - height(x)) / step
+    print(step, round(slope, 4))
+```
+
+The ratios settle towards 1.5 vertical metres per horizontal metre. Later we ask the same question in different units. How much does the loss change when we nudge one weight and keep the other weights fixed?
+
 ## Write your first calculation in Python
 
 Imagine a dial that changes a number on a screen. Before asking a network to adjust thousands of dials, let's measure the effect of just one. Copy any example into its own Python 3 file called `lesson.py` and run `python lesson.py`. You can also make the measurements in the interactive graph below.

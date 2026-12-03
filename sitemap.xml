@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ibrahim-dev.me/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -324,7 +324,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/" />
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/" />
@@ -340,7 +340,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/slope/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
@@ -348,7 +348,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/slope/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
@@ -356,7 +356,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/graph/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
@@ -364,7 +364,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/graph/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
@@ -372,7 +372,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/backprop/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
@@ -380,7 +380,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/backprop/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
@@ -388,7 +388,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/neuron/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
@@ -396,7 +396,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/neuron/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/autograd/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
@@ -412,7 +412,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/autograd/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
@@ -420,7 +420,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/operations/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
@@ -428,7 +428,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/operations/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
@@ -436,7 +436,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/layers/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
@@ -444,7 +444,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/layers/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
@@ -452,7 +452,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/training/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
@@ -460,7 +460,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/training/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/training/" />

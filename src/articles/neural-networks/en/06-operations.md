@@ -2,6 +2,34 @@
 
 Differentiate an activation two ways, check both numerically, then test the limits of gradient checking at a ReLU corner.
 
+<h2 id="worked-example">Is one matching reading enough?</h2>
+
+On the bench a sealed box sits beside one with its gears exposed. Send the same number into both. If their needles line up, they agree on that trial. To trust that they implement the same function, we also need to know what happens around that reading.
+
+@photo A shared knob connects to an opaque module and an exposed gear train, with a gauge for each. | Different mechanisms can give the same reading at one setting. Nudge the knob and watch how each reading changes.
+
+The first path computes \((x+1)^2-1\), the second \(x^2+2x\). Expanding the brackets confirms equivalence. At two, both give eight with slope six. Introduce a small bug: write a fixed four in place of \(2x\). The test at two still passes, but the altered function rises with a slope of only four. Watch what happens when you move from two to 2.01.
+
+@example-motion
+
+```python
+def folded(x):
+    return (x + 1)**2 - 1
+
+def expanded(x):
+    return x*x + 2*x
+
+def faulty(x):
+    return x*x + 4
+
+for fn in (folded, expanded, faulty):
+    x, h = 2, 0.001
+    slope = (fn(x + h) - fn(x - h)) / (2*h)
+    print(fn(x), round(slope, 4))
+```
+
+If the derivative test fails, record each intermediate value. You can then find the point where a dependence on the input became a constant. The same approach is useful when checking the activation later in this chapter.
+
 ## Build an activation from familiar operations
 
 Section 4 treated \(\tanh(n)\) as one operation. In section 5 we learned to differentiate an entire graph. Now we can ask what happens if we express the activation using an exponential, a subtraction, an addition, and a division. Will both the output and its derivative match?

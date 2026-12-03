@@ -2,6 +2,29 @@
 
 Build a small differentiation engine and investigate what happens when a connection is cut or a value is reused.
 
+<h2 id="worked-example">One value can appear in several places</h2>
+
+Write a three on a single slip of paper. Add the number to itself, then multiply the result by the number on the slip. You get eighteen. Now erase the three and write 3.1. Every use of that slip sees the same correction. This is the identity an automatic differentiation engine must remember.
+
+@photo Two threads from one spool run through separate labelled pegs and meet at a ring. | The little tags preserve the route. The program similarly records which operation created each value and where that value was used again.
+
+With \(u=x+x\) and \(y=ux\), multiplication sends a direct contribution of \(u=6\) to \(x\). It also sends \(x=3\) to \(u\). That contribution travels back along **both** inputs of the addition. At the original slip, add six, three and three. Twelve is the derivative at three. Keeping only the last contribution would discard part of the computation.
+
+@example-motion
+
+```python
+def forward(x):
+    doubled = x + x
+    return doubled * x
+
+x, h = 3.0, 0.001
+direct, via_left, via_right = x + x, x, x
+measured = (forward(x + h) - forward(x - h)) / (2*h)
+print(direct + via_left + via_right, round(measured, 6))
+```
+
+A quick pencil test: changing three to 3.1 gives 19.22, an increase of 1.22. The slope predicts an increase of roughly 1.2 for that step. A smaller step brings the estimate closer to the derivative.
+
 ## Store what each connection needs on the way back
 
 In section 2 we stored references to each node's inputs. In section 4 we differentiated a neuron by hand. Combine those ideas. When a multiplication creates a node, store each input together with the **local derivative** with respect to it. On the way back, multiply the incoming gradient by this saved slope. The operation can pass gradients to its inputs without knowing the rest of the network.

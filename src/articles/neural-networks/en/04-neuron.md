@@ -2,6 +2,27 @@
 
 Connect weights and bias to the decision boundary and measure how saturation changes a neuron’s sensitivity.
 
+<h2 id="worked-example">When should a balcony awning open?</h2>
+
+Bright sun might make you want shade, but strong wind can change the decision. Give a neuron two signals, each either zero or one. Bright sun adds two points and strong wind subtracts three. Start from minus one so that the awning stays folded when neither signal arrives.
+
+@photo A brass balance with weights on one arm, an adjustable counterweight and a lamp near its pivot. | The weights suggest the strength and direction of each signal. The adjustable counterweight suggests the bias that shifts the starting point.
+
+The score before the decision is \(s=2x_{\rm sun}-3x_{\rm wind}-1\). Choose to open the awning when the score is positive. Sunshine on a calm day gives one. Add strong wind on that same sunny day and the score falls to minus two. These are hand-picked teaching weights. Learning starts when examples are allowed to adjust them.
+
+@example-motion
+
+```python
+def awning(sun, wind):
+    score = 2*sun - 3*wind - 1
+    return score, score > 0
+
+for sun, wind in [(0, 0), (1, 0), (1, 1)]:
+    print(sun, wind, awning(sun, wind))
+```
+
+Compare increasing the sunlight weight with increasing the bias. The former changes sunny cases only. The latter shifts every score. Next you will use a smooth activation so you can measure the derivative of its output.
+
 ## Give two signals a weight each
 
 In section 3, one path through the graph multiplied an input by a number. Do that twice. Imagine two sensors producing readings \(x_1\) and \(x_2\). Multiply each by a **weight** that sets the strength and direction of its effect. Add a **bias** \(b\) to set the starting response when both inputs are zero. Call the sum \(n\).
