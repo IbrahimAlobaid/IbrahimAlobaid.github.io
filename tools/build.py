@@ -182,12 +182,19 @@ def main() -> None:
     # llms.txt — keep the article list in sync for AI search engines
     llms = ROOT / "llms.txt"
     lines = [
-        "## Articles — Voice AI Engineering: the complete 16-part guide (English / العربية)",
+        "## Articles (English / العربية)",
+        "### Voice AI Engineering — the complete 16-part guide",
         f"- [Series hub]({SITE}/articles/) · [صفحة السلسلة]({SITE}/ar/articles/)",
         f"- [Voice AI glossary]({SITE}/articles/glossary/) · [مصطلحات الوكلاء الصوتيين]({SITE}/ar/articles/glossary/)",
     ]
     for i, (t_en, u_en, t_ar, u_ar) in enumerate(info["llms"], 1):
         lines.append(f"- [{i:02d} · {t_en}]({u_en}) · [{t_ar}]({u_ar})")
+    for editions in info["collections"]:
+        en, en_parts = editions["en"]
+        ar, ar_parts = editions["ar"]
+        lines.extend(["", "### " + en.title, f"- [{en.title}]({en.url}) · [{ar.title}]({ar.url})"])
+        for en_part, ar_part in zip(en_parts, ar_parts):
+            lines.append(f"- [{en_part.n:02d} · {en_part.title}]({en_part.url}) · [{ar_part.title}]({ar_part.url})")
     lines.append(f"- RSS: {SITE}/articles/feed.xml · {SITE}/ar/articles/feed.xml")
     text = llms.read_text(encoding="utf-8")
     text = re.sub(r"## Articles.*?(?=\n## Contact)", "\n".join(lines) + "\n", text, flags=re.S)

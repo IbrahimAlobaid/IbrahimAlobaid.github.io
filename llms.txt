@@ -15,7 +15,8 @@
 - [English profile](https://ibrahim-dev.me/): experience, community, selected work, talks, Q&A
 - [Arabic profile](https://ibrahim-dev.me/ar/): الصفحة العربية
 
-## Articles — Voice AI Engineering: the complete 16-part guide (English / العربية)
+## Articles (English / العربية)
+### Voice AI Engineering — the complete 16-part guide
 - [Series hub](https://ibrahim-dev.me/articles/) · [صفحة السلسلة](https://ibrahim-dev.me/ar/articles/)
 - [Voice AI glossary](https://ibrahim-dev.me/articles/glossary/) · [مصطلحات الوكلاء الصوتيين](https://ibrahim-dev.me/ar/articles/glossary/)
 - [01 · What Is a Voice AI Agent? From Speech to Natural Conversation](https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/) · [ما هو الوكيل الصوتي الذكي؟ من الكلام إلى المحادثة الطبيعية](https://ibrahim-dev.me/ar/articles/what-is-a-voice-ai-agent/)
@@ -34,6 +35,28 @@
 - [14 · Voice AI Security, Privacy & Safety: Trust Boundaries, Consent, and Safe Tools](https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/) · [أمن الوكلاء الصوتيين وخصوصيتهم: من إذن الميكروفون إلى تنفيذ الأدوات بأمان](https://ibrahim-dev.me/ar/articles/voice-ai-security-privacy-safety/)
 - [15 · How to Evaluate, Observe, and Deploy a Voice AI Agent](https://ibrahim-dev.me/articles/evaluation-observability-deployment/) · [كيف نقيس جودة الوكيل الصوتي ونراقبه وننشره بأمان؟](https://ibrahim-dev.me/ar/articles/evaluation-observability-deployment/)
 - [16 · Capstone: Engineering a Complete Voice AI Agent — From Browser to Production](https://ibrahim-dev.me/articles/production-voice-agent-capstone/) · [مشروع التخرج: هندسة وكيل صوتي متكامل من المتصفح إلى الإنتاج](https://ibrahim-dev.me/ar/articles/production-voice-agent-capstone/)
+
+### How do neural networks learn?
+- [How do neural networks learn?](https://ibrahim-dev.me/articles/neural-networks/) · [كيف تتعلّم الشبكات العصبونية؟](https://ibrahim-dev.me/ar/articles/neural-networks/)
+- [01 · What does a derivative measure?](https://ibrahim-dev.me/articles/neural-networks/slope/) · [ما الذي يقيسه المشتق؟](https://ibrahim-dev.me/ar/articles/neural-networks/slope/)
+- [02 · From expression to computation graph](https://ibrahim-dev.me/articles/neural-networks/graph/) · [من التعبير إلى الرسم الحسابي](https://ibrahim-dev.me/ar/articles/neural-networks/graph/)
+- [03 · Trace the result back to its inputs](https://ibrahim-dev.me/articles/neural-networks/backprop/) · [العودة من النتيجة إلى السبب](https://ibrahim-dev.me/ar/articles/neural-networks/backprop/)
+- [04 · Build your first neuron](https://ibrahim-dev.me/articles/neural-networks/neuron/) · [ابنِ عصبونك الأول](https://ibrahim-dev.me/ar/articles/neural-networks/neuron/)
+- [05 · How does a program differentiate?](https://ibrahim-dev.me/articles/neural-networks/autograd/) · [كيف يشتقّ البرنامج تلقائيًا؟](https://ibrahim-dev.me/ar/articles/neural-networks/autograd/)
+- [06 · One function, two ways to compute it](https://ibrahim-dev.me/articles/neural-networks/operations/) · [دالة واحدة بطريقتين](https://ibrahim-dev.me/ar/articles/neural-networks/operations/)
+- [07 · From neuron to network](https://ibrahim-dev.me/articles/neural-networks/layers/) · [من عصبون إلى شبكة](https://ibrahim-dev.me/ar/articles/neural-networks/layers/)
+- [08 · Train your first network](https://ibrahim-dev.me/articles/neural-networks/training/) · [درّب شبكتك الأولى](https://ibrahim-dev.me/ar/articles/neural-networks/training/)
+
+### How does a bigram model learn to write a name?
+- [How does a bigram model learn to write a name?](https://ibrahim-dev.me/articles/character-bigram/) · [كيف يتعلّم نموذج الحرفين كتابة اسم؟](https://ibrahim-dev.me/ar/articles/character-bigram/)
+- [01 · What can a name teach a model?](https://ibrahim-dev.me/articles/character-bigram/pairs/) · [كيف يتعلّم النموذج من اسم؟](https://ibrahim-dev.me/ar/articles/character-bigram/pairs/)
+- [02 · Map the character pairs](https://ibrahim-dev.me/articles/character-bigram/counts/) · [ارسم خريطة الحروف](https://ibrahim-dev.me/ar/articles/character-bigram/counts/)
+- [03 · Turn counts into probabilities](https://ibrahim-dev.me/articles/character-bigram/rows/) · [من العدّ إلى الاحتمال](https://ibrahim-dev.me/ar/articles/character-bigram/rows/)
+- [04 · Generate a name, one letter at a time](https://ibrahim-dev.me/articles/character-bigram/sample/) · [ولّد اسمًا، حرفًا حرفًا](https://ibrahim-dev.me/ar/articles/character-bigram/sample/)
+- [05 · What does a surprising letter cost?](https://ibrahim-dev.me/articles/character-bigram/score/) · [ما كلفة حرف مفاجئ؟](https://ibrahim-dev.me/ar/articles/character-bigram/score/)
+- [06 · Give rare transitions a chance](https://ibrahim-dev.me/articles/character-bigram/smooth/) · [امنح الحروف النادرة فرصة](https://ibrahim-dev.me/ar/articles/character-bigram/smooth/)
+- [07 · Build a probability row with a layer](https://ibrahim-dev.me/articles/character-bigram/logits/) · [احسب الصفّ بطبقة عصبية](https://ibrahim-dev.me/ar/articles/character-bigram/logits/)
+- [08 · Train the neural bigram](https://ibrahim-dev.me/articles/character-bigram/fit/) · [درّب نموذج الحرفين](https://ibrahim-dev.me/ar/articles/character-bigram/fit/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact

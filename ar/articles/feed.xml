@@ -4,9 +4,137 @@
   <title>مقالات إبراهيم العبيد</title>
   <link>https://ibrahim-dev.me/ar/articles/</link>
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
-  <description>دليل هندسي متكامل من ١٦ مقالة لبناء الوكلاء الصوتيين: الصوت الرقمي، وتحويل الكلام إلى نص وبالعكس، وحالة المحادثة، والنقل الفوري، وكشف نهاية الدور، والمقاطعة، وزمن الاستجابة، والأدوات وRAG، والأمان، والتقييم، ومشروع ختامي جاهز للإنتاج.</description>
+  <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Sat, 21 Nov 2026 04:24:14 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 19:55:04 +0000</lastBuildDate>
+  <item>
+    <title>درّب نموذج الحرفين</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/fit/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/fit/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>حدّث مصفوفة الأوزان وقارن توقعات الشبكة بتقدير العدّ، ثم ولّد منها اسمًا.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>احسب الصفّ بطبقة عصبية</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/logits/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/logits/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>ارفع درجة حرف واحد وشاهد كيف يعيد softmax توزيع الاحتمال.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>امنح الحروف النادرة فرصة</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/smooth/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/smooth/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>جرّب التنعيم وقارن خسارة التدريب بخسارة أسماء محجوزة للتقييم.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>ما كلفة حرف مفاجئ؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/score/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/score/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اكتب اسمًا واقرأ كيف تساهم كل نقلة في خسارته.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>ولّد اسمًا، حرفًا حرفًا</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/sample/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/sample/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع سحبة عشوائية، ثم استعمل الحرف المختار لبدء الخطوة التالية.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>من العدّ إلى الاحتمال</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/rows/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/rows/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اختر حرفًا وانظر كيف يحدّد صفّه فرص الحروف التالية.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>ارسم خريطة الحروف</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/counts/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/counts/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>عدّ الأزواج بنفسك ثم استكشف الخلايا التي تتكرّر في آلاف الأسماء.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>كيف يتعلّم النموذج من اسم؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-bigram/pairs/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-bigram/pairs/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>حوّل اسمًا واحدًا إلى أسئلة قصيرة، لكلٍّ منها حرف معلوم وحرف مطلوب.</description>
+    <category>كيف يتعلّم نموذج الحرفين كتابة اسم؟</category>
+  </item>
+  <item>
+    <title>درّب شبكتك الأولى</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/training/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/training/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>درّب الشبكة على أربعة أمثلة، وافصل بين صحة التدرّج وتحسّن التنبّؤ على بيانات جديدة.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>من عصبون إلى شبكة</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/layers/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/layers/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>احسب أبعاد الطبقات ومعاملاتها، واكتشف كيف تصنع وحدتان مخفيتان تمثيلًا يحلّ مسألة XOR.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>دالة واحدة بطريقتين</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/operations/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/operations/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اشتقّ التنشيط بطريقتين، وافحص الاتفاق عدديًا، ثم اختبر حدود الفحص عند زاوية ReLU.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>كيف يشتقّ البرنامج تلقائيًا؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/autograd/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/autograd/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>ابنِ محرك اشتقاق مصغّرًا وافحص ما يحدث حين تنقطع وصلة أو يُستعمل المتغيّر مرتين.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>ابنِ عصبونك الأول</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/neuron/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/neuron/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اربط الأوزان والانحياز بحدّ القرار، وقِس أثر التشبّع على حساسية العصبون.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>العودة من النتيجة إلى السبب</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/backprop/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/backprop/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>احسب الإشارة العائدة عبر الجمع والضرب، ثم اجمع أثر خسارتين تشتركان في وزن واحد.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>من التعبير إلى الرسم الحسابي</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/graph/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/graph/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>حوّل تعبيرًا إلى عقد ووصلات، واستخدم التدرّج لتوقّع أثر تحريك أكثر من مُدخل.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
+  <item>
+    <title>ما الذي يقيسه المشتق؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/neural-networks/slope/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/neural-networks/slope/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>قِس حساسية دالة لتغيّر صغير، ثم اختبر أين ينجح المماس وأين تفشل فكرة الميل الواحد.</description>
+    <category>كيف تتعلّم الشبكات العصبونية؟</category>
+  </item>
   <item>
     <title>مشروع التخرج: هندسة وكيل صوتي متكامل من المتصفح إلى الإنتاج</title>
     <link>https://ibrahim-dev.me/ar/articles/production-voice-agent-capstone/</link>

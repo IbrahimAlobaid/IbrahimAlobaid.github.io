@@ -1,0 +1,211 @@
+[
+  {
+    "chapter": 1,
+    "ar": [
+      "نموذج الحرفين",
+      "نموذج يتنبّأ بالحرف التالي من حرف سياق واحد."
+    ],
+    "en": [
+      "Bigram model",
+      "A model that predicts the next character from one preceding character."
+    ]
+  },
+  {
+    "chapter": 1,
+    "ar": [
+      "رمز الحدود",
+      "علامة نستخدمها عند البداية ونتنبّأ بها عند النهاية."
+    ],
+    "en": [
+      "Boundary token",
+      "A symbol supplied at the start and predicted at the end."
+    ]
+  },
+  {
+    "chapter": 2,
+    "ar": [
+      "مصفوفة العدّ",
+      "عدد مرّات كل انتقال، مرتّبًا بحسب الحرف الحالي والتالي."
+    ],
+    "en": [
+      "Count matrix",
+      "A table of transition frequencies indexed by current and next character."
+    ]
+  },
+  {
+    "chapter": 3,
+    "ar": [
+      "الاحتمال الشرطي",
+      "احتمال حرف تالٍ عند معرفة الحرف الحالي."
+    ],
+    "en": [
+      "Conditional probability",
+      "The probability of a successor given the current character."
+    ]
+  },
+  {
+    "chapter": 3,
+    "ar": [
+      "البث",
+      "مطابقة أبعاد متوافقة لإجراء عملية على مصفوفتين."
+    ],
+    "en": [
+      "Broadcasting",
+      "Applying an operation across arrays with compatible dimensions."
+    ]
+  },
+  {
+    "chapter": 4,
+    "ar": [
+      "البذرة",
+      "قيمة تحدّد نقطة البدء لمولّد أعداد شبه عشوائية."
+    ],
+    "en": [
+      "Random seed",
+      "The starting state used to reproduce a pseudorandom sequence."
+    ]
+  },
+  {
+    "chapter": 5,
+    "ar": [
+      "متوسط الخسارة اللوغاريتمية",
+      "متوسط سالب لوغاريتم احتمال الحرف المشاهَد."
+    ],
+    "en": [
+      "Mean NLL",
+      "Mean negative log probability assigned to the observed target."
+    ]
+  },
+  {
+    "chapter": 6,
+    "ar": [
+      "العدّ الإضافي",
+      "إضافة مقدار ثابت إلى عدّ كل احتمال قبل تطبيع الصف."
+    ],
+    "en": [
+      "Additive smoothing",
+      "Adding a fixed pseudocount to every outcome before normalizing."
+    ]
+  },
+  {
+    "chapter": 7,
+    "ar": [
+      "الترميز الأحادي",
+      "متجه فيه واحد عند فهرس الحرف وأصفار في سائر الخانات."
+    ],
+    "en": [
+      "One-hot encoding",
+      "A vector with one at the character index and zero elsewhere."
+    ]
+  },
+  {
+    "chapter": 7,
+    "ar": [
+      "الدرجات الخام",
+      "درجات حقيقية يحوّلها softmax إلى احتمالات."
+    ],
+    "en": [
+      "Logits",
+      "Real-valued scores converted into probabilities by softmax."
+    ]
+  },
+  {
+    "chapter": 8,
+    "ar": [
+      "التنظيم",
+      "إضافة كلفة إلى الهدف للحدّ من شدّة الأوزان."
+    ],
+    "en": [
+      "Regularization",
+      "Adding a penalty to the objective to discourage large weights."
+    ]
+  },
+  {
+    "chapter": 1,
+    "ar": [
+      "نافذة السياق",
+      "الرموز السابقة المتاحة لحظة التنبّؤ."
+    ],
+    "en": [
+      "Context window",
+      "The preceding symbols available when making a prediction."
+    ]
+  },
+  {
+    "chapter": 2,
+    "ar": [
+      "العدّ المتناثر",
+      "تخزين السياقات والأهداف التي شوهدت فقط."
+    ],
+    "en": [
+      "Sparse counts",
+      "Storing only histories and targets that have been observed."
+    ]
+  },
+  {
+    "chapter": 3,
+    "ar": [
+      "الإنتروبيا الشرطية",
+      "مقدار المفاجأة المتوقّعة بعد معرفة السياق."
+    ],
+    "en": [
+      "Conditional entropy",
+      "Expected surprise after the context is known."
+    ]
+  },
+  {
+    "chapter": 4,
+    "ar": [
+      "خوارزمية فيتربي",
+      "بحث يحتفظ بأفضل مسار يصل إلى كل حالة في كل موضع."
+    ],
+    "en": [
+      "Viterbi decoding",
+      "Search retaining the best path to each state at each position."
+    ]
+  },
+  {
+    "chapter": 5,
+    "ar": [
+      "إعادة أخذ العينات المزدوجة",
+      "سحب الوحدات نفسها مع الإرجاع للمقارنة بين نموذجين."
+    ],
+    "en": [
+      "Paired bootstrap",
+      "Resampling the same evaluation units with replacement for both systems."
+    ]
+  },
+  {
+    "chapter": 6,
+    "ar": [
+      "مزج السياقات",
+      "تقدير صفّ نادر بالاستعانة بتوزيع سياق أقصر."
+    ],
+    "en": [
+      "Context interpolation",
+      "Estimating a sparse row by mixing in a shorter-context distribution."
+    ]
+  },
+  {
+    "chapter": 7,
+    "ar": [
+      "معايرة الثقة",
+      "مقارنة احتمالات التنبّؤ بمعدّلات الإصابة المرصودة."
+    ],
+    "en": [
+      "Confidence calibration",
+      "Agreement of predicted confidence with observed correctness rates."
+    ]
+  },
+  {
+    "chapter": 8,
+    "ar": [
+      "تجربة فصل الأثر",
+      "مقارنة مضبوطة لتحديد ما يتغيّر عند تعديل مكوّن في النموذج."
+    ],
+    "en": [
+      "Ablation study",
+      "A controlled comparison that isolates a change to a model component."
+    ]
+  }
+]

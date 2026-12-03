@@ -44,6 +44,16 @@ Mermaid, `$$math$$`, footnotes). The build turns it into:
 3. Add 5–6 Q&A pairs per language to `src/articles/faqs.json` under the same slug.
 4. `python tools/build.py`, then commit and push.
 
+The eight-part neural networks series is in `src/articles/neural-networks/{ar,en}/`.
+Each numbered Markdown file builds one article in that edition under `/articles/neural-networks/<topic>/`
+or its Arabic counterpart. The series index links all eight articles. Write inline LaTeX between `\(` and `\)` and display
+LaTeX between `\[` and `\]`. Install `latex2mathml==3.81.1` alongside the existing build
+dependencies. The build typesets the math and highlights Python before serving the page.
+
+The second lesson uses the same eight-part layout in `src/articles/character-bigram/{ar,en}/`.
+Its data, Python module and interactive exercises live in `articles/code/character-bigram/`
+and `articles/assets/character-bigram/`. The hub includes the corpus attribution and glossary.
+
 Diagrams render once with headless Chrome (Playwright) and are cached in `tools/cache/render-cache.json`.
 Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom so they stay readable.
 

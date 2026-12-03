@@ -41,6 +41,21 @@
 }
 
 /* ---------- Reset ---------- */
+.nn-teaser { display: grid; grid-template-columns: minmax(140px, 22%) 1fr auto; gap: clamp(18px,3vw,44px); align-items: center; border: 1px solid var(--line-gold); padding-inline-end: 28px; background: var(--umber); margin-bottom: 32px; overflow: hidden; }
+.nn-teaser img { width: 100%; height: 100%; min-height: 145px; object-fit: cover; }
+.nn-teaser h3 { font: 500 clamp(1.65rem,3vw,2.45rem)/1.35 var(--f-display); margin-block: .15em; }
+html[lang="ar"] .nn-teaser h3 { font-family: var(--f-ar-display); }
+.nn-teaser div { padding-block: 18px; }
+.nn-teaser div > p:last-child { color: var(--text-dim); font-size: 1rem; }
+.nn-teaser__link { color: var(--champagne); border-bottom: 1px solid var(--line-gold); white-space: nowrap; }
+.nn-teaser:hover { border-color: var(--gilt); }
+@media (max-width: 700px) {
+  .nn-teaser { grid-template-columns: 1fr; gap: 0; padding: 0 0 20px; }
+  .nn-teaser img { height: 140px; min-height: 0; object-fit: contain; background: #171511; }
+  .nn-teaser div, .nn-teaser__link { margin-inline: 20px; }
+  .nn-teaser__link { justify-self: start; }
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }

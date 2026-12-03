@@ -4,9 +4,137 @@
   <title>Ibrahim Alobaid — Articles</title>
   <link>https://ibrahim-dev.me/articles/</link>
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
-  <description>A complete 16-part engineering guide to voice AI agents: digital audio, speech-to-text, text-to-speech, LLM conversation state, real-time transport, turn detection, interruptions, latency, tools and RAG, security, evaluation and a production capstone.</description>
+  <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 21 Nov 2026 04:24:14 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 19:55:04 +0000</lastBuildDate>
+  <item>
+    <title>Train the neural bigram</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/fit/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/fit/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Update the weights, compare learned probabilities with counts, then sample the network.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Build a probability row with a layer</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/logits/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/logits/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Raise one character&#x27;s score and watch softmax redistribute probability.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Give rare transitions a chance</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/smooth/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/smooth/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Adjust smoothing and compare training loss with loss on held-out names.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>What does a surprising letter cost?</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/score/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/score/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Type a name and see how each transition contributes to its loss.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Generate a name, one letter at a time</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/sample/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/sample/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Follow a random draw and use its result as the starting point for the next step.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Turn counts into probabilities</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/rows/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/rows/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Choose a character and read the chances of its possible successors.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Map the character pairs</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/counts/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/counts/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Count a few pairs by hand, then explore which cells light up across thousands of names.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>What can a name teach a model?</title>
+    <link>https://ibrahim-dev.me/articles/character-bigram/pairs/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-bigram/pairs/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Turn one name into a sequence of questions with an input character and a target.</description>
+    <category>How does a bigram model learn to write a name?</category>
+  </item>
+  <item>
+    <title>Train your first network</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/training/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/training/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Train the network on four examples and distinguish a correct gradient from better predictions on unseen data.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>From neuron to network</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/layers/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/layers/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Work out shapes and parameter counts, then see how two hidden units can represent XOR.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>One function, two ways to compute it</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/operations/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/operations/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Differentiate an activation two ways, check both numerically, then test the limits of gradient checking at a ReLU corner.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>How does a program differentiate?</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/autograd/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/autograd/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Build a small differentiation engine and investigate what happens when a connection is cut or a value is reused.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>Build your first neuron</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/neuron/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/neuron/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Connect weights and bias to the decision boundary and measure how saturation changes a neuron’s sensitivity.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>Trace the result back to its inputs</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/backprop/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/backprop/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Trace a gradient through sums and products, then combine two losses that share one weight.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>From expression to computation graph</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/graph/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/graph/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Turn an expression into nodes and edges, then use its gradient to predict the effect of changing several inputs.</description>
+    <category>How do neural networks learn?</category>
+  </item>
+  <item>
+    <title>What does a derivative measure?</title>
+    <link>https://ibrahim-dev.me/articles/neural-networks/slope/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/neural-networks/slope/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Measure sensitivity to a small change, then test where a tangent works and where a single slope breaks down.</description>
+    <category>How do neural networks learn?</category>
+  </item>
   <item>
     <title>Capstone: Engineering a Complete Voice AI Agent — From Browser to Production</title>
     <link>https://ibrahim-dev.me/articles/production-voice-agent-capstone/</link>

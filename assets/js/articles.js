@@ -17,7 +17,7 @@
   }
 
   /* ---------------- Copy buttons on code blocks ---------------- */
-  if (prose && navigator.clipboard) {
+  if (prose) {
     const label = prose.dataset.copy || "Copy";
     const done = prose.dataset.copied || "Copied";
     prose.querySelectorAll("pre.code").forEach((pre) => {
@@ -27,7 +27,21 @@
       btn.textContent = label;
       btn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(pre.querySelector("code").innerText);
+          const code = pre.querySelector("code");
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            if (!document.execCommand("copy")) {
+              btn.textContent = document.documentElement.lang === "ar" ? "انسخ النص المحدّد" : "Copy selected text";
+              return;
+            }
+            selection.removeAllRanges();
+          }
           btn.textContent = done;
           btn.classList.add("is-done");
           setTimeout(() => { btn.textContent = label; btn.classList.remove("is-done"); }, 1800);
