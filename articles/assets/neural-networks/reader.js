@@ -152,12 +152,3 @@ if (topicIndex) {
       : "Matching topics: " + matches;
   });
 }
-
-const lessonTracks = document.querySelectorAll(".nn-listen audio");
-for (const track of lessonTracks) {
-  track.addEventListener("play", () => {
-    for (const other of lessonTracks) if (other !== track) other.pause();
-  });
-  const disclosure = track.closest("details");
-  disclosure?.addEventListener("toggle", () => { if (!disclosure.open) track.pause(); });
-}

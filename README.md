@@ -51,7 +51,7 @@ or its Arabic counterpart. The series index links all eight articles. Write inli
 LaTeX between `\[` and `\]`. Install `latex2mathml==3.81.1` alongside the existing build
 dependencies. The build typesets the math and highlights Python before serving the page.
 
-The illustrated examples in the neural network manuscripts use local WebP images and bilingual narrated audio in `articles/assets/neural-networks/`. Transcripts and recording lengths live in `src/articles/neural-networks/narration.json`.
+The illustrated examples in the neural network manuscripts use local WebP images in `articles/assets/neural-networks/illustrations/`.
 
 The second lesson uses the same eight-part layout in `src/articles/character-bigram/{ar,en}/`.
 Its data, Python module and interactive exercises live in `articles/code/character-bigram/`
