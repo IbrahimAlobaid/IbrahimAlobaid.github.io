@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 19:55:04 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 21:47:26 +0000</lastBuildDate>
+  <item>
+    <title>Sample a name from a trained network</title>
+    <link>https://ibrahim-dev.me/articles/character-context/generate/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/generate/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Supply a prefix and follow how each new character changes the next distribution.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>Does context help on unseen names?</title>
+    <link>https://ibrahim-dev.me/articles/character-context/validation/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/validation/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Compare two context lengths and a counting baseline on the same held-out names.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>Train the network on a minibatch</title>
+    <link>https://ibrahim-dev.me/articles/character-context/updates/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/updates/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Change batch size and learning rate, then see how weight updates affect loss.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>What does a confident mistake cost?</title>
+    <link>https://ibrahim-dev.me/articles/character-context/objective/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/objective/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Turn scores into probabilities and calculate the observed character’s loss stably.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>How does a layer combine the context?</title>
+    <link>https://ibrahim-dev.me/articles/character-context/hidden/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/hidden/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Trace the tensor shapes from a window of letters to 27 output scores.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>Give each character two coordinates</title>
+    <link>https://ibrahim-dev.me/articles/character-context/embedding/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/embedding/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Inspect the embedding table and compare character positions before and after training.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>Slide a window across a name</title>
+    <link>https://ibrahim-dev.me/articles/character-context/window/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/window/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Turn a name into a set of questions, each with a context and one target.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
+  <item>
+    <title>What does the last letter know?</title>
+    <link>https://ibrahim-dev.me/articles/character-context/memory/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/character-context/memory/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Count what follows i in four names, then see what changes when you distinguish mi from li.</description>
+    <category>What does a language model remember about a name?</category>
+  </item>
   <item>
     <title>Train the neural bigram</title>
     <link>https://ibrahim-dev.me/articles/character-bigram/fit/</link>

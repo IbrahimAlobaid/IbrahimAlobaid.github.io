@@ -57,6 +57,8 @@ The second lesson uses the same eight-part layout in `src/articles/character-big
 Its data, Python module and interactive exercises live in `articles/code/character-bigram/`
 and `articles/assets/character-bigram/`. The hub includes the corpus attribution and glossary.
 
+The third lesson lives in `src/articles/character-context/{ar,en}/`. Its eight labs read the fixed-window MLP checkpoints in `articles/assets/character-context/`. The downloadable `articles/code/character-context/context-lab.zip` contains the character models, corpus and equal-budget comparison script. Run the scripts from the extracted folder with Python 3.10+ and PyTorch.
+
 Diagrams render once with headless Chrome (Playwright) and are cached in `tools/cache/render-cache.json`.
 Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom so they stay readable.
 

@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Thu, 03 Dec 2026 19:55:04 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 21:47:26 +0000</lastBuildDate>
+  <item>
+    <title>ولّد اسمًا من شبكة تعلّمت</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/generate/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/generate/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>ابدأ ببادئة، ثم تتبّع كيف يغيّر كل حرف توزيع الحرف الذي يليه.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>هل ساعد السياق اسمًا جديدًا؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/validation/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/validation/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>قارن نموذجَي سياق وخطّ العدّ على الأسماء المحجوزة نفسها.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>درّب الشبكة على دفعة صغيرة</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/updates/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/updates/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>غيّر حجم الدفعة ومعدل التعلّم وشاهد أثر تحديث الأوزان في الخسارة.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>ما ثمن توقّع واثق وخاطئ؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/objective/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/objective/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>حوّل الدرجات إلى احتمالات واحسب خسارة الحرف الصحيح بطريقة مستقرة.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>كيف يجتمع سياق كامل في طبقة؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/hidden/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/hidden/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع أبعاد المصفوفات من نافذة حروف حتى الدرجات السبع والعشرين.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>أعطِ كل حرف إحداثيين</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/embedding/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/embedding/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>افتح جدول التضمين وقارن مواضع الحروف قبل التدريب وبعده.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>حرّك نافذة فوق الاسم</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/window/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/window/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اكتب اسمًا وحوّله إلى سلسلة من الأسئلة، لكل سؤال سياق وهدف واحد.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
+  <item>
+    <title>ماذا يعرف الحرف الأخير؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/character-context/memory/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/character-context/memory/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>عدّ ما يأتي بعد i في أربعة أسماء، ثم اختبر ما يتغيّر عندما تميّز بين mi وli.</description>
+    <category>ماذا يتذكّر نموذج اللغة من الاسم؟</category>
+  </item>
   <item>
     <title>درّب نموذج الحرفين</title>
     <link>https://ibrahim-dev.me/ar/articles/character-bigram/fit/</link>

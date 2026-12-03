@@ -468,7 +468,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/" />
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/" />
@@ -609,5 +609,149 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/fit/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/fit/" />
     <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-bigram/pairs.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/memory/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/memory/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/memory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/memory/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/memory/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/memory/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/memory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/memory/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/window/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/window/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/window/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/window/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/window/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/window/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/window/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/window/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/embedding/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/embedding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/embedding/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/embedding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/hidden/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/hidden/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/hidden/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/hidden/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/objective/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/objective/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/objective/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/objective/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/objective/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/objective/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/objective/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/objective/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/updates/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/updates/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/updates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/updates/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/updates/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/updates/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/updates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/updates/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/validation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/validation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/validation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/validation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/validation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/validation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/validation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/validation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/character-context/generate/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/generate/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/generate/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/generate/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/character-context/generate/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/generate/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/generate/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/generate/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
   </url>
 </urlset>

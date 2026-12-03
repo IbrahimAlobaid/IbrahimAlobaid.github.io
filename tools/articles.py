@@ -525,7 +525,7 @@ def head(*, lang: str, title: str, description: str, path: str, alt_path: str, i
     other = "ar" if lang == "en" else "en"
     en_path, ar_path = (path, alt_path) if lang == "en" else (alt_path, path)
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in jsonld)
-    fonts = "" if local_stylesheet else f'''<link rel="preconnect" href="https://fonts.googleapis.com" />
+    fonts = "" if local_stylesheet else f'''  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{FONTS}" rel="stylesheet" />'''
     return f"""<!doctype html>
@@ -565,7 +565,7 @@ def head(*, lang: str, title: str, description: str, path: str, alt_path: str, i
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  {fonts}
+{fonts}
   <link rel="stylesheet" href="/assets/css/styles.css" />
   {'<link rel="stylesheet" href="/assets/css/articles.css" />' if css_extra else ''}{f'<link rel="stylesheet" href="{local_stylesheet}">' if local_stylesheet else ''}
   <script>document.documentElement.classList.add('js');</script>
@@ -1100,9 +1100,11 @@ def build() -> dict:
     import neural_networks
 
     from character_bigram import SLUG as BIGRAM
+    import character_context
 
     collections = {}
-    for slug in (neural_networks.SLUG, BIGRAM):
+    character_context.package_lab(ROOT)
+    for slug in (neural_networks.SLUG, BIGRAM, character_context.SLUG):
         editions = {lang: (neural_networks.article(lang, slug), neural_networks.load_parts(lang, slug)) for lang in ("en", "ar")}
         if [a.slug for a in editions["en"][1]] != [a.slug for a in editions["ar"][1]]:
             raise ValueError(f"Mismatched chapters in {slug}")

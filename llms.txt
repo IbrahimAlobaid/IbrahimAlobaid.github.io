@@ -57,6 +57,17 @@
 - [06 · Give rare transitions a chance](https://ibrahim-dev.me/articles/character-bigram/smooth/) · [امنح الحروف النادرة فرصة](https://ibrahim-dev.me/ar/articles/character-bigram/smooth/)
 - [07 · Build a probability row with a layer](https://ibrahim-dev.me/articles/character-bigram/logits/) · [احسب الصفّ بطبقة عصبية](https://ibrahim-dev.me/ar/articles/character-bigram/logits/)
 - [08 · Train the neural bigram](https://ibrahim-dev.me/articles/character-bigram/fit/) · [درّب نموذج الحرفين](https://ibrahim-dev.me/ar/articles/character-bigram/fit/)
+
+### What does a language model remember about a name?
+- [What does a language model remember about a name?](https://ibrahim-dev.me/articles/character-context/) · [ماذا يتذكّر نموذج اللغة من الاسم؟](https://ibrahim-dev.me/ar/articles/character-context/)
+- [01 · What does the last letter know?](https://ibrahim-dev.me/articles/character-context/memory/) · [ماذا يعرف الحرف الأخير؟](https://ibrahim-dev.me/ar/articles/character-context/memory/)
+- [02 · Slide a window across a name](https://ibrahim-dev.me/articles/character-context/window/) · [حرّك نافذة فوق الاسم](https://ibrahim-dev.me/ar/articles/character-context/window/)
+- [03 · Give each character two coordinates](https://ibrahim-dev.me/articles/character-context/embedding/) · [أعطِ كل حرف إحداثيين](https://ibrahim-dev.me/ar/articles/character-context/embedding/)
+- [04 · How does a layer combine the context?](https://ibrahim-dev.me/articles/character-context/hidden/) · [كيف يجتمع سياق كامل في طبقة؟](https://ibrahim-dev.me/ar/articles/character-context/hidden/)
+- [05 · What does a confident mistake cost?](https://ibrahim-dev.me/articles/character-context/objective/) · [ما ثمن توقّع واثق وخاطئ؟](https://ibrahim-dev.me/ar/articles/character-context/objective/)
+- [06 · Train the network on a minibatch](https://ibrahim-dev.me/articles/character-context/updates/) · [درّب الشبكة على دفعة صغيرة](https://ibrahim-dev.me/ar/articles/character-context/updates/)
+- [07 · Does context help on unseen names?](https://ibrahim-dev.me/articles/character-context/validation/) · [هل ساعد السياق اسمًا جديدًا؟](https://ibrahim-dev.me/ar/articles/character-context/validation/)
+- [08 · Sample a name from a trained network](https://ibrahim-dev.me/articles/character-context/generate/) · [ولّد اسمًا من شبكة تعلّمت](https://ibrahim-dev.me/ar/articles/character-context/generate/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact
