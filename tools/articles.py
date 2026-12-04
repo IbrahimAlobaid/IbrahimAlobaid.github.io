@@ -1099,12 +1099,10 @@ def feed(series: dict, lang: str, published: list[Article]) -> str:
 def build() -> dict:
     import neural_networks
 
-    from character_bigram import SLUG as BIGRAM
-    import character_context
-
     collections = {}
-    character_context.package_lab(ROOT)
-    for slug in (neural_networks.SLUG, BIGRAM, character_context.SLUG):
+    for module in neural_networks.ILLUSTRATED.values():
+        module.package_lab(ROOT)
+    for slug in neural_networks.SERIES_ORDER:
         editions = {lang: (neural_networks.article(lang, slug), neural_networks.load_parts(lang, slug)) for lang in ("en", "ar")}
         if [a.slug for a in editions["en"][1]] != [a.slug for a in editions["ar"][1]]:
             raise ValueError(f"Mismatched chapters in {slug}")

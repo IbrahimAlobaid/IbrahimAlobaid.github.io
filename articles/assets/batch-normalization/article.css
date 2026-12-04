@@ -1,0 +1,20 @@
+@import url("../character-context/article.css");
+
+#norm-hero svg, #norm-hero img { display: block; width: 100%; height: auto; max-height: 275px; object-fit: cover; direction: ltr; }
+#norm-hero .axis { stroke: var(--brass); }
+#norm-hero .axis-label { fill: var(--nn-muted); font: 12px var(--mono); }
+#norm-hero .plot-grid { stroke: var(--nn-rule); stroke-dasharray: 3 4; }
+#norm-hero .point { fill: var(--gilt); }
+#norm-hero .tangent { stroke: var(--champagne); stroke-dasharray: 6 5; }
+#gain-status { font: .87rem var(--mono); color: var(--dim); }
+#norm-results .metrics bdi, #norm-plot td { overflow-wrap: anywhere; }
+#norm-plot svg { direction: ltr; }
+#lab[data-norm] th, #lab[data-norm] td { text-align: center; white-space: normal; }
+#lab[data-norm] .range { min-width: 115px; }
+.bn-selected i { background: var(--green); }
+.bn-selected bdi { color: var(--green); font-weight: bold; }
+.bn-caption { color: var(--nn-muted); text-align: center; padding: 4px 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bn-marker { animation: bn-appear .25s ease-out; }
+  @keyframes bn-appear { from { opacity: .3; } to { opacity: 1; } }
+}

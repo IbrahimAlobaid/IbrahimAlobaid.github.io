@@ -59,6 +59,8 @@ and `articles/assets/character-bigram/`. The hub includes the corpus attribution
 
 The third lesson lives in `src/articles/character-context/{ar,en}/`. Its eight labs read the fixed-window MLP checkpoints in `articles/assets/character-context/`. The downloadable `articles/code/character-context/context-lab.zip` contains the character models, corpus and equal-budget comparison script. Run the scripts from the extracted folder with Python 3.10+ and PyTorch.
 
+The fourth lesson is in `src/articles/batch-normalization/{ar,en}/`. Run `python norm_lab.py` from the extracted lab bundle to reproduce the diagnostics, or `python compare_scales.py` to compare hidden and output scales across three seeds.
+
 Diagrams render once with headless Chrome (Playwright) and are cached in `tools/cache/render-cache.json`.
 Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom so they stay readable.
 

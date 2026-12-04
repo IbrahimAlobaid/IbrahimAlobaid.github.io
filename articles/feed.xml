@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 21:47:26 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:23:56 +0000</lastBuildDate>
+  <item>
+    <title>Fold two layers and check the result</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/fold/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/fold/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Turn a linear layer and frozen normalization into one layer, then return to the whole model’s performance.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>How do we predict one example?</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/inference/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/inference/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Accumulate training statistics, freeze them and test what happens when the batch peers change.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>What does the normalization layer learn?</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/affine/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/affine/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Adjust scale and shift, then see why changing one example can change another.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>Normalize a batch by hand</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/normalize/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/normalize/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Compute one column’s mean and variance, then trace centering and scaling for each example.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>Read two layers from the inside</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/diagnose/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/diagnose/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Compare activation and gradient distributions and the size of an SGD update in a name model.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>How large should a weight be?</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/fan-in/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/fan-in/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Measure how input count changes the variance of a sum and choose an initialization scale.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>Where does a gradient fade?</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/saturation/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/saturation/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Follow one signal through a tanh neuron in both directions.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
+  <item>
+    <title>Before the first update</title>
+    <link>https://ibrahim-dev.me/articles/batch-normalization/start/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/batch-normalization/start/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Calculate the loss of a uniform guess, then change the scale of the output scores.</description>
+    <category>How do we control the signal inside a network?</category>
+  </item>
   <item>
     <title>Sample a name from a trained network</title>
     <link>https://ibrahim-dev.me/articles/character-context/generate/</link>

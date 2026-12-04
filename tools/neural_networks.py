@@ -5,6 +5,7 @@ import re
 
 import character_bigram as bigram
 import character_context as context
+import batch_normalization as norm
 
 from neural_examples import example_frames
 from neural_figures import frames, player, svg
@@ -17,6 +18,8 @@ SLUG = "neural-networks"
 ASSETS = "/articles/assets/neural-networks"
 PYTHON_LAB = "/articles/code/neural-networks/neural_lab.py"
 DATE = "2026-12-03"
+ILLUSTRATED = {context.SLUG: context, norm.SLUG: norm}
+SERIES_ORDER = (SLUG, bigram.SLUG, context.SLUG, norm.SLUG)
 COVER = ASSETS + "/network.jpg"
 TEXT = {
     "ar": {
@@ -67,11 +70,13 @@ def equation(tex, block=False):
 
 
 def series_text(lang, series):
-    return TEXT[lang] | {bigram.SLUG: bigram.TEXT[lang], context.SLUG: context.TEXT[lang]}.get(series, {})
+    module = {bigram.SLUG: bigram, **ILLUSTRATED}.get(series)
+    return TEXT[lang] | (module.TEXT[lang] if module else {})
 
 
 def illustrations(series, slug, lang):
-    return {bigram.SLUG: bigram.frames, context.SLUG: context.frames}.get(series, frames)(slug, lang)
+    module = {bigram.SLUG: bigram, **ILLUSTRATED}.get(series)
+    return (module.frames if module else frames)(slug, lang)
 
 
 def scene_image(key, alt="", thumbnail=False, assets=ASSETS):
@@ -100,8 +105,9 @@ def render_section(slug, body, lang, series):
         markup = markup.replace(key, formula)
     symbols = "".join(f'<span data-symbol="{key}">{equation(value)}</span>' for key, value in SYMBOLS.get(slug, {}).items())
     lab = f'id="lab" data-bigram="{slug}"' if series == bigram.SLUG else f'data-lab="{slug}"'
-    if series == context.SLUG:
-        lab = f'id="lab" data-context="{slug}"'
+    if series in ILLUSTRATED:
+        attr = "norm" if series == norm.SLUG else "context"
+        lab = f'id="lab" data-{attr}="{slug}"'
     def experiment(match):
         return (f'<figure class="nn-lab" id="experiment"><figcaption><span class="caps gold">{copy["experiment"]}</span>'
                 f'<strong>{match[1]}</strong></figcaption><div {lab}><template>{symbols}</template>'
@@ -109,10 +115,10 @@ def render_section(slug, body, lang, series):
     markup = re.sub(r"<p>@lab (.+?)</p>", experiment, markup)
     if series == bigram.SLUG and slug == "sample":
         markup = markup.replace("<p>@decoder</p>", bigram.decoder_figure(lang))
-    if series in (SLUG, context.SLUG):
+    if series != bigram.SLUG:
         def figure(match):
             alt, caption = (unescape(value) for value in match.groups())
-            return f'<figure class="nn-scene">{scene_image(slug, alt, assets=context.ASSETS if series == context.SLUG else ASSETS)}<figcaption>{esc(caption)}</figcaption></figure>'
+            return f'<figure class="nn-scene">{scene_image(slug, alt, assets=ILLUSTRATED[series].ASSETS if series in ILLUSTRATED else ASSETS)}<figcaption>{esc(caption)}</figcaption></figure>'
         markup = re.sub(r"<p>@photo (.+?) \| (.+?)</p>", figure, markup)
     if series == SLUG:
         markup = markup.replace("<p>@example-motion</p>", player(example_frames(slug, lang), lang))
@@ -121,15 +127,16 @@ def render_section(slug, body, lang, series):
 
 def article(lang, series=SLUG):
     c = series_text(lang, series)
-    cover = {bigram.SLUG: bigram.COVER, context.SLUG: context.COVER}.get(series, COVER)
-    return Article({"category": c["topic"]}, lang, series, 0, c["title"], c["dek"], c["topic"], context.DATE if series == context.SLUG else DATE, cover)
+    module = ILLUSTRATED.get(series)
+    cover = module.COVER if module else bigram.COVER if series == bigram.SLUG else COVER
+    return Article({"category": c["topic"]}, lang, series, 0, c["title"], c["dek"], c["topic"], module.DATE if module else DATE, cover)
 
 
 def teaser(art, heading="h3"):
     c = series_text(art.lang, art.slug)
     image = bigram.ASSETS + "/pairs.svg" if art.slug == bigram.SLUG else ASSETS + "/network.svg"
-    if art.slug == context.SLUG:
-        image = context.COVER
+    if art.slug in ILLUSTRATED:
+        image = art.cover
     cover = f'<img src="{image}" width="640" height="336" alt="" loading="lazy">'
     return series_card(art.lang, art.path, art.title, f'{c["topic"]} · {c["format"]}', c["card"], cover, heading)
 
@@ -186,6 +193,12 @@ def opening(art, other, crumbs, structured, scripts):
         if art.meta.get("key") in ("embedding", "updates", "validation", "generate"):
             files.append(sheet + "/context-weights")
         files.extend([sheet + "/context", ASSETS + "/reader"])
+    if series == norm.SLUG:
+        sheet = norm.ASSETS
+        files = [ASSETS + "/art"]
+        if art.meta.get("key") == "diagnose":
+            files.append(sheet + "/norm-checkpoints")
+        files.extend([sheet + "/norm", ASSETS + "/reader"])
     if art.slug == bigram.SLUG + "/sample":
         files.append(bigram.ASSETS + "/decoder")
     tags = "\n".join(f'<script src="{path}.js" defer></script>' for path in files)
@@ -224,6 +237,8 @@ def topic_index(parts, lang, series):
     hint = ("مثال: التنعيم، softmax" if ar else "Try smoothing or softmax") if series == bigram.SLUG else ("مثال: التدرّج، XOR" if ar else "Try gradient or XOR")
     if series == context.SLUG:
         hint = "مثال: التضمين، النافذة" if ar else "Try embedding or window"
+    if series == norm.SLUG:
+        hint = "مثال: الدفعة، المداخل" if ar else "Try batch or gradient"
     groups = []
     for part in parts:
         links = "".join(f'<li><a href="{part.path}#{anchor}">{esc(title)}</a></li>' for anchor,title in part.toc)
@@ -249,8 +264,8 @@ def build_hub(hub, other, parts):
           <div id="bigram-hero"><img src="{bigram.ASSETS}/pairs.svg" alt="" width="640" height="336"></div>
           <div class="nn-transport"><div class="nn-modes"><button type="button" id="pair-next">{'الزوج التالي' if lang == 'ar' else 'Next pair'}</button></div>
           <output id="pair-status" dir="ltr" aria-live="polite"></output></div></figure>'''
-    elif hub.slug == context.SLUG:
-        plate = context.hero(lang)
+    elif hub.slug in ILLUSTRATED:
+        plate = ILLUSTRATED[hub.slug].hero(lang)
     else:
         diagram = (ROOT / ASSETS.lstrip("/") / "network.svg").read_text(encoding="utf-8")
         plate = f'''<figure class="nn-plate"><figcaption><span>{c["diagram"]}</span><bdi>MLP / 3–4–4–1</bdi></figcaption>{diagram}
@@ -258,25 +273,26 @@ def build_hub(hub, other, parts):
        <button type="button" data-flow="backward" aria-pressed="false">{c["backward"]}</button></div>
        <p aria-live="polite" data-forward="{c["forward_note"]}" data-backward="{c["backward_note"]}">{c["forward_note"]}</p></div></figure>'''
     resources = bigram.reader_resources(parts, lang) if hub.slug == bigram.SLUG else ""
-    if hub.slug == context.SLUG:
-        resources = context.resources(parts, lang)
+    if hub.slug in ILLUSTRATED:
+        resources = ILLUSTRATED[hub.slug].resources(parts, lang)
     algorithms = ""
-    if hub.slug in (bigram.SLUG, context.SLUG):
+    if resources:
         label = "مسار الخوارزميات" if lang == "ar" else "Explore the algorithms"
         algorithms = f'<a class="link-u" href="#algorithms">{label}</a>'
-    related_slug = SLUG if hub.slug == bigram.SLUG else bigram.SLUG
-    related = article(lang, related_slug)
-    related_label = ("الدرس الأول" if lang == "ar" else "Lesson one") if hub.slug == bigram.SLUG else ("الدرس الثاني" if lang == "ar" else "Lesson two")
-    related_links = f'<a class="link-u" href="{related.path}">{related_label} · {esc(related.title)}</a>'
-    if hub.slug == bigram.SLUG:
-        following = article(lang, context.SLUG)
-        label = "الدرس الثالث" if lang == "ar" else "Lesson three"
-        related_links += f' · <a class="link-u" href="{following.path}">{label} · {esc(following.title)}</a>'
+    position = SERIES_ORDER.index(hub.slug)
+    names = (("الدرس الأول", "الدرس الثاني", "الدرس الثالث", "الدرس الرابع") if lang == "ar"
+             else ("Lesson one", "Lesson two", "Lesson three", "Lesson four"))
+    neighbors = []
+    for i in (position-1, position+1):
+        if 0 <= i < len(SERIES_ORDER):
+            related = article(lang, SERIES_ORDER[i])
+            neighbors.append(f'<a class="link-u" href="{related.path}">{names[i]} · {esc(related.title)}</a>')
+    related_links = " · ".join(neighbors)
     cards = []
     for part in parts:
         key = part.meta["key"]
         illustration = (svg(illustrations(hub.slug, key, lang)[1][0]) if hub.slug == bigram.SLUG
-                        else scene_image(key, thumbnail=True, assets=context.ASSETS if hub.slug == context.SLUG else ASSETS))
+                        else scene_image(key, thumbnail=True, assets=ILLUSTRATED[hub.slug].ASSETS if hub.slug in ILLUSTRATED else ASSETS))
         cards.append(f'''<li><a class="nn-card" id="{key}" href="{part.path}"><span class="nn-card__art">{illustration}</span>
             <div><span class="caps gold">{ui["articleOf"].format(n=number(part.n,lang), total=number(8,lang))}</span>
             <h3>{esc(part.title)}</h3><p>{esc(part.description)}</p></div></a></li>''')
@@ -305,6 +321,8 @@ def build_part(art, other, hub, parts):
         dataset_link = f'<a class="link-u" href="{bigram.DOWNLOADS}/names.txt" download>{"حمّل ملف الأسماء" if ar else "Download the names file"}</a>'
     if hub.slug == context.SLUG:
         lab_file = context.DOWNLOADS + "/context-lab.zip"
+    elif hub.slug == norm.SLUG:
+        lab_file = norm.ARCHIVE
     home = "/ar/" if ar else "/"
     progress = ui["articleOf"].format(n=number(art.n,lang), total=number(len(parts),lang))
     crumbs = [(ui["home"],home), (ui["articles"],home+"articles/"), (hub.title,hub.path), (progress,art.path)]

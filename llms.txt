@@ -68,6 +68,17 @@
 - [06 · Train the network on a minibatch](https://ibrahim-dev.me/articles/character-context/updates/) · [درّب الشبكة على دفعة صغيرة](https://ibrahim-dev.me/ar/articles/character-context/updates/)
 - [07 · Does context help on unseen names?](https://ibrahim-dev.me/articles/character-context/validation/) · [هل ساعد السياق اسمًا جديدًا؟](https://ibrahim-dev.me/ar/articles/character-context/validation/)
 - [08 · Sample a name from a trained network](https://ibrahim-dev.me/articles/character-context/generate/) · [ولّد اسمًا من شبكة تعلّمت](https://ibrahim-dev.me/ar/articles/character-context/generate/)
+
+### How do we control the signal inside a network?
+- [How do we control the signal inside a network?](https://ibrahim-dev.me/articles/batch-normalization/) · [كيف نضبط الإشارة داخل الشبكة؟](https://ibrahim-dev.me/ar/articles/batch-normalization/)
+- [01 · Before the first update](https://ibrahim-dev.me/articles/batch-normalization/start/) · [قبل أول تحديث](https://ibrahim-dev.me/ar/articles/batch-normalization/start/)
+- [02 · Where does a gradient fade?](https://ibrahim-dev.me/articles/batch-normalization/saturation/) · [أين يضعف التدرّج؟](https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/)
+- [03 · How large should a weight be?](https://ibrahim-dev.me/articles/batch-normalization/fan-in/) · [كيف نختار مقياس الأوزان؟](https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/)
+- [04 · Read two layers from the inside](https://ibrahim-dev.me/articles/batch-normalization/diagnose/) · [اقرأ طبقتين من الداخل](https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/)
+- [05 · Normalize a batch by hand](https://ibrahim-dev.me/articles/batch-normalization/normalize/) · [طبّع دفعة بيدك](https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/)
+- [06 · What does the normalization layer learn?](https://ibrahim-dev.me/articles/batch-normalization/affine/) · [ماذا تتعلّم طبقة التطبيع؟](https://ibrahim-dev.me/ar/articles/batch-normalization/affine/)
+- [07 · How do we predict one example?](https://ibrahim-dev.me/articles/batch-normalization/inference/) · [كيف نتنبّأ بمثال واحد؟](https://ibrahim-dev.me/ar/articles/batch-normalization/inference/)
+- [08 · Fold two layers and check the result](https://ibrahim-dev.me/articles/batch-normalization/fold/) · [ادمج الطبقتين وافحص النتيجة](https://ibrahim-dev.me/ar/articles/batch-normalization/fold/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact

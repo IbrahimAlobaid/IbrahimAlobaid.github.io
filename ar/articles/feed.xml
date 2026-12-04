@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Thu, 03 Dec 2026 21:47:26 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:23:56 +0000</lastBuildDate>
+  <item>
+    <title>ادمج الطبقتين وافحص النتيجة</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/fold/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/fold/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>حوّل طبقة خطية وتطبيعًا مجمّدًا إلى طبقة واحدة، ثم ارجع إلى أداء الشبكة كاملة.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>كيف نتنبّأ بمثال واحد؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/inference/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/inference/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>جمّع إحصاءات التدريب ثم جمّدها واختبر أثر تبديل رفاق المثال.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>ماذا تتعلّم طبقة التطبيع؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/affine/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/affine/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>عدّل المقياس والإزاحة وافحص لماذا يتأثر مثال بتغيير مثال آخر.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>طبّع دفعة بيدك</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>احسب متوسط عمود وتباينه، ثم تابع أثر الطرح والقسمة في كل مثال.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>اقرأ طبقتين من الداخل</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>قارن توزيعات التنشيط والتدرّج وحجم خطوة الأوزان في نموذج الأسماء.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>كيف نختار مقياس الأوزان؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اختبر أثر عدد المدخلات في تباين المجموع، واختر مقياسًا للتهيئة.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>أين يضعف التدرّج؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع إشارة واحدة عبر عصبون tanh في الاتجاهين.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
+  <item>
+    <title>قبل أول تحديث</title>
+    <link>https://ibrahim-dev.me/ar/articles/batch-normalization/start/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/batch-normalization/start/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <description>احسب ما يجب أن يخسره نموذج يخمّن بالتساوي، ثم غيّر مقياس درجاته.</description>
+    <category>كيف نضبط الإشارة داخل الشبكة؟</category>
+  </item>
   <item>
     <title>ولّد اسمًا من شبكة تعلّمت</title>
     <link>https://ibrahim-dev.me/ar/articles/character-context/generate/</link>

@@ -754,4 +754,148 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/generate/" />
     <image:image><image:loc>https://ibrahim-dev.me/articles/assets/character-context/window.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/start/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/start/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/start/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/start/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/saturation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/fan-in/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/diagnose/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/normalize/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/affine/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/affine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/affine/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/affine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/inference/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/inference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/inference/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/inference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/batch-normalization/fold/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fold/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/fold/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fold/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
 </urlset>
