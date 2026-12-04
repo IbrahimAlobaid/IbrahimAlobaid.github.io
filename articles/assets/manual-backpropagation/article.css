@@ -1,0 +1,30 @@
+@import url("../character-context/article.css");
+
+#bw-status{font:.87rem var(--mono);color:var(--gold)}
+.bw-node-text{font:italic 18px Georgia,serif;fill:var(--ivory)}
+.bw-lit{fill:var(--brass);stroke:var(--gold2);stroke-width:2}
+.bw-ref-dot{fill:var(--deep);stroke:var(--green);stroke-width:2}
+.bw-grid{display:grid;grid-template-columns:repeat(var(--bw-cols),minmax(0,1fr));gap:4px;margin:12px auto;max-width:440px;padding:0 10px}
+.bw-grid button{min-width:0;padding:7px 2px;border:1px solid var(--line);border-radius:5px;background:var(--deep);color:var(--body);font: .88rem var(--mono);overflow-wrap:anywhere}
+.bw-grid button small{display:block;font-size:.69rem;color:var(--dim);margin-bottom:2px}
+.bw-grid button[aria-pressed=true]{border-color:var(--gold);background:var(--wash);color:var(--gold2)}
+.bw-grid button:hover{border-color:var(--gold)}
+.bw-practice{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px 14px;padding:14px 18px}
+#bw-feedback{color:var(--gold2);font-size:.88rem}
+#bw-compare{margin:0;border-top:1px solid var(--line)}
+#bw-compare summary{cursor:pointer;color:var(--gold2);padding:10px 18px}
+.bw-context{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 18px;margin:9px 6px;color:var(--dim);font-size:.85rem}
+#bw-readings .metrics bdi,#bw-info .metrics bdi{font:.85rem/1.6 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#bw-hero img, #bw-hero svg { display: block; width: 100%; height: auto; max-height: 275px; object-fit: cover; direction: ltr; }
+#bw-plot svg { direction: ltr; }
+#bw-hero .thumb-math, #bw-plot .thumb-math { fill: var(--nn-muted); font: 12px var(--mono); }
+#bw-hero .ink.faint, #bw-plot .ink.faint { opacity: .38; }
+#bw-hero .diagram-node { fill: var(--deep); stroke: var(--brass); stroke-width: 2; }
+#bw-hero .bw-lit { fill: var(--brass); stroke: var(--gold2); }
+#bw-plot .bn-caption, #bw-info .bn-caption, #bw-readings .bn-caption { padding: 5px 14px; text-align: center; color: var(--dim); }
+#bw-plot .bw-grid { direction: ltr; }
+.bw-context span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  #bw-hero .bw-lit, #bw-plot .bw-lit { animation: bw-highlight .32s ease-out; }
+  @keyframes bw-highlight { from { opacity: .35; } to { opacity: 1; } }
+}

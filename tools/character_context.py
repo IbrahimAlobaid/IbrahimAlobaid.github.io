@@ -3,7 +3,7 @@ from html import escape
 from io import BytesIO
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from neural_figures import GOLD, GREEN, GRID, IVORY, dot, label, line
+from neural_figures import trace_frames
 
 SLUG = "character-context"
 ASSETS = "/articles/assets/" + SLUG
@@ -73,16 +73,7 @@ TRACES = {
 
 
 def frames(key, lang):
-    rows = []
-    for i, (left, middle, right, ar, en) in enumerate(TRACES[key]):
-        drawing = line(74,94,408,94,GRID,2)
-        for x, value in zip((79,240,401),(left,middle,right)):
-            drawing += f'<rect x="{x-65}" y="66" width="130" height="56" rx="6" fill="#201d17" stroke="{GOLD}"/>'
-            drawing += label(x,101,value,IVORY)
-        for j in range(len(TRACES[key])):
-            drawing += dot(240 + (j-(len(TRACES[key])-1)/2)*19,153,GREEN if i==j else GRID,4)
-        rows.append((drawing, ar if lang=="ar" else en))
-    return rows
+    return trace_frames(TRACES[key], lang)
 
 
 def hero(lang):

@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ibrahim-dev.me/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -756,7 +756,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
@@ -764,7 +764,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
@@ -897,5 +897,149 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fold/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
     <image:image><image:loc>https://ibrahim-dev.me/articles/assets/batch-normalization/normalize.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/trace/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/loss/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/linear/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/affine/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/variance/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/lookup/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/check/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/manual-backpropagation/train/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/manual-backpropagation/trace.jpg</image:loc></image:image>
   </url>
 </urlset>

@@ -61,6 +61,8 @@ The third lesson lives in `src/articles/character-context/{ar,en}/`. Its eight l
 
 The fourth lesson is in `src/articles/batch-normalization/{ar,en}/`. Run `python norm_lab.py` from the extracted lab bundle to reproduce the diagnostics, or `python compare_scales.py` to compare hidden and output scales across three seeds.
 
+The fifth lesson lives in `src/articles/manual-backpropagation/{ar,en}/`. Extract `articles/code/manual-backpropagation/backward-lab.zip` and run `python audit_gradients.py` to compare the manual derivatives with autograd and directional finite differences. Run `python backward_lab.py --names names.txt` to reproduce the held-out names experiment.
+
 Diagrams render once with headless Chrome (Playwright) and are cached in `tools/cache/render-cache.json`.
 Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom so they stay readable.
 

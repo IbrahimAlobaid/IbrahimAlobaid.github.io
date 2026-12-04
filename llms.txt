@@ -79,6 +79,17 @@
 - [06 · What does the normalization layer learn?](https://ibrahim-dev.me/articles/batch-normalization/affine/) · [ماذا تتعلّم طبقة التطبيع؟](https://ibrahim-dev.me/ar/articles/batch-normalization/affine/)
 - [07 · How do we predict one example?](https://ibrahim-dev.me/articles/batch-normalization/inference/) · [كيف نتنبّأ بمثال واحد؟](https://ibrahim-dev.me/ar/articles/batch-normalization/inference/)
 - [08 · Fold two layers and check the result](https://ibrahim-dev.me/articles/batch-normalization/fold/) · [ادمج الطبقتين وافحص النتيجة](https://ibrahim-dev.me/ar/articles/batch-normalization/fold/)
+
+### How does a gradient travel from loss back to a letter?
+- [How does a gradient travel from loss back to a letter?](https://ibrahim-dev.me/articles/manual-backpropagation/) · [كيف يعود التدرّج من الخسارة إلى الحرف؟](https://ibrahim-dev.me/ar/articles/manual-backpropagation/)
+- [01 · Start at one and follow the arrow](https://ibrahim-dev.me/articles/manual-backpropagation/trace/) · [ابدأ من الواحد واتبع السهم](https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/)
+- [02 · From loss to character scores](https://ibrahim-dev.me/articles/manual-backpropagation/loss/) · [من الخسارة إلى درجات الحروف](https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/)
+- [03 · One weight hears from every example](https://ibrahim-dev.me/articles/manual-backpropagation/linear/) · [وزن واحد يسمع من كل الأمثلة](https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/)
+- [04 · Reverse broadcasting by adding contributions](https://ibrahim-dev.me/articles/manual-backpropagation/affine/) · [اعكس البثّ بجمع المساهمات](https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/)
+- [05 · Back through the batch mean and variance](https://ibrahim-dev.me/articles/manual-backpropagation/variance/) · [ارجع عبر متوسط الدفعة وتباينها](https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/)
+- [06 · Return the gradient to a repeated character](https://ibrahim-dev.me/articles/manual-backpropagation/lookup/) · [أعد التدرّج إلى الحرف الذي تكرّر](https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/)
+- [07 · Test a derivative by nudging one weight](https://ibrahim-dev.me/articles/manual-backpropagation/check/) · [اختبر مشتقتك بتغيير وزن واحد](https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/)
+- [08 · Train with the gradients you derived](https://ibrahim-dev.me/articles/manual-backpropagation/train/) · [درّب الشبكة بالتدرّجات التي كتبتها](https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact

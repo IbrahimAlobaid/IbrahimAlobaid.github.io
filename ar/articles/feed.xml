@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Fri, 04 Dec 2026 12:23:56 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 21:50:42 +0000</lastBuildDate>
+  <item>
+    <title>درّب الشبكة بالتدرّجات التي كتبتها</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>نفّذ خطوات SGD، وقارن الأوزان والخسارة بمسار مستقل درّبه PyTorch.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>اختبر مشتقتك بتغيير وزن واحد</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>قارن مشتقة يدوية وتدرّج PyTorch وتقديرًا من تجربتين أماميتين.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>أعد التدرّج إلى الحرف الذي تكرّر</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>افتح المحور المسطّح ثم اجمع كل زيارة إلى الصف الصحيح في جدول التضمين.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>ارجع عبر متوسط الدفعة وتباينها</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اجمع فرعي التوسيط، وقارن الاشتقاق المفصّل بصيغة التطبيع المختصرة.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>اعكس البثّ بجمع المساهمات</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع كيف يعود تدرّج دفعة كاملة إلى غاما وبيتا لكل خاصية.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>وزن واحد يسمع من كل الأمثلة</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>اشتق الطبقة الخطية ومرّر إشارتها عبر tanh إلى الطبقة السابقة.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>من الخسارة إلى درجات الحروف</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>ارجع خلال اللوغاريتم والتطبيع والأسية، ثم اختصر الحساب في سطر.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
+  <item>
+    <title>ابدأ من الواحد واتبع السهم</title>
+    <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>فكّك تعبيرًا صغيرًا، واحسب ماذا يعود إلى متغير استُعمل مرتين.</description>
+    <category>كيف يعود التدرّج من الخسارة إلى الحرف؟</category>
+  </item>
   <item>
     <title>ادمج الطبقتين وافحص النتيجة</title>
     <link>https://ibrahim-dev.me/ar/articles/batch-normalization/fold/</link>

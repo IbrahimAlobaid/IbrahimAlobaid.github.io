@@ -6,6 +6,7 @@ import re
 import character_bigram as bigram
 import character_context as context
 import batch_normalization as norm
+import manual_backpropagation as backward
 
 from neural_examples import example_frames
 from neural_figures import frames, player, svg
@@ -18,8 +19,8 @@ SLUG = "neural-networks"
 ASSETS = "/articles/assets/neural-networks"
 PYTHON_LAB = "/articles/code/neural-networks/neural_lab.py"
 DATE = "2026-12-03"
-ILLUSTRATED = {context.SLUG: context, norm.SLUG: norm}
-SERIES_ORDER = (SLUG, bigram.SLUG, context.SLUG, norm.SLUG)
+ILLUSTRATED = {context.SLUG: context, norm.SLUG: norm, backward.SLUG: backward}
+SERIES_ORDER = (SLUG, bigram.SLUG, context.SLUG, norm.SLUG, backward.SLUG)
 COVER = ASSETS + "/network.jpg"
 TEXT = {
     "ar": {
@@ -106,7 +107,7 @@ def render_section(slug, body, lang, series):
     symbols = "".join(f'<span data-symbol="{key}">{equation(value)}</span>' for key, value in SYMBOLS.get(slug, {}).items())
     lab = f'id="lab" data-bigram="{slug}"' if series == bigram.SLUG else f'data-lab="{slug}"'
     if series in ILLUSTRATED:
-        attr = "norm" if series == norm.SLUG else "context"
+        attr = {context.SLUG: "context", norm.SLUG: "norm", backward.SLUG: "backward"}[series]
         lab = f'id="lab" data-{attr}="{slug}"'
     def experiment(match):
         return (f'<figure class="nn-lab" id="experiment"><figcaption><span class="caps gold">{copy["experiment"]}</span>'
@@ -199,6 +200,12 @@ def opening(art, other, crumbs, structured, scripts):
         if art.meta.get("key") == "diagnose":
             files.append(sheet + "/norm-checkpoints")
         files.extend([sheet + "/norm", ASSETS + "/reader"])
+    if series == backward.SLUG:
+        sheet = backward.ASSETS
+        files = [ASSETS + "/art"]
+        if art.n:
+            files.extend([sheet + "/backward-reference", sheet + "/backward-model"])
+        files.extend([sheet + "/backward", ASSETS + "/reader"])
     if art.slug == bigram.SLUG + "/sample":
         files.append(bigram.ASSETS + "/decoder")
     tags = "\n".join(f'<script src="{path}.js" defer></script>' for path in files)
@@ -239,6 +246,8 @@ def topic_index(parts, lang, series):
         hint = "مثال: التضمين، النافذة" if ar else "Try embedding or window"
     if series == norm.SLUG:
         hint = "مثال: الدفعة، المداخل" if ar else "Try batch or gradient"
+    if series == backward.SLUG:
+        hint = "مثال: التدرّج، الخسارة" if ar else "Try gradient or loss"
     groups = []
     for part in parts:
         links = "".join(f'<li><a href="{part.path}#{anchor}">{esc(title)}</a></li>' for anchor,title in part.toc)
@@ -280,8 +289,8 @@ def build_hub(hub, other, parts):
         label = "مسار الخوارزميات" if lang == "ar" else "Explore the algorithms"
         algorithms = f'<a class="link-u" href="#algorithms">{label}</a>'
     position = SERIES_ORDER.index(hub.slug)
-    names = (("الدرس الأول", "الدرس الثاني", "الدرس الثالث", "الدرس الرابع") if lang == "ar"
-             else ("Lesson one", "Lesson two", "Lesson three", "Lesson four"))
+    names = (("الدرس الأول", "الدرس الثاني", "الدرس الثالث", "الدرس الرابع", "الدرس الخامس") if lang == "ar"
+             else ("Lesson one", "Lesson two", "Lesson three", "Lesson four", "Lesson five"))
     neighbors = []
     for i in (position-1, position+1):
         if 0 <= i < len(SERIES_ORDER):
@@ -321,8 +330,8 @@ def build_part(art, other, hub, parts):
         dataset_link = f'<a class="link-u" href="{bigram.DOWNLOADS}/names.txt" download>{"حمّل ملف الأسماء" if ar else "Download the names file"}</a>'
     if hub.slug == context.SLUG:
         lab_file = context.DOWNLOADS + "/context-lab.zip"
-    elif hub.slug == norm.SLUG:
-        lab_file = norm.ARCHIVE
+    elif hub.slug in (norm.SLUG, backward.SLUG):
+        lab_file = ILLUSTRATED[hub.slug].ARCHIVE
     home = "/ar/" if ar else "/"
     progress = ui["articleOf"].format(n=number(art.n,lang), total=number(len(parts),lang))
     crumbs = [(ui["home"],home), (ui["articles"],home+"articles/"), (hub.title,hub.path), (progress,art.path)]

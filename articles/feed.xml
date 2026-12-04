@@ -6,7 +6,71 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 12:23:56 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 21:50:42 +0000</lastBuildDate>
+  <item>
+    <title>Train with the gradients you derived</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/train/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/train/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Take SGD steps and compare parameters and loss with an independently trained PyTorch run.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>Test a derivative by nudging one weight</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/check/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/check/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Compare a manual derivative, a PyTorch gradient and an estimate from two forward passes.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>Return the gradient to a repeated character</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/lookup/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/lookup/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Undo a reshape, then add every lookup contribution to the right embedding row.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>Back through the batch mean and variance</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/variance/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/variance/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Add the two centering paths and compare the expanded and compact BatchNorm derivatives.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>Reverse broadcasting by adding contributions</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/affine/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/affine/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Trace a whole batch of gradients back to one gamma and beta per feature.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>One weight hears from every example</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/linear/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/linear/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Differentiate a linear layer and pass its signal backward through tanh.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>From loss to character scores</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/loss/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/loss/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Reverse the log, normalization and exponential, then condense them into one line.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
+  <item>
+    <title>Start at one and follow the arrow</title>
+    <link>https://ibrahim-dev.me/articles/manual-backpropagation/trace/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/manual-backpropagation/trace/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Unpack a small expression and find what flows back to a variable used twice.</description>
+    <category>How does a gradient travel from loss back to a letter?</category>
+  </item>
   <item>
     <title>Fold two layers and check the result</title>
     <link>https://ibrahim-dev.me/articles/batch-normalization/fold/</link>
