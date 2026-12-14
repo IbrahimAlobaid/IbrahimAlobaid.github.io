@@ -43,7 +43,6 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/IBMPlexSans.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/img/ibrahim-alobaid.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="stylesheet" href="/assets/css/assistant.css" />
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -222,7 +221,6 @@
           <li><a href="#experience" data-i18n="nav.experience">الخبرات</a></li>
           <li><a href="#community" data-i18n="nav.community">المجتمع</a></li>
           <li class="mobile"><a href="#talks" data-i18n="nav.talks">المحاضرات</a></li>
-          <li class="mobile"><a href="#assistant" data-i18n="nav.assistant">اسأل عن إبراهيم</a></li>
           <li class="mobile"><a href="#faq" data-i18n="nav.faq">أسئلة</a></li>
         </ul>
       </nav>
@@ -551,7 +549,6 @@
           <p data-i18n="about.story">تخرّجت في كلية الهندسة المعلوماتية بجامعة حلب. في مشروع تخرّجي، دمجتُ بيانات الكاميرات والليدار والرادار ووحدة القياس بالقصور الذاتي لتتمكّن سيارة ذاتية القيادة من إدراك محيطها.</p>
           <p data-i18n="about.now">على مدى أكثر من أربع سنوات، عملتُ على بيانات من مصادر مختلفة، من المحادثات الصوتية بعدّة لغات إلى تقارير أجهزة القلب. أقود اليوم فريقاً في شركة <bdi>Cardiac Rhythm</bdi> لتطوير منصّة متابعة عن بُعد.</p>
           <p data-i18n="about.teach">شاركتُ أيضاً في تأسيس مجتمع الذكاء الاصطناعي السوري. في ورشاتنا يدرّب الطلاب النماذج بأنفسهم ويختبرونها على مسائل واقعية.</p>
-          <a class="text-link" href="#assistant"><span data-i18n="nav.assistant">اسأل عن إبراهيم</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
@@ -787,49 +784,6 @@
       </div>
     </section>
 
-    <section class="section" id="assistant" aria-labelledby="assistant-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="assistant-title" data-i18n="assistant.title">اسأل عن إبراهيم</h2>
-        </header>
-        <div class="assistant__grid" data-assistant data-api="">
-          <div class="assistant__panel">
-            <h3 class="display" data-i18n="assistant.chat">محادثة كتابية</h3>
-            <div class="assistant__log" role="log" data-chat-log>
-              <p data-i18n="assistant.greeting">ما الذي تود معرفته عن إبراهيم العبيد؟</p>
-            </div>
-            <div class="assistant__prompts" data-chat-prompts>
-              <button type="button" data-i18n="assistant.prompt1" data-answer="#answer-4">ما مجال عمل إبراهيم؟</button>
-              <button type="button" data-i18n="assistant.prompt2" data-answer="#answer-3">ما هو مجتمع الذكاء الاصطناعي السوري؟</button>
-            </div>
-            <form class="assistant__form" data-chat-form>
-              <label class="sr-only" for="assistant-question" data-i18n="assistant.question">سؤالك عن إبراهيم</label>
-              <input id="assistant-question" dir="auto" maxlength="700" required />
-              <button class="btn btn--solid" type="submit" data-i18n="assistant.send">إرسال</button>
-            </form>
-            <p class="assistant__status" role="status" data-chat-status></p>
-          </div>
-          <div class="assistant__panel assistant__panel--voice">
-            <div class="assistant__voice-mark" aria-hidden="true"><img src="/assets/ia/IA-light.svg" width="64" height="64" alt=""></div>
-            <h3 class="display" data-i18n="assistant.voice">مكالمة صوتية بالعربية</h3>
-            <p data-i18n="assistant.disclosure">ستسمع نسخة مولّدة بالذكاء الاصطناعي من صوت إبراهيم. المساعد يتحدّث عنه ولا يتحدث نيابةً عنه.</p>
-            <p class="assistant__note" data-i18n="assistant.voicePrivacy">تستخدم المكالمة الميكروفون وترسل الصوت إلى خدمة التفريغ النصي. الموقع لا يسجّل المكالمة.</p>
-            <div class="assistant__controls">
-              <button class="btn btn--solid" type="button" data-call-start data-i18n="assistant.start">ابدأ المكالمة</button>
-              <button class="btn btn--ghost" type="button" data-call-mute hidden data-i18n="assistant.mute">اكتم الميكروفون</button>
-              <button class="btn btn--ghost" type="button" data-call-end hidden data-i18n="assistant.end">أنه المكالمة</button>
-            </div>
-            <p class="assistant__status" role="status" data-call-status></p>
-            <audio data-call-audio autoplay hidden></audio>
-            <div class="assistant__caption" role="log" lang="ar" dir="rtl" data-call-reply hidden></div>
-          </div>
-        </div>
-        <p class="assistant__note assistant__fallback">
-          <a class="link-u" href="#faq" data-i18n="assistant.faq">تصفّح الأسئلة والأجوبة المنشورة</a>
-        </p>
-      </div>
-    </section>
-
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <header class="section-head">
@@ -913,6 +867,5 @@
   </footer>
 
   <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>

@@ -77,9 +77,3 @@ Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom s
 ```bash
 python -m http.server 5173 --bind 127.0.0.1
 ```
-
-The bilingual profile assistant lives at `/#assistant` and `/ar/#assistant`.
-The static site answers the suggested questions from its published FAQ. Live
-chat and voice require a separately hosted assistant. Set `data-api` in
-`src/index.html` to the API base URL and rebuild to enable service discovery.
-On port 5173, local previews check port 7860 at `/api/assistant` by default.

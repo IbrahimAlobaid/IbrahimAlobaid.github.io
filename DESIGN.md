@@ -128,7 +128,7 @@ Circles frame the photo and project arrows. A small orange square punctuates the
 - **Paired actions** use two equal columns in both languages. Both buttons have an ink fill and a minimum height of 52px on desktop. Each turns orange on hover or keyboard focus. Keyboard focus uses a 3px orange outline with a 4px offset.
 - **Projects** use horizontal scroll snapping. Boundary arrows fade to 40% opacity. Open the ruled disclosure for implementation details and compact technology labels.
 - **Writing** pairs a featured article with a numbered list. Hovering underlines the title in orange.
-- **Questions** use native disclosures. The plus rotates 45 degrees when open. The assistant text field has a thin border and compact corners.
+- **Questions** use native disclosures. The plus rotates 45 degrees when open.
 
 ## Do's and Don'ts
 ### Do:

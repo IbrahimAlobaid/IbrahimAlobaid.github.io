@@ -43,7 +43,6 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/IBMPlexSans.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/img/ibrahim-alobaid.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="stylesheet" href="/assets/css/assistant.css" />
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -222,7 +221,6 @@
           <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
           <li><a href="#community" data-i18n="nav.community">Community</a></li>
           <li class="mobile"><a href="#talks" data-i18n="nav.talks">Talks</a></li>
-          <li class="mobile"><a href="#assistant" data-i18n="nav.assistant">Ask about Ibrahim</a></li>
           <li class="mobile"><a href="#faq" data-i18n="nav.faq">Q&amp;A</a></li>
         </ul>
       </nav>
@@ -551,7 +549,6 @@
           <p data-i18n="about.story">I studied Informatics Engineering at Aleppo University. For my graduation project, I combined cameras, LiDAR, radar and inertial measurements to help a car understand its surroundings.</p>
           <p data-i18n="about.now">Over the past four years, I’ve worked with data from very different sources, from multilingual conversations to cardiac devices. Today I lead the team building a remote monitoring platform at Cardiac Rhythm.</p>
           <p data-i18n="about.teach">I also co-founded the Syrian AI Community. In our workshops, students train models and test them on real problems.</p>
-          <a class="text-link" href="#assistant"><span data-i18n="nav.assistant">Ask about Ibrahim</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
@@ -787,49 +784,6 @@
       </div>
     </section>
 
-    <section class="section" id="assistant" aria-labelledby="assistant-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="assistant-title" data-i18n="assistant.title">Ask about Ibrahim</h2>
-        </header>
-        <div class="assistant__grid" data-assistant data-api="">
-          <div class="assistant__panel">
-            <h3 class="display" data-i18n="assistant.chat">Text chat</h3>
-            <div class="assistant__log" role="log" data-chat-log>
-              <p data-i18n="assistant.greeting">What would you like to know about Ibrahim Alobaid?</p>
-            </div>
-            <div class="assistant__prompts" data-chat-prompts>
-              <button type="button" data-i18n="assistant.prompt1" data-answer="#answer-4">What does Ibrahim work on?</button>
-              <button type="button" data-i18n="assistant.prompt2" data-answer="#answer-3">What is the Syrian AI Community?</button>
-            </div>
-            <form class="assistant__form" data-chat-form>
-              <label class="sr-only" for="assistant-question" data-i18n="assistant.question">Your question about Ibrahim</label>
-              <input id="assistant-question" dir="auto" maxlength="700" required />
-              <button class="btn btn--solid" type="submit" data-i18n="assistant.send">Send</button>
-            </form>
-            <p class="assistant__status" role="status" data-chat-status></p>
-          </div>
-          <div class="assistant__panel assistant__panel--voice">
-            <div class="assistant__voice-mark" aria-hidden="true"><img src="/assets/ia/IA-light.svg" width="64" height="64" alt=""></div>
-            <h3 class="display" data-i18n="assistant.voice">Voice call in Arabic</h3>
-            <p data-i18n="assistant.disclosure">You’ll hear an AI-generated version of Ibrahim’s voice. The assistant speaks about him and cannot speak on his behalf.</p>
-            <p class="assistant__note" data-i18n="assistant.voicePrivacy">The call uses your microphone and sends audio to a transcription service. This site does not record the call.</p>
-            <div class="assistant__controls">
-              <button class="btn btn--solid" type="button" data-call-start data-i18n="assistant.start">Start call</button>
-              <button class="btn btn--ghost" type="button" data-call-mute hidden data-i18n="assistant.mute">Mute microphone</button>
-              <button class="btn btn--ghost" type="button" data-call-end hidden data-i18n="assistant.end">End call</button>
-            </div>
-            <p class="assistant__status" role="status" data-call-status></p>
-            <audio data-call-audio autoplay hidden></audio>
-            <div class="assistant__caption" role="log" lang="ar" dir="rtl" data-call-reply hidden></div>
-          </div>
-        </div>
-        <p class="assistant__note assistant__fallback">
-          <a class="link-u" href="#faq" data-i18n="assistant.faq">Browse the published Q&amp;A</a>
-        </p>
-      </div>
-    </section>
-
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <header class="section-head">
@@ -913,6 +867,5 @@
   </footer>
 
   <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>

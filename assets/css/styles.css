@@ -177,7 +177,7 @@ summary { padding-block: 15px; font-weight: 600 }
 
 
 /* Reading and source code */
-.page-articles,#writing,#contact,.footer,.assistant__panel--voice {
+.page-articles,#writing,#contact,.footer {
   --bg: var(--ink); --fg: var(--paper); --muted: #bdc9cf; --line: #394854;
   --text-dim: var(--muted); color: var(--fg); background: var(--bg);
 }
