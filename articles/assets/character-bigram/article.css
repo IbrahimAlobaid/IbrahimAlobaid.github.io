@@ -1,5 +1,5 @@
 @import url("../neural-networks/article.css");
-.nn-reader { --gold: var(--gilt); --gold2: var(--champagne); --green: var(--nn-green); --deep: #15130f; --grid: #a7864933; --body: var(--nn-muted); --brass: var(--nn-rule); --dim: var(--nn-muted); --mono: Consolas, monospace; --accent: var(--gilt); --wash: #32291b; --muted: var(--nn-muted); }
+.nn-reader { --gold: var(--gilt); --gold2: var(--champagne); --green: var(--nn-green); --deep: #15130f; --grid: #a4b0b633; --body: var(--nn-muted); --brass: var(--nn-rule); --dim: var(--nn-muted); --mono: Consolas, monospace; --accent: var(--gilt); --wash: #32291b; --muted: var(--nn-muted); }
 .nn-plate.bg-plate { margin: 0; }
 .bg-plate #bigram-hero svg { width: 100%; display: block; direction: ltr; }
 .bg-plate .ink { stroke: var(--gilt); stroke-width: 2; }

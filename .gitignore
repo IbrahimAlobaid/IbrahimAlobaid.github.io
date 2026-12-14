@@ -1,2 +1,6 @@
 .claude/
 brand/
+assistant/.env
+assistant/.venv/
+assistant/__pycache__/
+tools/__pycache__/

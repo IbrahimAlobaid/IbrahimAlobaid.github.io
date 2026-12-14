@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ibrahim-dev.me/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/glossary/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/glossary/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/glossary/" />
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/glossary/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/glossary/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/glossary/" />
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/voice-ai-engineering/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/voice-ai-engineering/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/voice-ai-engineering/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/voice-ai-engineering/" />
@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/voice-ai-engineering/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/voice-ai-engineering/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/voice-ai-engineering/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/voice-ai-engineering/" />
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/what-is-a-voice-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/" />
@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/what-is-a-voice-ai-agent/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/what-is-a-voice-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/what-is-a-voice-ai-agent/" />
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/digital-audio-for-developers/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/digital-audio-for-developers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/digital-audio-for-developers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/digital-audio-for-developers/" />
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/digital-audio-for-developers/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/digital-audio-for-developers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/digital-audio-for-developers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/digital-audio-for-developers/" />
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/speech-to-text/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/speech-to-text/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/speech-to-text/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/speech-to-text/" />
@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/speech-to-text/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/speech-to-text/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/speech-to-text/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/speech-to-text/" />
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/text-to-speech/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/text-to-speech/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/text-to-speech/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/text-to-speech/" />
@@ -124,7 +124,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/text-to-speech/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/text-to-speech/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/text-to-speech/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/text-to-speech/" />
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/llm-conversation-state/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/llm-conversation-state/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/llm-conversation-state/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/llm-conversation-state/" />
@@ -140,7 +140,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/llm-conversation-state/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/llm-conversation-state/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/llm-conversation-state/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/llm-conversation-state/" />
@@ -148,7 +148,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/cascaded-vs-speech-to-speech/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/cascaded-vs-speech-to-speech/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/cascaded-vs-speech-to-speech/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/cascaded-vs-speech-to-speech/" />
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/cascaded-vs-speech-to-speech/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/cascaded-vs-speech-to-speech/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/cascaded-vs-speech-to-speech/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/cascaded-vs-speech-to-speech/" />
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/build-first-voice-agent-pipecat/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/build-first-voice-agent-pipecat/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/build-first-voice-agent-pipecat/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/build-first-voice-agent-pipecat/" />
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/build-first-voice-agent-pipecat/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/build-first-voice-agent-pipecat/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/build-first-voice-agent-pipecat/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/build-first-voice-agent-pipecat/" />
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/real-time-audio-transport-webrtc-websockets/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/real-time-audio-transport-webrtc-websockets/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/real-time-audio-transport-webrtc-websockets/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/real-time-audio-transport-webrtc-websockets/" />
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/real-time-audio-transport-webrtc-websockets/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/real-time-audio-transport-webrtc-websockets/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/real-time-audio-transport-webrtc-websockets/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/real-time-audio-transport-webrtc-websockets/" />
@@ -196,7 +196,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/" />
@@ -204,7 +204,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/" />
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/interruptions-barge-in-playback-state/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/interruptions-barge-in-playback-state/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/interruptions-barge-in-playback-state/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/interruptions-barge-in-playback-state/" />
@@ -220,7 +220,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/interruptions-barge-in-playback-state/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/interruptions-barge-in-playback-state/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/interruptions-barge-in-playback-state/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/interruptions-barge-in-playback-state/" />
@@ -228,7 +228,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/latency-streaming-optimization/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/latency-streaming-optimization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/latency-streaming-optimization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/latency-streaming-optimization/" />
@@ -236,7 +236,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/latency-streaming-optimization/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/latency-streaming-optimization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/latency-streaming-optimization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/latency-streaming-optimization/" />
@@ -244,7 +244,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/robust-voice-ai-in-the-wild/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/robust-voice-ai-in-the-wild/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/robust-voice-ai-in-the-wild/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/robust-voice-ai-in-the-wild/" />
@@ -252,7 +252,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/robust-voice-ai-in-the-wild/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/robust-voice-ai-in-the-wild/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/robust-voice-ai-in-the-wild/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/robust-voice-ai-in-the-wild/" />
@@ -260,7 +260,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/tools-rag-agent-workflows/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/tools-rag-agent-workflows/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/tools-rag-agent-workflows/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/tools-rag-agent-workflows/" />
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/tools-rag-agent-workflows/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/tools-rag-agent-workflows/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/tools-rag-agent-workflows/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/tools-rag-agent-workflows/" />
@@ -276,7 +276,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/voice-ai-security-privacy-safety/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/" />
@@ -284,7 +284,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/voice-ai-security-privacy-safety/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/voice-ai-security-privacy-safety/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/voice-ai-security-privacy-safety/" />
@@ -292,7 +292,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/evaluation-observability-deployment/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/evaluation-observability-deployment/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/evaluation-observability-deployment/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/evaluation-observability-deployment/" />
@@ -300,7 +300,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/evaluation-observability-deployment/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/evaluation-observability-deployment/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/evaluation-observability-deployment/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/evaluation-observability-deployment/" />
@@ -308,7 +308,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/production-voice-agent-capstone/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/production-voice-agent-capstone/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/production-voice-agent-capstone/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/production-voice-agent-capstone/" />
@@ -316,7 +316,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/production-voice-agent-capstone/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/production-voice-agent-capstone/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/production-voice-agent-capstone/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/production-voice-agent-capstone/" />
@@ -324,7 +324,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/" />
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/" />
@@ -340,7 +340,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/slope/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
@@ -348,7 +348,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/slope/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/slope/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/slope/" />
@@ -356,7 +356,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/graph/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
@@ -364,7 +364,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/graph/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/graph/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/graph/" />
@@ -372,7 +372,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/backprop/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
@@ -380,7 +380,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/backprop/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/backprop/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/backprop/" />
@@ -388,7 +388,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/neuron/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
@@ -396,7 +396,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/neuron/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/neuron/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/neuron/" />
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/autograd/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
@@ -412,7 +412,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/autograd/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/autograd/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/autograd/" />
@@ -420,7 +420,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/operations/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
@@ -428,7 +428,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/operations/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/operations/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/operations/" />
@@ -436,7 +436,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/layers/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
@@ -444,7 +444,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/layers/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/layers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/layers/" />
@@ -452,7 +452,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/neural-networks/training/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
@@ -460,7 +460,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/neural-networks/training/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/neural-networks/training/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/neural-networks/training/" />
@@ -468,7 +468,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/" />
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/" />
@@ -484,7 +484,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/pairs/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/pairs/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/pairs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/pairs/" />
@@ -492,7 +492,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/pairs/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/pairs/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/pairs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/pairs/" />
@@ -500,7 +500,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/counts/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/counts/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/counts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/counts/" />
@@ -508,7 +508,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/counts/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/counts/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/counts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/counts/" />
@@ -516,7 +516,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/rows/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/rows/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/rows/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/rows/" />
@@ -524,7 +524,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/rows/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/rows/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/rows/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/rows/" />
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/sample/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/sample/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/sample/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/sample/" />
@@ -540,7 +540,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/sample/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/sample/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/sample/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/sample/" />
@@ -548,7 +548,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/score/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/score/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/score/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/score/" />
@@ -556,7 +556,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/score/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/score/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/score/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/score/" />
@@ -564,7 +564,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/smooth/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/smooth/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/smooth/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/smooth/" />
@@ -572,7 +572,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/smooth/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/smooth/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/smooth/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/smooth/" />
@@ -580,7 +580,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/logits/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/logits/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/logits/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/logits/" />
@@ -588,7 +588,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/logits/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/logits/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/logits/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/logits/" />
@@ -596,7 +596,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-bigram/fit/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/fit/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/fit/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/fit/" />
@@ -604,7 +604,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-bigram/fit/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-bigram/fit/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-bigram/fit/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-bigram/fit/" />
@@ -612,7 +612,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/" />
@@ -620,7 +620,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/" />
@@ -628,7 +628,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/memory/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/memory/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/memory/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/memory/" />
@@ -636,7 +636,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/memory/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/memory/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/memory/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/memory/" />
@@ -644,7 +644,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/window/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/window/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/window/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/window/" />
@@ -652,7 +652,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/window/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/window/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/window/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/window/" />
@@ -660,7 +660,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/embedding/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/embedding/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
@@ -668,7 +668,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/embedding/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/embedding/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/embedding/" />
@@ -676,7 +676,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/hidden/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/hidden/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
@@ -684,7 +684,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/hidden/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/hidden/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/hidden/" />
@@ -692,7 +692,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/objective/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/objective/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/objective/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/objective/" />
@@ -700,7 +700,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/objective/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/objective/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/objective/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/objective/" />
@@ -708,7 +708,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/updates/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/updates/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/updates/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/updates/" />
@@ -716,7 +716,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/updates/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/updates/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/updates/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/updates/" />
@@ -724,7 +724,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/validation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/validation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/validation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/validation/" />
@@ -732,7 +732,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/validation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/validation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/validation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/validation/" />
@@ -740,7 +740,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/character-context/generate/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/generate/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/generate/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/generate/" />
@@ -748,7 +748,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/character-context/generate/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/character-context/generate/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/character-context/generate/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/character-context/generate/" />
@@ -756,7 +756,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
@@ -764,7 +764,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/" />
@@ -772,7 +772,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/start/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/start/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
@@ -780,7 +780,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/start/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/start/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/start/" />
@@ -788,7 +788,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/saturation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
@@ -796,7 +796,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/saturation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/saturation/" />
@@ -804,7 +804,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/fan-in/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
@@ -812,7 +812,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fan-in/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fan-in/" />
@@ -820,7 +820,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/diagnose/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
@@ -828,7 +828,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/diagnose/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/diagnose/" />
@@ -836,7 +836,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/normalize/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
@@ -844,7 +844,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/normalize/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/normalize/" />
@@ -852,7 +852,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/affine/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/affine/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
@@ -860,7 +860,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/affine/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/affine/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/affine/" />
@@ -868,7 +868,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/inference/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/inference/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
@@ -876,7 +876,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/inference/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/inference/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/inference/" />
@@ -884,7 +884,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/batch-normalization/fold/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fold/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
@@ -892,7 +892,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/batch-normalization/fold/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/batch-normalization/fold/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/batch-normalization/fold/" />
@@ -900,7 +900,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
@@ -908,7 +908,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/" />
@@ -916,7 +916,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/trace/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
@@ -924,7 +924,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/trace/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/trace/" />
@@ -932,7 +932,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/loss/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
@@ -940,7 +940,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/loss/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/loss/" />
@@ -948,7 +948,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/linear/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
@@ -956,7 +956,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/linear/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/linear/" />
@@ -964,7 +964,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/affine/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
@@ -972,7 +972,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/affine/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/affine/" />
@@ -980,7 +980,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/variance/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
@@ -988,7 +988,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/variance/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/variance/" />
@@ -996,7 +996,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/lookup/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
@@ -1004,7 +1004,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/lookup/" />
@@ -1012,7 +1012,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/check/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
@@ -1020,7 +1020,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/check/" />
@@ -1028,7 +1028,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/manual-backpropagation/train/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
@@ -1036,7 +1036,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/manual-backpropagation/train/" />

@@ -8,7 +8,7 @@
   <meta name="description" content="يعرف الوكيل الصوتي متى يلتقط الميكروفون كلاماً، لكن ذلك وحده لا يخبره هل أنهى المستخدم فكرته أم لا." />
   <meta name="author" content="Ibrahim Alobaid" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0E0D0B" />
+  <meta name="theme-color" content="#172028" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/" />
   <link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/" />
@@ -27,7 +27,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="كيف يعرف الوكيل الصوتي متى نتحدث ومتى ننتهي؟ VAD وEndpointing وTurn Detection" />
   <meta property="article:published_time" content="2026-11-21" />
-  <meta property="article:modified_time" content="2026-12-03" />
+  <meta property="article:modified_time" content="2026-12-14" />
   <meta property="article:author" content="https://ibrahim-dev.me/" />
   <meta property="article:section" content="هندسة الوكلاء الصوتيين" />
   <meta property="article:tag" content="voice-ai" />
@@ -45,13 +45,10 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="stylesheet" href="/assets/css/articles.css" />
   <script>document.documentElement.classList.add('js');</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/#article", "headline": "كيف يعرف الوكيل الصوتي متى نتحدث ومتى ننتهي؟ VAD وEndpointing وTurn Detection", "description": "يعرف الوكيل الصوتي متى يلتقط الميكروفون كلاماً، لكن ذلك وحده لا يخبره هل أنهى المستخدم فكرته أم لا.", "image": ["https://ibrahim-dev.me/articles/assets/voice-ai-engineering/turn-detection-cover-og.jpg", "https://ibrahim-dev.me/articles/assets/voice-ai-engineering/turn-detection-cover-1600.webp"], "datePublished": "2026-11-21", "dateModified": "2026-12-03", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "publisher": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "inLanguage": "ar", "mainEntityOfPage": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/", "url": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/", "wordCount": 1723, "timeRequired": "PT10M", "proficiencyLevel": "Intermediate", "keywords": "كشف النشاط الصوتي VAD, اكتشاف نهاية دور المستخدم في الوكيل الصوتي, Endpointing في التعرف على الكلام, متى يرد الوكيل الصوتي على المستخدم, شرح Turn Detection بالعربي, ضبط عتبات Silero VAD, مهلة الصمت في المساعد الصوتي, voice-ai, voice-agents, vad, endpointing, turn-detection, barge-in, real-time-audio, pipecat, python", "abstract": "يقدّر VAD هل يحتوي كل إطار صوتي على كلام، لكنه لا يعرف هل أنهى المتحدث فكرته. يحدد Endpointing انتهاء المقطع الصوتي الحالي، أما Turn Detection فيقرر هل حان دور الوكيل في الرد. مهلة الصمت الثابتة سهلة التنفيذ لكنها تخطئ في الاتجاهين: تقاطع المتحدث المتردد، وتؤخر الرد بعد الطلبات الواضحة. استخدام عتبتين مختلفتين للبدء والاستمرار، مع حد أدنى لمدة الكلام والصمت، يمنع VAD من التذبذب بسبب الضجيج أو التوقفات القصيرة. الكلام أثناء رد الوكيل قد يكون مقاطعة حقيقية أو Backchannel أو صدى أو ضجيجاً، فلا يكفي VAD وحده لإيقاف الوكيل. قيّم إدارة الأدوار على تسجيلات حقيقية معلَّمة يدوياً، بمقاييس مثل معدل الإغلاق المبكر وP95 لتأخير نهاية الدور والمقاطعات الخاطئة والفائتة.", "isPartOf": {"@type": "CreativeWorkSeries", "@id": "https://ibrahim-dev.me/ar/articles/voice-ai-engineering/#series", "url": "https://ibrahim-dev.me/ar/articles/voice-ai-engineering/", "name": "هندسة الوكلاء الصوتيين — من الصفر إلى الإنتاج", "description": "دليل هندسي متكامل من ١٦ مقالة لبناء الوكلاء الصوتيين: الصوت الرقمي، وتحويل الكلام إلى نص وبالعكس، وحالة المحادثة، والنقل الفوري، وكشف نهاية الدور، والمقاطعة، وزمن الاستجابة، والأدوات وRAG، والأمان، والتقييم، ومشروع ختامي جاهز للإنتاج.", "author": {"@id": "https://ibrahim-dev.me/#person"}, "inLanguage": "ar"}, "position": 9, "translationOfWork": {"@id": "https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/#article"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/#article", "headline": "كيف يعرف الوكيل الصوتي متى نتحدث ومتى ننتهي؟ VAD وEndpointing وTurn Detection", "description": "يعرف الوكيل الصوتي متى يلتقط الميكروفون كلاماً، لكن ذلك وحده لا يخبره هل أنهى المستخدم فكرته أم لا.", "image": ["https://ibrahim-dev.me/articles/assets/voice-ai-engineering/turn-detection-cover-og.jpg", "https://ibrahim-dev.me/articles/assets/voice-ai-engineering/turn-detection-cover-1600.webp"], "datePublished": "2026-11-21", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "publisher": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "inLanguage": "ar", "mainEntityOfPage": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/", "url": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/", "wordCount": 1723, "timeRequired": "PT10M", "proficiencyLevel": "Intermediate", "keywords": "كشف النشاط الصوتي VAD, اكتشاف نهاية دور المستخدم في الوكيل الصوتي, Endpointing في التعرف على الكلام, متى يرد الوكيل الصوتي على المستخدم, شرح Turn Detection بالعربي, ضبط عتبات Silero VAD, مهلة الصمت في المساعد الصوتي, voice-ai, voice-agents, vad, endpointing, turn-detection, barge-in, real-time-audio, pipecat, python", "abstract": "يقدّر VAD هل يحتوي كل إطار صوتي على كلام، لكنه لا يعرف هل أنهى المتحدث فكرته. يحدد Endpointing انتهاء المقطع الصوتي الحالي، أما Turn Detection فيقرر هل حان دور الوكيل في الرد. مهلة الصمت الثابتة سهلة التنفيذ لكنها تخطئ في الاتجاهين: تقاطع المتحدث المتردد، وتؤخر الرد بعد الطلبات الواضحة. استخدام عتبتين مختلفتين للبدء والاستمرار، مع حد أدنى لمدة الكلام والصمت، يمنع VAD من التذبذب بسبب الضجيج أو التوقفات القصيرة. الكلام أثناء رد الوكيل قد يكون مقاطعة حقيقية أو Backchannel أو صدى أو ضجيجاً، فلا يكفي VAD وحده لإيقاف الوكيل. قيّم إدارة الأدوار على تسجيلات حقيقية معلَّمة يدوياً، بمقاييس مثل معدل الإغلاق المبكر وP95 لتأخير نهاية الدور والمقاطعات الخاطئة والفائتة.", "isPartOf": {"@type": "CreativeWorkSeries", "@id": "https://ibrahim-dev.me/ar/articles/voice-ai-engineering/#series", "url": "https://ibrahim-dev.me/ar/articles/voice-ai-engineering/", "name": "هندسة الوكلاء الصوتيين — من الصفر إلى الإنتاج", "description": "دليل هندسي متكامل من ١٦ مقالة لبناء الوكلاء الصوتيين: الصوت الرقمي، وتحويل الكلام إلى نص وبالعكس، وحالة المحادثة، والنقل الفوري، وكشف نهاية الدور، والمقاطعة، وزمن الاستجابة، والأدوات وRAG، والأمان، والتقييم، ومشروع ختامي جاهز للإنتاج.", "author": {"@id": "https://ibrahim-dev.me/#person"}, "inLanguage": "ar"}, "position": 9, "translationOfWork": {"@id": "https://ibrahim-dev.me/articles/vad-endpointing-turn-detection/#article"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ibrahim-dev.me/ar/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://ibrahim-dev.me/ar/articles/"}, {"@type": "ListItem", "position": 3, "name": "كيف يعرف الوكيل الصوتي متى نتحدث ومتى ننتهي؟ VAD وEndpointing وTurn Detection", "item": "https://ibrahim-dev.me/ar/articles/vad-endpointing-turn-detection/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "ما هو كشف النشاط الصوتي (VAD) في الوكيل الصوتي؟", "acceptedAnswer": {"@type": "Answer", "text": "كشف النشاط الصوتي (Voice Activity Detection) مكوّن يقرأ الصوت الوارد على شكل إطارات قصيرة، ويقدّر لكل إطار احتمال وجود كلام. الكواشف البسيطة المعتمدة على طاقة الإشارة يخدعها الضجيج وصدى صوت الوكيل، أما النماذج المتعلّمة مثل Silero VAD فتعطي تقديراً أدق. لكن VAD يخبر الوكيل أن هناك من يتكلم، ولا يخبره هل أنهى المتحدث فكرته."}}, {"@type": "Question", "name": "ما الفرق بين VAD وEndpointing وTurn Detection؟", "acceptedAnswer": {"@type": "Answer", "text": "يجيب VAD عن سؤال: هل يوجد كلام الآن؟ ويحدد Endpointing أن المقطع الصوتي الحالي انتهى، غالباً من مدة الصمت وأحياناً من إشارات STT. أما Turn Detection فيتخذ القرار الأعلى: هل حان دور الوكيل في الرد؟ وقد يجمع بين VAD والنص ونبرة الكلام وسياق المحادثة. فقد يتوقف المستخدم عن الكلام وينتهي المقطع، بينما لا يزال الدور دوره."}}, {"@type": "Question", "name": "لماذا يقاطع الوكيل الصوتي المستخدم قبل أن يكمل كلامه؟", "acceptedAnswer": {"@type": "Answer", "text": "هذه حالة Premature endpointing، أي أن النظام يعدّ فترة صمت نهايةً لدور المستخدم. إذا كانت مهلة الصمت الثابتة قصيرة، يُغلق الدور والمستخدم لا يزال يفكر أو يبحث عن كلمة. من الحلول الممكنة: مهلة أطول أو تكيفية، أو كشف دلالي للدور يستفيد من النص والنبرة، والتحقق مما تعنيه فعلاً أحداث final في خدمة STT التي تستخدمها."}}, {"@type": "Question", "name": "كيف أختار مهلة الصمت المناسبة في Endpointing؟", "acceptedAnswer": {"@type": "Answer", "text": "لا توجد قيمة تصلح لكل الأنظمة. المهلة القصيرة تجعل الوكيل سريعاً لكنها تقاطع المتحدث المتردد، والطويلة تجعله بطيئاً بعد الطلبات الواضحة. القيم الواردة في التوثيق، مثل مثال 0.6 ثانية في استراتيجية Pipecat، أمثلة فقط. اضبط مهلة Endpointing على تسجيلات معلَّمة من مستخدميك ولغاتهم وأجهزتهم، وراقب معدل الإغلاق المبكر وP95 لتأخير نهاية الدور."}}, {"@type": "Question", "name": "هل يعني النص النهائي (Final Transcript) في STT أن المستخدم أنهى كلامه؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس بالضرورة. قد تعلّم خدمة تحويل الكلام إلى نص المقطع بأنه نهائي عندما يستقر نصه، حتى لو كان المستخدم على وشك أن يكمل. وبعض الخدمات ترسل أحداثاً منفصلة خاصة بنهاية اللفظ أو باكتمال الدور. اقرأ تعريف كل حدث في توثيق مزوّدك، ولا تعامل كل Final Transcript على أنه إشارة إلى أن المستخدم سلّم الدور للوكيل."}}, {"@type": "Question", "name": "كيف يميّز الوكيل الصوتي بين المقاطعة الحقيقية (Barge-In) والـBackchannel والصدى؟", "acceptedAnswer": {"@type": "Answer", "text": "لا يستطيع VAD وحده ذلك. أثناء حديث الوكيل قد يكون الصوت الملتقط مقاطعة حقيقية مثل «توقف»، أو Backchannel مثل «آها»، أو صدى صوت الوكيل نفسه عائداً من السماعة إلى الميكروفون، أو ضجيجاً خارجياً. لذلك تجمع الأنظمة الإنتاجية بين إلغاء الصدى (AEC) وSTT وعزل صوت المستخدم والتعامل التكيفي مع المقاطعات وتتبع موضع التشغيل قبل إيقاف الوكيل."}}]}</script>
 </head>
@@ -61,10 +58,9 @@
   <header class="nav is-scrolled" id="nav">
     <div class="wrap nav__inner">
       <a class="nav__brand" href="/ar/" aria-label="إبراهيم العبيد — الرئيسية">
-        <span class="monogram" aria-hidden="true">IA</span>
-        <span class="nav__name">إبراهيم العبيد</span>
+        <img src="/assets/ia/Ibrahim-Alobaid-light.svg" width="568" height="136" alt="" />
       </a>
-      <nav aria-label="Primary">
+      <nav aria-label="التنقل الرئيسي">
         <ul class="nav__links" id="nav-links">
           <li><a href="/ar/#about">نبذة</a></li>
           <li><a href="/ar/#work">الأعمال</a></li>
@@ -75,8 +71,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
-        <a class="lang-toggle" href="/articles/vad-endpointing-turn-detection/" hreflang="en" lang="en" aria-label="English">EN</a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+        <a class="lang-toggle" href="/articles/vad-endpointing-turn-detection/" hreflang="en" lang="en" aria-label="English">English</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -92,7 +88,7 @@
           <h1 class="post-hero__title">كيف يعرف الوكيل الصوتي متى نتحدث ومتى ننتهي؟ VAD وEndpointing وTurn Detection</h1>
           <p class="post-hero__dek">يعرف الوكيل الصوتي متى يلتقط الميكروفون كلاماً، لكن ذلك وحده لا يخبره هل أنهى المستخدم فكرته أم لا. نفصل في هذه المقالة بين Voice Activity Detection (VAD) وEndpointing وTurn Detection، ونرى كيف تعقّد التوقفات الطبيعية والمقاطعات كلّاً منها. ثم نبني بلغة Python مختبراً تعليمياً صغيراً لإدارة الأدوار ونختبره.</p>
           <div class="post-meta">
-            <a class="post-meta__author" href="/ar/#about"><img src="/assets/img/ibrahim-alobaid.jpg" width="44" height="44" alt="" loading="lazy" /><span><strong>إبراهيم العبيد</strong><span>مهندس ذكاء اصطناعي رئيسي في الذكاء الاصطناعي الطبي</span></span></a>
+            <a class="post-meta__author" href="/ar/#about"><img src="/assets/img/ibrahim-alobaid.jpg" width="44" height="44" alt="" loading="lazy" /><span><strong>إبراهيم العبيد</strong><span>مهندس ذكاء اصطناعي وبيانات</span></span></a>
             <span class="post-meta__facts">
               <span><time datetime="2026-11-21">21 تشرين الثاني 2026</time></span>
               <span>10 دقيقة قراءة</span>
@@ -417,9 +413,9 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
             <div>
               <p class="caps gold">بقلم</p>
               <p class="author-box__name">إبراهيم العبيد</p>
-              <p class="author-box__role">مهندس ذكاء اصطناعي رئيسي في الذكاء الاصطناعي الطبي · مؤسس مجتمع الذكاء الاصطناعي السوري</p>
+              <p class="author-box__role">مهندس ذكاء اصطناعي وبيانات · شريك مؤسّس في مجتمع الذكاء الاصطناعي السوري</p>
               <p class="author-box__bio">أبني وكلاء صوتيين وأنظمة نماذج لغوية تعمل في الإنتاج، وأعلّم الذكاء الاصطناعي التطبيقي للجيل القادم من المهندسين السوريين.</p>
-              <p class="author-box__links"><a href="/ar/" class="link-u">ibrahim-dev.me</a><a href="https://www.linkedin.com/in/ibrahimalobaid44/" target="_blank" rel="noopener" class="link-u">LinkedIn</a><a href="https://github.com/IbrahimAlobid2" target="_blank" rel="noopener" class="link-u">GitHub</a></p>
+              <p class="author-box__links"><a href="/ar/" class="link-u">ibrahim-dev.me</a><a href="https://www.linkedin.com/in/ibrahimalobaid44/" target="_blank" rel="noopener" class="link-u">LinkedIn</a><a href="https://github.com/IbrahimAlobaid" target="_blank" rel="noopener" class="link-u">GitHub</a></p>
             </div>
           </aside>
         </div>
@@ -441,8 +437,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
   </main>
   <footer class="footer">
     <div class="wrap footer__inner">
-      <a class="footer__brand" href="/ar/"><span class="monogram" aria-hidden="true">IA</span><span>© 2026 Ibrahim Alobaid</span></a>
-      <span class="footer__ar" lang="ar">نبني الذكاء، ونبني من يبنيه</span>
+      <a class="footer__brand" href="/ar/"><img src="/assets/ia/IA-light.svg" alt="" width="52" height="52"><span>© 2026 Ibrahim Alobaid</span></a>
       <a class="link-u" href="#top">العودة للأعلى ↑</a>
     </div>
   </footer>

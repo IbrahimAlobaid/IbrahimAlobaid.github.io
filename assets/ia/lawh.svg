@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 302" role="img" aria-labelledby="lawh-title lawh-description">
+  <title id="lawh-title">لوح للحفظ ومراجعة التلاوة</title>
+  <desc id="lawh-description">مصحف مفتوح على رحل، على يمينه سماعة للاستماع، وعلى يساره ميكروفون للتسميع. الخطوط رموز توضيحية دون نصّ قرآني.</desc>
+  <defs>
+    <pattern id="lawh-grid" width="31" height="31" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="8" r="1.45" fill="#465967"/>
+    </pattern>
+    <g id="lawh-star" stroke="#A4B0B6" stroke-width="1.8" fill="none">
+      <rect x="-14" y="-14" width="28" height="28"/>
+      <rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/>
+      <circle r="6" fill="#FF4628" stroke="none"/>
+    </g>
+    <g id="lawh-page">
+      <path d="M466 221Q385 186 266 195L284 62Q394 52 466 92Z" fill="#FF4628"/>
+      <path d="M466 214Q391 178 274 188L292 53Q383 44 466 82Z" fill="#A4B0B6" stroke="#172028" stroke-width="3"/>
+      <path d="M466 206Q386 170 281 180L299 45Q397 37 466 75Z" fill="#E2E7E9" stroke="#172028" stroke-width="3"/>
+      <path d="M466 197Q386 162 290 168L304 29Q410 28 466 70Z" fill="#FAFBF9" stroke="#172028" stroke-width="3"/>
+      <path d="M455 179Q390 152 304 155L317 43Q389 42 455 76Z" fill="none" stroke="#465967" stroke-width="2.7"/>
+      <path d="M451 173Q379 147 309 150L321 48Q403 51 451 80Z" fill="none" stroke="#A4B0B6" stroke-width="1.5"/>
+      <path d="M331 68Q384 70 439 92M330 85Q390 89 439 109M328 102Q391 107 439 125M326 119Q390 123 438 141M350 137Q378 138 411 148" stroke="#465967" stroke-width="5.6" fill="none"/>
+      <path d="M361 88L394 94" stroke="#FF4628" stroke-width="7"/>
+    </g>
+    <g id="lawh-wave" stroke-width="6">
+      <path d="M143 142V159M155 128V173M167 112V189M179 134V167M191 123V178M203 137V164" stroke="#FAFBF9"/>
+      <path d="M215 118V183M227 100V201M239 130V171M251 144V157" stroke="#FF4628"/>
+    </g>
+  </defs>
+  <rect width="932" height="302" fill="url(#lawh-grid)"/>
+  <path d="M306 195L337 218L531 286L548 271L386 195Z" fill="#A4B0B6"/>
+  <path d="M626 195L595 218L401 286L384 271L546 195Z" fill="#FAFBF9" stroke="#172028" stroke-width="3"/>
+  <path d="M390 261L422 247M542 261L510 247" fill="none" stroke="#FF4628" stroke-width="5"/>
+  <use href="#lawh-page"/>
+  <use href="#lawh-page" transform="translate(932) scale(-1 1)"/>
+  <path d="M466 70V197" stroke="#A4B0B6" stroke-width="3"/>
+  <path d="M589 31L608 30L622 203L609 193L600 207Z" fill="#FF4628"/>
+  <use href="#lawh-star" x="466" y="29"/>
+  <use href="#lawh-wave"/>
+  <use href="#lawh-wave" transform="translate(932) scale(-1 1)"/>
+  <g stroke="#FAFBF9" stroke-width="8" fill="none">
+    <path d="M813 161V143A50 50 0 0 1 913 143V161"/>
+    <path d="M18 151V159A47 47 0 0 0 112 159V151M65 206V228M38 228H92"/>
+  </g>
+  <rect x="38" y="76" width="54" height="112" rx="27" fill="#FAFBF9"/>
+  <path d="M37 114H56M37 129H56M37 144H56M74 114H93M74 129H93M74 144H93" stroke="#172028" stroke-width="5"/>
+  <rect x="803" y="145" width="29" height="57" rx="6" fill="#FAFBF9"/>
+  <rect x="894" y="145" width="29" height="57" rx="6" fill="#FAFBF9"/>
+  <path d="M833 142V205M893 142V205" stroke="#FF4628" stroke-width="8"/>
+  <circle cx="65" cy="95" r="5" fill="#FF4628"/>
+</svg>
