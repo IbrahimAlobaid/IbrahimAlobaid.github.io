@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 410" role="img" aria-labelledby="sensor-title sensor-desc">
+  <title id="sensor-title">منظومة الإدراك ودمج بيانات الحسّاسات في سيارة ذاتية القيادة</title>
+  <desc id="sensor-desc">رسم توضيحي لليدار على السقف، وكاميرتَي الرؤية المجسّمة، ووحدة القياس بالقصور الذاتي داخل السيارة، والرادار في المقدّمة.</desc>
+  <defs>
+    <pattern id="survey" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.5" fill="#A4B0B6"/>
+    </pattern>
+    <g id="tire">
+      <circle r="43" cx="15" cy="-10" fill="#172028"/>
+      <path d="M-21 -38L-2 -51L37 27L13 41Z" fill="#172028"/>
+      <circle r="43" fill="#172028" stroke="#465967" stroke-width="2"/>
+      <circle r="31" fill="#A4B0B6"/>
+      <circle r="27" fill="#172028"/>
+      <g fill="#E2E7E9">
+        <path id="spoke" d="M-3 0L-11 -27L-1 -29L3 -11L11 -27L14 -25L5 0Z"/>
+        <use href="#spoke" transform="rotate(72)"/>
+        <use href="#spoke" transform="rotate(144)"/>
+        <use href="#spoke" transform="rotate(216)"/>
+        <use href="#spoke" transform="rotate(288)"/>
+      </g>
+      <circle r="10" fill="#465967"/>
+      <circle r="5" fill="#FAFBF9"/>
+    </g>
+  </defs>
+
+  <!-- The projection and the field of view are illustrative, not measured to scale. -->
+  <rect width="932" height="410" fill="url(#survey)"/>
+  <g fill="none" stroke="#A4B0B6" stroke-width="1.7">
+    <path d="M25 230L583 386L801 300M118 203L319 124L842 270" stroke-dasharray="7 7"/>
+    <path d="M70 214L654 378M238 81L882 261" opacity=".55"/>
+  </g>
+  <path d="M128 227L313 155L763 281L580 358Z" fill="#A4B0B6" opacity=".53"/>
+  <path d="M172 230L342 170L716 273L553 338Z" fill="#465967"/>
+  <g stroke="#FF4628" fill="none" stroke-linecap="round">
+    <ellipse cx="422" cy="123" rx="311" ry="88" stroke-width="2.5" stroke-dasharray="1 10"/>
+    <ellipse cx="422" cy="123" rx="345" ry="102" stroke-width="4.5" stroke-dasharray="1 15"/>
+    <path d="M53 153A370 117 0 0 0 190 216M781 97A368 116 0 0 1 761 172" stroke-width="3"/>
+  </g>
+
+  <!-- Chassis and wheels -->
+  <path d="M156 151L535 204L737 228L733 270L577 339L163 224Z" fill="#172028"/>
+  <use href="#tire" transform="matrix(.91 .255 0 1 647 243)"/>
+  <use href="#tire" transform="matrix(.91 .255 0 1 247 225)"/>
+  <use href="#tire" transform="matrix(.91 .255 0 1 501 296)"/>
+
+  <!-- Near side, glasshouse and doors -->
+  <g stroke="#172028" stroke-linejoin="round" stroke-width="3">
+    <path d="M153 155L170 130L265 106Q279 103 306 111L391 135Q410 141 429 161L506 237L565 259L587 281L585 324L575 337L551 330L548 304C543 235 458 218 455 283L454 303L298 259L296 238C291 164 205 155 201 211L199 233L157 221L149 199Z" fill="#FAFBF9"/>
+    <path d="M171 130L317 73L401 57Q418 54 444 62L534 87Q552 93 568 111L647 185L507 239L423 157Q408 141 387 135L293 109Q275 104 259 108Z" fill="#FAFBF9"/>
+    <path d="M189 136L263 116Q275 112 293 118L386 144Q404 149 415 162L481 228L292 174L221 151Z" fill="#172028"/>
+    <path d="M413 148L547 96Q556 99 568 111L648 185Q578 220 507 239L429 163Z" fill="#172028"/>
+  </g>
+  <path d="M285 114L391 73L508 105L403 145Z" fill="#A4B0B6" opacity=".5"/>
+  <path d="M205 136L269 121L272 159Z M282 121L338 137L336 177L285 162Z M352 141L384 150Q397 153 410 166L459 217L349 185Z" fill="#465967"/>
+  <path d="M224 134L268 124L268 130L239 140Z M292 126L331 137L320 149L293 141Z M361 146L385 153L435 205L400 195Z" fill="#A4B0B6"/>
+  <path d="M430 151L545 106L634 184Q575 211 510 228Z" fill="#465967"/>
+  <path d="M451 146L516 121L600 197L559 213Z M527 117L544 110L625 184L613 190Z" fill="#A4B0B6" opacity=".48"/>
+  <path d="M155 164L196 175L197 218L154 207Z M302 208L440 248L439 290L305 252Z M553 288L580 293L578 325L556 319Z" fill="#A4B0B6"/>
+  <path d="M161 150L200 161L218 178L155 162Z" fill="#FF4628"/>
+  <path d="M205 168L485 247M277 170L277 190M343 185L341 252L350 270M454 222L449 278M303 246L450 287" fill="none" stroke="#465967" stroke-width="2"/>
+  <path d="M300 190l22 6M364 208l22 6" stroke="#172028" stroke-width="5" stroke-linecap="round"/>
+  <path d="M439 211L461 217L466 228L439 223L430 218Z" fill="#172028"/>
+  <path d="M427 202L446 207L451 216L441 219L424 213Z" fill="#FAFBF9" stroke="#172028" stroke-width="2.6"/>
+
+  <!-- Bonnet, headlamps, front bumper -->
+  <g stroke="#172028" stroke-width="3" stroke-linejoin="round">
+    <path d="M498 239Q570 222 648 185L711 205L736 222L587 282L561 263Z" fill="#FAFBF9"/>
+    <path d="M587 279L735 221L739 241L738 271L731 281L575 340L583 321Z" fill="#E2E7E9"/>
+    <path d="M546 265L585 274L736 217L739 230L589 289L554 280Z" fill="#172028"/>
+  </g>
+  <path d="M525 237L558 246L587 266L565 248L551 229Z M630 198L657 204L700 213L650 193Z" fill="#A4B0B6"/>
+  <path d="M554 271L586 279L620 266L615 275L586 286L562 279Z M704 234L733 222V228L712 237Z" fill="#FAFBF9"/>
+  <path d="M596 304L729 253L724 272L587 325Z" fill="#172028"/>
+  <path d="M600 295L615 289L607 302L599 306Z M714 251L731 245L729 253L722 256Z" fill="#465967"/>
+  <path d="M582 338L732 281" fill="none" stroke="#172028" stroke-width="5"/>
+
+  <!-- LiDAR sensor, stereo camera pair and front radar -->
+  <ellipse cx="408" cy="104" rx="39" ry="12" fill="#465967"/>
+  <path d="M378 79H438V102C438 115 378 115 378 102Z" fill="#172028"/>
+  <path d="M378 86C378 97 438 97 438 86V94C438 105 378 105 378 94Z" fill="#FF4628"/>
+  <ellipse cx="408" cy="79" rx="30" ry="9" fill="#FAFBF9" stroke="#172028" stroke-width="3"/>
+  <path d="M454 143L525 116L536 128L465 156Z" fill="#172028" stroke="#E2E7E9" stroke-width="2"/>
+  <g fill="#FF4628" stroke="#FAFBF9" stroke-width="2">
+    <circle cx="471" cy="146" r="6.5"/>
+    <circle cx="520" cy="127" r="6.5"/>
+  </g>
+  <path d="M645 269L678 256V275L645 288Z" fill="#FF4628" stroke="#172028" stroke-width="2"/>
+  <g stroke="#FF4628" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M754 263Q764 297 697 309M781 258Q802 309 708 325M807 252Q841 323 720 342"/>
+  </g>
+
+  <!-- Callouts are live type in the carousel and in the exported PDF. -->
+  <g fill="none" stroke="#172028" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M26 54H283L408 79M546 98L606 53H906M26 351H238L369 238M663 272V322L714 372H906"/>
+  </g>
+  <path d="M489 130L546 98" stroke="#FAFBF9" stroke-width="3"/>
+  <g fill="#FF4628" stroke="#FAFBF9" stroke-width="3">
+    <circle cx="408" cy="79" r="7.5"/>
+    <circle cx="369" cy="238" r="10"/>
+    <circle cx="663" cy="272" r="7.5"/>
+  </g>
+  <g fill="#172028" font-family="Plex, 'IBM Plex Sans', Arial, sans-serif" font-weight="650" font-size="37">
+    <text x="26" y="43">LiDAR</text>
+    <text x="906" y="43" text-anchor="end">Stereo Vision</text>
+    <text x="26" y="339">IMU</text>
+    <text x="906" y="360" text-anchor="end">Radar</text>
+  </g>
+</svg>

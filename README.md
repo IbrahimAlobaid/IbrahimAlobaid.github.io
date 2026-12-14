@@ -2,9 +2,7 @@
 
 Live at **https://ibrahim-dev.me** (English) and **https://ibrahim-dev.me/ar/** (Arabic).
 
-Static, bilingual personal site built on identity **2a · Classic Luxury**:
-Onyx `#0E0D0B` / Umber `#1B1814` / Ivory `#F3EEE3` / Gilt `#C6A15B` / Champagne `#E3CB94` / Antique `#8C6D2E`,
-Cormorant Garamond + Jost (Amiri + IBM Plex Sans Arabic for Arabic), the IA monogram and the Aleppine eight-point star.
+Static bilingual portfolio using **IA 01**. Original signature paths and project illustrations live in `assets/ia/`. The local IBM Plex Sans and IBM Plex Sans Arabic web fonts and OFL licenses live in `assets/fonts/`. See DESIGN.md for usage.
 
 ## Structure
 
@@ -77,5 +75,11 @@ Very wide left-to-right flowcharts are automatically re-oriented top-to-bottom s
 ## Run locally
 
 ```bash
-python -m http.server 5173
+python -m http.server 5173 --bind 127.0.0.1
 ```
+
+The bilingual profile assistant lives at `/#assistant` and `/ar/#assistant`.
+The static site answers the suggested questions from its published FAQ. Live
+chat and voice require a separately hosted assistant. Set `data-api` in
+`src/index.html` to the API base URL and rebuild to enable service discovery.
+On port 5173, local previews check port 7860 at `/api/assistant` by default.

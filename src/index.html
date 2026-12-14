@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="meta.title">Ibrahim Alobaid (إبراهيم العبيد) — Lead AI Engineer, Healthcare AI</title>
-  <meta name="description" data-i18n-content="meta.description" content="Ibrahim Alobaid (إبراهيم العبيد) is a Syrian Lead AI Engineer in Healthcare AI at Cardiac Rhythm, builder of real-time voice agents and LLM systems, and founder of the Syrian AI Community." />
+  <title data-i18n="meta.title">Ibrahim Alobaid (إبراهيم العبيد) — AI &amp; Data Engineer</title>
+  <meta name="description" data-i18n-content="meta.description" content="Ibrahim Alobaid (إبراهيم العبيد) is a Syrian Lead AI Engineer in Healthcare AI at Cardiac Rhythm, builder of real-time voice agents and LLM systems, and co-founder of the Syrian AI Community." />
   <meta name="author" content="Ibrahim Alobaid" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0E0D0B" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#FAFBF9" />
+  <meta name="color-scheme" content="light" />
   <meta name="msvalidate.01" content="0843A55FFD7749BCE7A070205606BB2C" />
 
   <link rel="canonical" href="https://ibrahim-dev.me/" data-ar-href="https://ibrahim-dev.me/ar/" />
@@ -21,17 +21,17 @@
   <meta property="og:url" content="https://ibrahim-dev.me/" data-ar-content="https://ibrahim-dev.me/ar/" />
   <meta property="og:locale" content="en_US" data-ar-content="ar_AR" />
   <meta property="og:locale:alternate" content="ar_AR" data-ar-content="en_US" />
-  <meta property="og:title" data-i18n-content="meta.ogTitle" content="Ibrahim Alobaid — Engineering intelligence. Building community." />
-  <meta property="og:description" data-i18n-content="meta.ogDescription" content="Lead AI Engineer in Healthcare AI · Voice AI & LLM systems · Founder of the Syrian AI Community." />
+  <meta property="og:title" data-i18n-content="meta.ogTitle" content="Ibrahim Alobaid — AI &amp; Data Engineer" />
+  <meta property="og:description" data-i18n-content="meta.ogDescription" content="Projects and articles on healthcare AI, voice agents and machine learning." />
   <meta property="og:image" content="https://ibrahim-dev.me/assets/img/og-ibrahim-alobaid.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Ibrahim Alobaid — Engineering intelligence. Building community." />
+  <meta property="og:image:alt" content="Ibrahim Alobaid — AI &amp; Data Engineer" />
   <meta property="profile:first_name" content="Ibrahim" />
   <meta property="profile:last_name" content="Alobaid" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" data-i18n-content="meta.ogTitle" content="Ibrahim Alobaid — Engineering intelligence. Building community." />
-  <meta name="twitter:description" data-i18n-content="meta.ogDescription" content="Lead AI Engineer in Healthcare AI · Voice AI & LLM systems · Founder of the Syrian AI Community." />
+  <meta name="twitter:title" data-i18n-content="meta.ogTitle" content="Ibrahim Alobaid — AI &amp; Data Engineer" />
+  <meta name="twitter:description" data-i18n-content="meta.ogDescription" content="Projects and articles on healthcare AI, voice agents and machine learning." />
   <meta name="twitter:image" content="https://ibrahim-dev.me/assets/img/og-ibrahim-alobaid.jpg" />
 
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -39,11 +39,10 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/IBMPlexSans.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/img/ibrahim-alobaid.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/assistant.css" />
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -85,7 +84,7 @@
           "height": 864,
           "caption": "Ibrahim Alobaid"
         },
-        "description": "Syrian AI engineer from Aleppo. Lead AI Engineer for Healthcare AI at Cardiac Rhythm and founder of the Syrian AI Community.",
+        "description": "Syrian AI engineer from Aleppo. Lead AI Engineer for Healthcare AI at Cardiac Rhythm and co-founder of the Syrian AI Community.",
         "jobTitle": "Lead AI Engineer",
         "worksFor": { "@type": "Organization", "name": "Cardiac Rhythm" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Aleppo University" },
@@ -104,7 +103,7 @@
         ],
         "sameAs": [
           "https://www.linkedin.com/in/ibrahimalobaid44/",
-          "https://github.com/IbrahimAlobid2"
+          "https://github.com/IbrahimAlobaid"
         ]
       },
       {
@@ -125,161 +124,336 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <!-- ============================== NAV ============================== -->
   <header class="nav" id="nav">
     <div class="wrap nav__inner">
-      <a class="nav__brand" href="#top" aria-label="Ibrahim Alobaid — home">
-        <span class="monogram" aria-hidden="true">IA</span>
-        <span class="nav__name" data-i18n="nav.name">Ibrahim Alobaid</span>
+      <a class="nav__brand" href="#top" aria-label="Ibrahim Alobaid" data-ar-aria-label="إبراهيم العبيد">
+        <img src="/assets/ia/Ibrahim-Alobaid.svg" width="568" height="136" alt="" />
       </a>
-
-      <nav aria-label="Primary">
+      <nav aria-label="Primary" data-ar-aria-label="التنقل الرئيسي">
         <ul class="nav__links" id="nav-links">
+          <li><a href="#top" data-i18n="nav.home">Home</a></li>
+          <li><a href="#work" data-i18n="nav.work">Projects</a></li>
+          <li><a href="/articles/" data-ar-href="/ar/articles/" data-i18n="nav.articles">Articles</a></li>
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
           <li><a href="#community" data-i18n="nav.community">Community</a></li>
-          <li><a href="#work" data-i18n="nav.work">Work</a></li>
-          <li><a href="#talks" data-i18n="nav.talks">Talks</a></li>
-          <li><a href="/articles/" data-ar-href="/ar/articles/" data-i18n="nav.articles">Articles</a></li>
-          <li><a href="#faq" data-i18n="nav.faq">Q&amp;A</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li class="mobile"><a href="#talks" data-i18n="nav.talks">Talks</a></li>
+          <li class="mobile"><a href="#assistant" data-i18n="nav.assistant">Ask about Ibrahim</a></li>
+          <li class="mobile"><a href="#faq" data-i18n="nav.faq">Q&amp;A</a></li>
         </ul>
       </nav>
-
       <div class="nav__actions">
-        <a class="lang-toggle" href="/ar/" data-ar-href="/" hreflang="ar" data-ar-hreflang="en" lang="ar" data-ar-lang="en" aria-label="العربية" data-i18n-aria="nav.langLabel" data-i18n="nav.lang">ع</a>
-        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
+        <a class="lang-toggle" href="/ar/" data-ar-href="/" hreflang="ar" data-ar-hreflang="en" lang="ar" data-ar-lang="en"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20Z"/></svg><span data-i18n="nav.lang">العربية</span></a>
+        <a class="btn btn--solid" href="#contact"><span data-i18n="nav.contact">Contact</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-ar-aria-label="القائمة"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__pattern pattern" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" data-i18n="hero.name">Ibrahim Alobaid</h1>
+          <p class="hero__role" data-i18n="hero.role">AI &amp; Data Engineer</p>
+          <p class="hero__intro" data-i18n="hero.intro">I build voice agents and healthcare AI systems. I share how they work through articles and hands-on experiments.</p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" href="#work"><span data-i18n="hero.projects">View projects</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="btn btn--solid" href="/articles/" data-ar-href="/ar/articles/"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-2v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><span data-i18n="hero.read">Read articles</span></a>
+          </div>
+          <div class="hero__links">
+            <div class="socials">
+          <a class="social" href="https://www.linkedin.com/in/ibrahimalobaid44/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span class="sr-only">LinkedIn</span></a>
+          <a class="social" href="https://github.com/IbrahimAlobaid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg><span class="sr-only">GitHub</span></a>
+          <a class="social" href="mailto:ibrahim.alobid44@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span class="sr-only"><span data-i18n="contact.email">Email</span></span></a>
+        </div>
+            <span class="location"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-i18n="hero.base">Aleppo, Syria</span></span>
+          </div>
+        </div>
+        <figure class="portrait">
+          <svg viewBox="0 0 680 610" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><path id="tick" d="M-7 0H7M0-7V7"/></defs>
+            <g class="survey" fill="none" stroke="#A4B0B6">
+              <circle cx="340" cy="305" r="287" stroke-dasharray="3 7"/>
+              <circle cx="340" cy="305" r="267"/>
+              <path d="M340 3V607M16 305H664" stroke-dasharray="5 5"/>
+              <g stroke="#465967" stroke-width="1.6">
+                <use href="#tick" x="76" y="76"/><use href="#tick" x="604" y="76"/>
+                <use href="#tick" x="76" y="534"/><use href="#tick" x="604" y="534"/>
+              </g>
+            </g>
+            <circle class="disc" cx="354" cy="318" r="243" fill="#FF4628"/>
+            <g class="orbit">
+              <ellipse cx="340" cy="305" rx="354" ry="136" stroke="#465967" fill="none" stroke-width="1.3"/>
+              <ellipse class="trace" cx="340" cy="305" rx="354" ry="136" stroke="#FF4628" fill="none" stroke-width="2.5" pathLength="100"/>
+              <circle cx="694" cy="305" r="6" fill="#172028"/>
+              <circle cx="-14" cy="305" r="8" fill="#FF4628"/>
+            </g>
+            <g fill="#FF4628">
+              <circle cx="126.4" cy="144.8" r="6"/><circle cx="607" cy="305" r="5"/>
+            </g>
+          </svg>
+          <img class="portrait__photo" src="/assets/img/ibrahim-alobaid.jpg" width="864" height="864"
+               alt="Ibrahim Alobaid" data-ar-alt="إبراهيم العبيد" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="hero__grid">
-          <div class="hero__copy">
-            <p class="hero__eyebrow caps reveal" data-i18n="hero.eyebrow">Lead AI Engineer · Team Lead · Community Builder</p>
-            <h1 class="hero__title display reveal" id="hero-title" data-delay="1">
-              <span data-i18n="hero.first">Ibrahim</span>
-              <span data-i18n="hero.last">Alobaid</span>
-            </h1>
-            <p class="hero__ar reveal" data-delay="2" data-i18n="hero.alt">إبراهيم العبيد</p>
-            <p class="hero__tagline reveal" data-delay="3" data-i18n="hero.tagline">Engineering intelligence. <em>Building community.</em></p>
-            <div class="hero__cta reveal" data-delay="4">
-              <a class="btn btn--solid" href="#work">
-                <span data-i18n="hero.cta1">Selected work</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-              </a>
-              <a class="btn btn--ghost" href="#contact"><span data-i18n="hero.cta2">Get in touch</span></a>
-            </div>
-            <dl class="hero__meta reveal" data-delay="4">
-              <dt data-i18n="hero.nowLabel">Now</dt>
-              <dd><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.now">Lead AI Engineer, Healthcare AI — Cardiac Rhythm (US · Remote)</span></dd>
-              <dt data-i18n="hero.baseLabel">Based</dt>
-              <dd data-i18n="hero.base">Aleppo, Syria</dd>
-            </dl>
+        <header class="section-head">
+          <h2 id="work-title" data-i18n="work.title">Selected projects</h2>
+          <div class="controls">
+            <button type="button" aria-controls="projects" aria-label="Previous project" data-i18n-aria="work.prev" data-step="-1"><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <button type="button" aria-controls="projects" aria-label="Next project" data-i18n-aria="work.next" data-step="1"><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
           </div>
-
-          <div class="hero__visual reveal" data-delay="2">
-            <figure class="portrait">
-              <img src="/assets/img/ibrahim-alobaid.jpg" width="864" height="864" alt="Ibrahim Alobaid (إبراهيم العبيد), Lead AI Engineer and founder of the Syrian AI Community" data-i18n-alt="hero.photoAlt" fetchpriority="high" />
-              <span class="monogram portrait__badge" aria-hidden="true">IA</span>
-            </figure>
-          </div>
+        </header>
+        <div class="work-grid" id="projects" tabindex="0" role="region" aria-labelledby="work-title">
+          <article class="work">
+            <div class="plate plate--cardiac-review"><img src="/assets/ia/cardiac-review.svg" alt="" loading="lazy" /></div>
+            <div class="work__top"><span class="caps" data-i18n="work.w1m">Cardiac Rhythm · 2026</span></div>
+            <h3 class="work__title" data-i18n="work.w1t">Remote cardiac monitoring</h3>
+            <p class="work__text" data-i18n="work.w1d">I lead the team building a platform that turns implanted device reports into alerts for doctors to review.</p>
+            <details><summary><span data-i18n="work.details">Project details</span></summary>
+            <ul class="work__points">
+              <li data-i18n="work.w1p1">Automated device-report processing and AI-assisted interpretation</li>
+              <li data-i18n="work.w1p2">Intelligent alerting and automated clinical reporting</li>
+              <li data-i18n="work.w1p3">Human-in-the-loop review for clinical accountability</li>
+            </ul>
+            <div class="work__foot"><span class="chip">Healthcare AI</span><span class="chip">LLMs</span><span class="chip">Clinical Workflows</span></div>
+          </details>
+          </article>
+          <article class="work">
+            <div class="plate plate--voice"><svg class="wave" viewBox="0 0 932 320" aria-hidden="true"><g transform="translate(0 160)" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <path d="M66 -3v6" style="--delay:-0ms"/>
+              <path d="M74 -3v6" style="--delay:-71ms"/>
+              <path d="M82 -3v6" style="--delay:-142ms"/>
+              <path d="M90 -3v6" style="--delay:-213ms"/>
+              <path d="M98 -3.5v7" style="--delay:-284ms"/>
+              <path d="M106 -3.5v7" style="--delay:-355ms"/>
+              <path d="M114 -4.5v9" style="--delay:-426ms"/>
+              <path d="M122 -5.5v11" style="--delay:-497ms"/>
+              <path d="M130 -6.5v13" style="--delay:-568ms"/>
+              <path d="M138 -6.5v13" style="--delay:-639ms"/>
+              <path d="M146 -12v24" style="--delay:-710ms"/>
+              <path d="M154 -18.5v37" style="--delay:-781ms"/>
+              <path d="M162 -22.5v45" style="--delay:-852ms"/>
+              <path d="M170 -20.5v41" style="--delay:-923ms"/>
+              <path d="M178 -26v52" style="--delay:-994ms"/>
+              <path d="M186 -39v78" style="--delay:-1065ms"/>
+              <path d="M194 -44v88" style="--delay:-1136ms"/>
+              <path d="M202 -37v74" style="--delay:-1207ms"/>
+              <path d="M210 -25.5v51" style="--delay:-1278ms"/>
+              <path d="M218 -36v72" style="--delay:-1349ms"/>
+              <path d="M226 -38v76" style="--delay:-1420ms"/>
+              <path d="M234 -30.5v61" style="--delay:-1491ms"/>
+              <path d="M242 -19.5v39" style="--delay:-1562ms"/>
+              <path d="M250 -19v38" style="--delay:-1633ms"/>
+              <path d="M258 -23.5v47" style="--delay:-1704ms"/>
+              <path d="M266 -25v50" style="--delay:-1775ms"/>
+              <path d="M274 -23v46" style="--delay:-1846ms"/>
+              <path d="M282 -20v40" style="--delay:-1917ms"/>
+              <path d="M290 -36v72" style="--delay:-1988ms"/>
+              <path d="M298 -50.5v101" style="--delay:-2059ms"/>
+              <path d="M306 -55v110" style="--delay:-2130ms"/>
+              <path d="M314 -45.5v91" style="--delay:-2201ms"/>
+              <path d="M322 -59.5v119" style="--delay:-2272ms"/>
+              <path d="M330 -86.5v173" style="--delay:-2343ms"/>
+              <path d="M338 -95.5v191" style="--delay:-2414ms"/>
+              <path d="M346 -79.5v159" style="--delay:-2485ms"/>
+              <path d="M354 -59.5v119" style="--delay:-2556ms"/>
+              <path d="M362 -89v178" style="--delay:-2627ms"/>
+              <path d="M370 -97.5v195" style="--delay:-2698ms"/>
+              <path d="M378 -81v162" style="--delay:-2769ms"/>
+              <path d="M386 -50.5v101" style="--delay:-2840ms"/>
+              <path d="M394 -53v106" style="--delay:-2911ms"/>
+              <path d="M402 -58.5v117" style="--delay:-2982ms"/>
+              <path d="M410 -49v98" style="--delay:-3053ms"/>
+              <path d="M418 -32v64" style="--delay:-3124ms"/>
+              <path d="M426 -20.5v41" style="--delay:-3195ms"/>
+              <path d="M434 -26v52" style="--delay:-3266ms"/>
+              <path d="M442 -28.5v57" style="--delay:-3337ms"/>
+              <path d="M450 -28.5v57" style="--delay:-3408ms"/>
+              <path d="M458 -23.5v47" style="--delay:-3479ms"/>
+              <path d="M466 -35v70" style="--delay:-3550ms"/>
+              <path d="M474 -51v102" style="--delay:-3621ms"/>
+              <path d="M482 -54v108" style="--delay:-3692ms"/>
+              <path d="M490 -40.5v81" style="--delay:-3763ms"/>
+              <path d="M498 -29v58" style="--delay:-3834ms"/>
+              <path d="M506 -35.5v71" style="--delay:-3905ms"/>
+              <path d="M514 -33v66" style="--delay:-3976ms"/>
+              <path d="M522 -26v52" style="--delay:-4047ms"/>
+              <path d="M530 -18v36" style="--delay:-4118ms"/>
+              <path d="M538 -25v50" style="--delay:-4189ms"/>
+              <path d="M546 -36v72" style="--delay:-4260ms"/>
+              <path d="M554 -41.5v83" style="--delay:-4331ms"/>
+              <path d="M562 -37v74" style="--delay:-4402ms"/>
+              <path d="M570 -35.5v71" style="--delay:-4473ms"/>
+              <path d="M578 -56.5v113" style="--delay:-4544ms"/>
+              <path d="M586 -68v136" style="--delay:-4615ms"/>
+              <path d="M594 -62.5v125" style="--delay:-4686ms"/>
+              <path d="M602 -43v86" style="--delay:-4757ms"/>
+              <path d="M610 -59v118" style="--delay:-4828ms"/>
+              <path d="M618 -73v146" style="--delay:-4899ms"/>
+              <path d="M626 -69v138" style="--delay:-4970ms"/>
+              <path d="M634 -49.5v99" style="--delay:-5041ms"/>
+              <path d="M642 -40v80" style="--delay:-5112ms"/>
+              <path d="M650 -51.5v103" style="--delay:-5183ms"/>
+              <path d="M658 -49.5v99" style="--delay:-5254ms"/>
+              <path d="M666 -37v74" style="--delay:-5325ms"/>
+              <path d="M674 -21v42" style="--delay:-5396ms"/>
+              <path d="M682 -25.5v51" style="--delay:-5467ms"/>
+              <path d="M690 -27v54" style="--delay:-5538ms"/>
+              <path d="M698 -25v50" style="--delay:-5609ms"/>
+              <path d="M706 -20.5v41" style="--delay:-5680ms"/>
+              <path d="M714 -21v42" style="--delay:-5751ms"/>
+              <path d="M722 -33v66" style="--delay:-5822ms"/>
+              <path d="M730 -39v78" style="--delay:-5893ms"/>
+              <path d="M738 -34v68" style="--delay:-5964ms"/>
+              <path d="M746 -20.5v41" style="--delay:-6035ms"/>
+              <path d="M754 -25v50" style="--delay:-6106ms"/>
+              <path d="M762 -22.5v45" style="--delay:-6177ms"/>
+              <path d="M770 -15v30" style="--delay:-6248ms"/>
+              <path d="M778 -8v16" style="--delay:-6319ms"/>
+              <path d="M786 -5.5v11" style="--delay:-6390ms"/>
+              <path d="M794 -4.5v9" style="--delay:-6461ms"/>
+              <path d="M802 -3.5v7" style="--delay:-6532ms"/>
+              <path d="M810 -3v6" style="--delay:-6603ms"/>
+              <path d="M818 -3v6" style="--delay:-6674ms"/>
+              <path d="M826 -3v6" style="--delay:-6745ms"/>
+              <path d="M834 -3v6" style="--delay:-6816ms"/>
+              <path d="M842 -3v6" style="--delay:-6887ms"/>
+              <path d="M850 -3v6" style="--delay:-6958ms"/>
+              <path d="M858 -3v6" style="--delay:-7029ms"/>
+              <path d="M866 -3v6" style="--delay:-7100ms"/></g></svg></div>
+            <div class="work__top"><span class="caps" data-i18n="work.w2m">Amani AI · 2025</span></div>
+            <h3 class="work__title" data-i18n="work.w2t">Multilingual voice agents</h3>
+            <p class="work__text" data-i18n="work.w2d">Production voice agents that hold natural conversations and run identity verification in Arabic, English and Turkish.</p>
+            <details><summary><span data-i18n="work.details">Project details</span></summary>
+            <ul class="work__points">
+              <li data-i18n="work.w2p1">Concurrent session orchestration with deterministic dialogue state</li>
+              <li data-i18n="work.w2p2">Latency cut through streaming, incremental decoding and parallel pipelines</li>
+              <li data-i18n="work.w2p3">Self-hosted STT, TTS and LLMs with GPU-aware quantization</li>
+            </ul>
+            <div class="work__foot"><span class="chip">Pipecat</span><span class="chip">WebRTC</span><span class="chip">STT / TTS</span><span class="chip">VAD</span></div>
+          </details>
+          </article>
+          <article class="work">
+            <div class="plate plate--sensor-fusion"><img src="/assets/ia/sensor-fusion.svg" alt="" loading="lazy" /></div>
+            <div class="work__top"><span class="caps" data-i18n="work.w4m">Graduation project · 2024</span></div>
+            <h3 class="work__title" data-i18n="work.w4t">Autonomous driving perception</h3>
+            <p class="work__text" data-i18n="work.w4d">A complete perception stack for self-driving, validated on the KITTI benchmark and the CARLA simulator.</p>
+            <details><summary><span data-i18n="work.details">Project details</span></summary>
+            <ul class="work__points">
+              <li data-i18n="work.w4p1">Classical vision (SIFT, ORB, HOG) through YOLOv3 → YOLOv10</li>
+              <li data-i18n="work.w4p2">Combining stereo vision, LiDAR, radar and IMU data</li>
+              <li data-i18n="work.w4p3">Multi-object tracking with DeepSORT</li>
+            </ul>
+            <div class="work__foot"><span class="chip">YOLO</span><span class="chip">LiDAR</span><span class="chip">KITTI</span><span class="chip">CARLA</span></div>
+          </details>
+          </article>
+          <article class="work">
+            <div class="plate plate--entity-resolution"><img src="/assets/ia/entity-resolution.svg" alt="" loading="lazy" /></div>
+            <div class="work__top"><span class="caps" data-i18n="work.w3m">Amani AI · 2025</span></div>
+            <h3 class="work__title" data-i18n="work.w3t">Entity resolution for AML</h3>
+            <p class="work__text" data-i18n="work.w3d">A deterministic pipeline that turns 150+ sanctions, PEP and watchlist sources into canonical risk profiles.</p>
+            <details><summary><span data-i18n="work.details">Project details</span></summary>
+            <ul class="work__points">
+              <li data-i18n="work.w3p1">Fault-tolerant scraping and ETL with retries, checkpointing and isolation</li>
+              <li data-i18n="work.w3p2">Priority-weighted merge and hash-based change detection</li>
+              <li data-i18n="work.w3p3">Reproducible FULL and DELTA exports with stable SHA-256 IDs</li>
+            </ul>
+            <div class="work__foot"><span class="chip">Entity Resolution</span><span class="chip">ETL</span><span class="chip">Python</span><span class="chip">Async Workers</span></div>
+          </details>
+          </article>
+          <article class="work">
+            <div class="plate plate--lawh"><img src="/assets/ia/lawh.svg" alt="" loading="lazy" /></div>
+            <div class="work__top"><span class="caps" data-i18n="work.w5m">Personal project</span></div>
+            <h3 class="work__title" data-i18n="work.w5t">Lawh</h3>
+            <p class="work__text" data-i18n="work.w5d">I brought Qur’an memorization, revision and recitation analysis together in Lawh.</p>
+            <details><summary><span data-i18n="work.details">Project details</span></summary>
+            <ul class="work__points">
+              <li data-i18n="work.w5p1">Listen to the passage and practice reciting it.</li>
+              <li data-i18n="work.w5p2">Review previous passages and analyze the recitation.</li>
+            </ul>
+          </details>
+          </article>
         </div>
       </div>
-      <a class="scroll-cue" href="#about" data-i18n="hero.scroll">Scroll</a>
     </section>
 
-    <!-- ============================== STATS ============================== -->
-    <section class="stats" aria-label="At a glance">
-      <div class="wrap stats__grid">
-        <div class="stat reveal">
-          <p class="stat__num">4<sup>+</sup></p>
-          <p class="stat__label" data-i18n="stats.years">Years building AI systems in production</p>
-        </div>
-        <div class="stat reveal" data-delay="1">
-          <p class="stat__num">2</p>
-          <p class="stat__label" data-i18n="stats.camps">Syrian AI Camps launched for the next generation</p>
-        </div>
-        <div class="stat reveal" data-delay="2">
-          <p class="stat__num">150<sup>+</sup></p>
-          <p class="stat__label" data-i18n="stats.sources">Intelligence sources unified in an AML pipeline</p>
-        </div>
-        <div class="stat reveal" data-delay="3">
-          <p class="stat__num">3</p>
-          <p class="stat__label" data-i18n="stats.langs">Languages spoken by voice agents I shipped</p>
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="writing-title" data-i18n="writing.title">Engineering articles</h2>
+          <a class="text-link" href="/articles/" data-ar-href="/ar/articles/"><span data-i18n="writing.cta">All articles</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </header>
+        <!--WRITING_CARDS-->
+      </div>
+    </section>
+
+    <section class="section" id="open-source" aria-labelledby="open-source-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="open-source-title" data-i18n="open-source.title">Open source</h2>
+          <a class="text-link" href="https://github.com/IbrahimAlobaid" target="_blank" rel="noopener">GitHub <svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </header>
+        <div class="repos">
+          <a class="repo" href="https://github.com/IbrahimAlobid2/Smart-Procurement-Agents" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">Smart Procurement Agents</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g1">A multi-agent system that searches regional e-commerce sites, extracts product data and writes an executive-ready procurement report.</p>
+            <p class="repo__meta"><span class="lang">Python</span><span>CrewAI · Agents</span></p>
+          </a>
+          <a class="repo" href="https://github.com/IbrahimAlobid2/DocumentProcessingRetrieval" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">Document Processing &amp; Retrieval</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g2">FastAPI service for semantic document search and RAG — MongoDB for metadata, Qdrant for vectors, Docker for deployment.</p>
+            <p class="repo__meta"><span class="lang">Python</span><span>RAG · Qdrant</span></p>
+          </a>
+          <a class="repo" href="https://github.com/IbrahimAlobid2/Car_Recommendation_Chatbot" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">Car Recommendation Chatbot</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g3">A ReAct chatbot that handles text, vision and SQL queries, with a provider factory for switching between OpenAI and Groq models.</p>
+            <p class="repo__meta"><span class="lang">Python</span><span>ReAct · FastAPI</span></p>
+          </a>
+          <a class="repo" href="https://github.com/IbrahimAlobid2/smart-tracker" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">Smart Tracker</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g4">Real-time object tracking with YOLO, DeepSORT and ByteTrack — speed estimation, line-crossing counts and a full Arabic interface.</p>
+            <p class="repo__meta"><span class="lang">Python</span><span>YOLO · Streamlit</span></p>
+          </a>
+          <a class="repo" href="https://github.com/IbrahimAlobid2/AI-Recipe-Generator" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">Image-to-Recipe Generator</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g5">Detects ingredients in a photo and generates a structured, healthy recipe with macros using vision models and LLaMA 3.3.</p>
+            <p class="repo__meta"><span class="lang">Python</span><span>Vision · LangChain</span></p>
+          </a>
+          <a class="repo" href="https://github.com/IbrahimAlobid2/AI-Workshop" target="_blank" rel="noopener">
+            <div class="repo__head"><span class="repo__name">AI Workshop</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p class="repo__text" data-i18n="work.g6">Open curriculum and notebooks from my workshops — helping students and developers build and deploy real-world AI.</p>
+            <p class="repo__meta"><span class="lang">Jupyter</span><span data-i18n="work.g6m">Teaching</span></p>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ============================== ABOUT ============================== -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="about.index">01 — About</span></p>
-          <h2 class="section-head__title display reveal" id="about-title" data-delay="1" data-i18n="about.title">Intelligence, <em>crafted.</em></h2>
+          <h2 id="about-title" data-i18n="about.title">About me</h2>
         </header>
-
         <div class="about">
-          <aside class="about__aside reveal">
-            <dl class="facts">
-              <div><dt data-i18n="about.f1k">Role</dt><dd data-i18n="about.f1v">Lead AI Engineer, Healthcare AI</dd></div>
-              <div><dt data-i18n="about.f2k">Company</dt><dd>Cardiac Rhythm</dd></div>
-              <div><dt data-i18n="about.f3k">Community</dt><dd data-i18n="about.f3v">Founder, Syrian AI Community</dd></div>
-              <div><dt data-i18n="about.f4k">Studying</dt><dd data-i18n="about.f4v">M.Sc. Artificial Intelligence, Aleppo University</dd></div>
-              <div><dt data-i18n="about.f5k">Languages</dt><dd data-i18n="about.f5v">Arabic · English</dd></div>
-            </dl>
-          </aside>
-
-          <div class="about__main">
-            <p class="about__lead reveal" data-i18n="about.lead">I design AI systems that hold up in the real world — from clinical workflows that read cardiac device data to voice agents that speak three languages — and I spend the rest of my time <em>building the people who build them.</em></p>
-            <div class="about__body reveal" data-delay="1">
-              <p data-i18n="about.p1">I'm an AI engineer with more than four years of hands-on experience across healthcare AI, real-time voice, compliance automation and computer vision. Today I lead the 0-to-1 build of an AI-powered remote monitoring platform for cardiac implantable devices at Cardiac Rhythm in the United States.</p>
-              <p data-i18n="about.p2">Outside of work I founded the Syrian AI Community, which launched Syria's first and second AI Camps, and co-founded the Aleppo Dev Community. I believe AI is learned by building something real — so that is how I teach it.</p>
-            </div>
-
-            <ol class="focus">
-              <li class="focus__item reveal">
-                <span class="focus__no">i.</span>
-                <span class="focus__title" data-i18n="about.fo1t">Healthcare AI</span>
-                <span class="focus__text" data-i18n="about.fo1d">Clinical workflows, automated reporting and human-in-the-loop decision support.</span>
-              </li>
-              <li class="focus__item reveal" data-delay="1">
-                <span class="focus__no">ii.</span>
-                <span class="focus__title" data-i18n="about.fo2t">Real-time Voice AI</span>
-                <span class="focus__text" data-i18n="about.fo2d">Low-latency multilingual agents with streaming STT/TTS and natural turn-taking.</span>
-              </li>
-              <li class="focus__item reveal">
-                <span class="focus__no">iii.</span>
-                <span class="focus__title" data-i18n="about.fo3t">Compliance &amp; Data Systems</span>
-                <span class="focus__text" data-i18n="about.fo3d">AML screening, entity resolution and fault-tolerant ETL at scale.</span>
-              </li>
-              <li class="focus__item reveal" data-delay="1">
-                <span class="focus__no">iv.</span>
-                <span class="focus__title" data-i18n="about.fo4t">LLMs, Agents &amp; Vision</span>
-                <span class="focus__text" data-i18n="about.fo4d">RAG, multi-agent systems, document intelligence and visual perception.</span>
-              </li>
-            </ol>
-          </div>
+          <p data-i18n="about.story">I studied Informatics Engineering at Aleppo University. For my graduation project, I combined cameras, LiDAR, radar and inertial measurements to help a car understand its surroundings.</p>
+          <p data-i18n="about.now">Over the past four years, I’ve worked with data from very different sources, from multilingual conversations to cardiac devices. Today I lead the team building a remote monitoring platform at Cardiac Rhythm.</p>
+          <p data-i18n="about.teach">I also co-founded the Syrian AI Community. In our workshops, students train models and test them on real problems.</p>
+          <a class="text-link" href="#assistant"><span data-i18n="nav.assistant">Ask about Ibrahim</span><svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- ============================== EXPERIENCE ============================== -->
-    <section class="section section--umber" id="experience" aria-labelledby="exp-title">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="exp.index">02 — Experience</span></p>
-          <h2 class="section-head__title display reveal" id="exp-title" data-delay="1" data-i18n="exp.title">From research <em>to production.</em></h2>
+          <h2 id="experience-title" data-i18n="experience.title">Experience</h2>
         </header>
-
         <ol class="timeline">
-          <li class="role reveal">
+          <li class="role">
             <p class="role__when"><span class="now" data-i18n="exp.present">Aug 2026 — Present</span></p>
             <div>
               <h3 class="role__title" data-i18n="exp.r1t">Lead AI Engineer, Healthcare AI</h3>
@@ -288,7 +462,7 @@
             </div>
             <div class="role__body">
               <ul>
-                <li data-i18n="exp.r1b1">Leading the end-to-end, 0-to-1 build of an AI-powered remote monitoring platform for cardiac implantable electronic devices (CIED) — owning technical vision, architecture and execution.</li>
+                <li data-i18n="exp.r1b1">I lead the design and development of a platform for monitoring cardiac implantable electronic devices (CIEDs) remotely.</li>
                 <li data-i18n="exp.r1b2">Architecting intelligent clinical workflows for automated device-report processing, medical data analysis and AI-assisted interpretation.</li>
                 <li data-i18n="exp.r1b3">Building automated clinical reporting, intelligent alerting and decision support, with human-in-the-loop review for reliability and accountability.</li>
               </ul>
@@ -296,7 +470,7 @@
             </div>
           </li>
 
-          <li class="role reveal">
+          <li class="role">
             <p class="role__when" data-i18n="exp.r2w">Apr 2025 — Aug 2026</p>
             <div>
               <h3 class="role__title" data-i18n="exp.r2t">AI Engineer</h3>
@@ -313,7 +487,7 @@
             </div>
           </li>
 
-          <li class="role reveal">
+          <li class="role">
             <p class="role__when" data-i18n="exp.r3w">Jul 2023 — Nov 2024</p>
             <div>
               <h3 class="role__title" data-i18n="exp.r3t">Computer Vision Engineer</h3>
@@ -328,7 +502,7 @@
             </div>
           </li>
 
-          <li class="role role--compact reveal">
+          <li class="role role--compact">
             <p class="role__when" data-i18n="exp.r4w">Oct 2022 — Nov 2023</p>
             <div>
               <h3 class="role__title" data-i18n="exp.r4t">Data Scientist</h3>
@@ -340,7 +514,7 @@
             </div>
           </li>
 
-          <li class="role role--compact reveal">
+          <li class="role role--compact">
             <p class="role__when" data-i18n="exp.r5w">May 2023 — Nov 2023</p>
             <div>
               <h3 class="role__title" data-i18n="exp.r5t">Remote Support Engineer</h3>
@@ -355,19 +529,70 @@
       </div>
     </section>
 
-    <!-- ============================== COMMUNITY ============================== -->
+    <section class="section" id="credentials" aria-labelledby="credentials-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="credentials-title" data-i18n="credentials.title">Education &amp; skills</h2>
+        </header>
+        <div class="creds">
+          <div>
+            <h3 class="caps" data-i18n="cred.edu">Education</h3>
+            <ul class="edu">
+              <li>
+                <p class="edu__deg" data-i18n="cred.e2">B.Eng. Informatics Engineering</p>
+                <p class="edu__meta" data-i18n="cred.e2m">Aleppo University · 2019 — 2024</p>
+              </li>
+            </ul>
+
+            <h3 class="caps" data-i18n="cred.certs">Certifications</h3>
+            <ul class="certs">
+              <li><span>Building Autonomous AI Agents with LangGraph</span><span>Feb 2025</span><small>Packt</small></li>
+              <li><span>ChatGPT Prompt Engineering for Developers</span><span>Jan 2025</span><small>DeepLearning.AI</small></li>
+              <li><span>Advanced Data Science</span><span>Aug 2024</span><small>Omdena</small></li>
+              <li><span>Prompt Engineering for Vision Models</span><span>Mar 2024</span><small>DeepLearning.AI</small></li>
+              <li><span>Improving Deep Neural Networks</span><span>Sep 2023</span><small>DeepLearning.AI</small></li>
+              <li><span>Foundations of Data Science</span><span>Sep 2023</span><small>Google</small></li>
+            </ul>
+          </div>
+
+          <div class="skills">
+            <h3 class="caps" data-i18n="cred.skills">Toolkit</h3>
+            <div class="skills__group">
+              <h4 data-i18n="cred.s1">AI &amp; Machine Learning</h4>
+              <div class="skills__list"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">Prompt Engineering</span><span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">VLMs</span></div>
+            </div>
+            <div class="skills__group">
+              <h4 data-i18n="cred.s2">Voice &amp; Real-time</h4>
+              <div class="skills__list"><span class="chip">Pipecat</span><span class="chip">WebRTC</span><span class="chip">STT / TTS</span><span class="chip">VAD</span><span class="chip">Streaming Inference</span><span class="chip">Session Orchestration</span></div>
+            </div>
+            <div class="skills__group">
+              <h4 data-i18n="cred.s3">Engineering</h4>
+              <div class="skills__list"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">MongoDB</span><span class="chip">Qdrant</span><span class="chip">n8n</span><span class="chip">Crawl4AI</span><span class="chip">ETL &amp; Scraping</span><span class="chip">Git</span></div>
+            </div>
+            <div class="skills__group">
+              <h4 data-i18n="cred.s4">Leadership</h4>
+              <div class="skills__list"><span class="chip" data-i18n="cred.k1">Team Leadership</span><span class="chip" data-i18n="cred.k2">0-to-1 Product Builds</span><span class="chip" data-i18n="cred.k3">Community Building</span><span class="chip" data-i18n="cred.k4">Partnerships</span><span class="chip" data-i18n="cred.k5">Public Speaking</span><span class="chip" data-i18n="cred.k6">Mentoring</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="community" aria-labelledby="community-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="com.index">03 — Community</span></p>
-          <h2 class="section-head__title display reveal" id="community-title" data-delay="1" data-i18n="com.title">From Aleppo to the world: <em>learning together.</em></h2>
-          <p class="section-head__lede reveal" data-delay="2" data-i18n="com.lede">The gap between what universities teach and what the AI industry needs is real. I build communities that close it — through camps, workshops, hackathons and honest mentorship.</p>
+          <h2 id="community-title" data-i18n="community.title">Community &amp; teaching</h2>
         </header>
-
         <div class="community-grid">
-          <article class="ccard ccard--feature reveal">
-            <div class="pattern-corner pattern" aria-hidden="true"></div>
-            <p class="ccard__role caps" data-i18n="com.c1r">Founder · 2026 — Present</p>
+          <article class="ccard ccard--feature">
+            <ul class="university-logos" aria-label="Universities" data-ar-aria-label="الجامعات">
+              <li><img src="/assets/universities/idlib.png" width="400" height="372" loading="lazy" alt="Idlib University" data-ar-alt="جامعة إدلب" /></li>
+              <li><img src="/assets/universities/aleppo.png" width="500" height="500" loading="lazy" alt="University of Aleppo" data-ar-alt="جامعة حلب" /></li>
+              <li><img src="/assets/universities/damascus.webp" width="250" height="250" loading="lazy" alt="Damascus University" data-ar-alt="جامعة دمشق" /></li>
+              <li><img src="/assets/universities/latakia.png" width="450" height="154" loading="lazy" alt="Latakia University" data-ar-alt="جامعة اللاذقية" /></li>
+              <li><img src="/assets/universities/homs.png" width="300" height="300" loading="lazy" alt="Homs University" data-ar-alt="جامعة حمص" /></li>
+            </ul>
+            <p class="ccard__role caps" data-i18n="com.c1r">Co-founder · 2026 — Present</p>
             <h3 class="ccard__title" data-i18n="com.c1t">Syrian AI Community</h3>
             <p class="ccard__title-ar" data-i18n="com.c1alt">مجتمع الذكاء الاصطناعي السوري</p>
             <p class="ccard__text" data-i18n="com.c1d">A national community connecting Syrian students, engineers and companies around applied AI. We launched the first and second Syrian AI Camps and now tour universities to prepare students for the global AI job market.</p>
@@ -379,143 +604,29 @@
             </ul>
           </article>
 
-          <article class="ccard ccard--small reveal" data-delay="1">
+          <article class="ccard ccard--small">
             <p class="ccard__role caps" data-i18n="com.c2r">Co-Founder · 2025 — Present</p>
             <h3 class="ccard__title" data-i18n="com.c2t">Aleppo Dev Community</h3>
             <p class="ccard__title-ar" data-i18n="com.c2alt">مجتمع مطوري حلب</p>
             <p class="ccard__text" data-i18n="com.c2d">A home for developers in Aleppo — partnerships, events and public outreach that connect local talent with opportunity.</p>
           </article>
 
-          <article class="ccard ccard--small reveal" data-delay="2">
+          <article class="ccard ccard--small">
             <p class="ccard__role caps" data-i18n="com.c3r">Trainer · Aleppo University</p>
             <h3 class="ccard__title" data-i18n="com.c3t">Spring &amp; Autumn AI Workshops</h3>
             <p class="ccard__text" data-i18n="com.c3d">Hands-on AI training for university students — less theory, more “can you use what you learned to solve a real problem?”</p>
           </article>
         </div>
-
-        <div class="quote-band reveal">
-          <span class="monogram" aria-hidden="true">IA</span>
-          <blockquote>
-            <p data-i18n="com.quote">We build intelligence — <em>and the people who build it.</em></p>
-            <p class="quote-ar" lang="ar">نبني الذكاء، ونبني من يبنيه</p>
-            <cite class="caps" data-i18n="com.cite">Syrian AI Community</cite>
-          </blockquote>
-        </div>
       </div>
     </section>
 
-    <!-- ============================== WORK ============================== -->
-    <section class="section section--umber" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="work.index">04 — Selected Work</span></p>
-          <h2 class="section-head__title display reveal" id="work-title" data-delay="1" data-i18n="work.title">Systems that <em>ship.</em></h2>
-          <p class="section-head__lede reveal" data-delay="2" data-i18n="work.lede">A selection of production systems and research I've led or built — from clinical AI to autonomous perception.</p>
-        </header>
-
-        <div class="work-grid">
-          <article class="work reveal">
-            <div class="work__top"><span class="work__no">01</span><span class="caps" data-i18n="work.w1m">Cardiac Rhythm · 2026</span></div>
-            <h3 class="work__title" data-i18n="work.w1t">CIED Remote Monitoring Platform</h3>
-            <p class="work__text" data-i18n="work.w1d">An AI-powered platform for remote monitoring of cardiac implantable electronic devices, built from zero.</p>
-            <ul class="work__points">
-              <li data-i18n="work.w1p1">Automated device-report processing and AI-assisted interpretation</li>
-              <li data-i18n="work.w1p2">Intelligent alerting and automated clinical reporting</li>
-              <li data-i18n="work.w1p3">Human-in-the-loop review for clinical accountability</li>
-            </ul>
-            <div class="work__foot"><span class="chip">Healthcare AI</span><span class="chip">LLMs</span><span class="chip">Clinical Workflows</span></div>
-          </article>
-
-          <article class="work reveal" data-delay="1">
-            <div class="work__top"><span class="work__no">02</span><span class="caps" data-i18n="work.w2m">Amani AI · 2025</span></div>
-            <h3 class="work__title" data-i18n="work.w2t">Real-time Multilingual Voice Agents</h3>
-            <p class="work__text" data-i18n="work.w2d">Production voice agents that hold natural conversations and run identity verification in Arabic, English and Turkish.</p>
-            <ul class="work__points">
-              <li data-i18n="work.w2p1">Concurrent session orchestration with deterministic dialogue state</li>
-              <li data-i18n="work.w2p2">Latency cut through streaming, incremental decoding and parallel pipelines</li>
-              <li data-i18n="work.w2p3">Self-hosted STT, TTS and LLMs with GPU-aware quantization</li>
-            </ul>
-            <div class="work__foot"><span class="chip">Pipecat</span><span class="chip">WebRTC</span><span class="chip">STT / TTS</span><span class="chip">VAD</span></div>
-          </article>
-
-          <article class="work reveal">
-            <div class="work__top"><span class="work__no">03</span><span class="caps" data-i18n="work.w3m">Amani AI · 2025</span></div>
-            <h3 class="work__title" data-i18n="work.w3t">AML Entity Resolution &amp; Golden Profiles</h3>
-            <p class="work__text" data-i18n="work.w3d">A deterministic pipeline that turns 150+ sanctions, PEP and watchlist sources into canonical risk profiles.</p>
-            <ul class="work__points">
-              <li data-i18n="work.w3p1">Fault-tolerant scraping and ETL with retries, checkpointing and isolation</li>
-              <li data-i18n="work.w3p2">Priority-weighted merge and hash-based change detection</li>
-              <li data-i18n="work.w3p3">Reproducible FULL and DELTA exports with stable SHA-256 IDs</li>
-            </ul>
-            <div class="work__foot"><span class="chip">Entity Resolution</span><span class="chip">ETL</span><span class="chip">Python</span><span class="chip">Async Workers</span></div>
-          </article>
-
-          <article class="work reveal" data-delay="1">
-            <div class="work__top"><span class="work__no">04</span><span class="caps" data-i18n="work.w4m">Graduation project · 2024</span></div>
-            <h3 class="work__title" data-i18n="work.w4t">Autonomous Driving Perception</h3>
-            <p class="work__text" data-i18n="work.w4d">A complete perception stack for self-driving, validated on the KITTI benchmark and the CARLA simulator.</p>
-            <ul class="work__points">
-              <li data-i18n="work.w4p1">Classical vision (SIFT, ORB, HOG) through YOLOv3 → YOLOv10</li>
-              <li data-i18n="work.w4p2">Stereo vision and LiDAR fusion — 3D detection accuracy up 30%</li>
-              <li data-i18n="work.w4p3">Multi-object tracking with DeepSORT</li>
-            </ul>
-            <div class="work__foot"><span class="chip">YOLO</span><span class="chip">LiDAR</span><span class="chip">KITTI</span><span class="chip">CARLA</span></div>
-          </article>
-        </div>
-
-        <div class="repos-head">
-          <h3 class="reveal" data-i18n="work.reposTitle">Open source, <em class="gold">on GitHub.</em></h3>
-          <a class="btn btn--ghost reveal" href="https://github.com/IbrahimAlobid2" target="_blank" rel="noopener">
-            <span data-i18n="work.reposCta">All repositories</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-
-        <div class="repos">
-          <a class="repo reveal" href="https://github.com/IbrahimAlobid2/Smart-Procurement-Agents" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">Smart Procurement Agents</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g1">A multi-agent system that searches regional e-commerce sites, extracts product data and writes an executive-ready procurement report.</p>
-            <p class="repo__meta"><span class="lang">Python</span><span>CrewAI · Agents</span></p>
-          </a>
-          <a class="repo reveal" data-delay="1" href="https://github.com/IbrahimAlobid2/DocumentProcessingRetrieval" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">Document Processing &amp; Retrieval</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g2">FastAPI service for semantic document search and RAG — MongoDB for metadata, Qdrant for vectors, Docker for deployment.</p>
-            <p class="repo__meta"><span class="lang">Python</span><span>RAG · Qdrant</span></p>
-          </a>
-          <a class="repo reveal" data-delay="2" href="https://github.com/IbrahimAlobid2/Car_Recommendation_Chatbot" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">Car Recommendation Chatbot</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g3">A ReAct chatbot that handles text, vision and SQL queries, with a provider factory for switching between OpenAI and Groq models.</p>
-            <p class="repo__meta"><span class="lang">Python</span><span>ReAct · FastAPI</span></p>
-          </a>
-          <a class="repo reveal" href="https://github.com/IbrahimAlobid2/smart-tracker" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">Smart Tracker</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g4">Real-time object tracking with YOLO, DeepSORT and ByteTrack — speed estimation, line-crossing counts and a full Arabic interface.</p>
-            <p class="repo__meta"><span class="lang">Python</span><span>YOLO · Streamlit</span></p>
-          </a>
-          <a class="repo reveal" data-delay="1" href="https://github.com/IbrahimAlobid2/AI-Recipe-Generator" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">Image-to-Recipe Generator</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g5">Detects ingredients in a photo and generates a structured, healthy recipe with macros using vision models and LLaMA 3.3.</p>
-            <p class="repo__meta"><span class="lang">Python</span><span>Vision · LangChain</span></p>
-          </a>
-          <a class="repo reveal" data-delay="2" href="https://github.com/IbrahimAlobid2/AI-Workshop" target="_blank" rel="noopener">
-            <div class="repo__head"><span class="repo__name">AI Workshop</span><svg class="repo__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p class="repo__text" data-i18n="work.g6">Open curriculum and notebooks from my workshops — helping students and developers build and deploy real-world AI.</p>
-            <p class="repo__meta"><span class="lang">Jupyter</span><span data-i18n="work.g6m">Teaching</span></p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== TALKS ============================== -->
     <section class="section" id="talks" aria-labelledby="talks-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="talks.index">05 — Talks &amp; Events</span></p>
-          <h2 class="section-head__title display reveal" id="talks-title" data-delay="1" data-i18n="talks.title">On stage, <em>in the room.</em></h2>
+          <h2 id="talks-title" data-i18n="talks.title">Talks &amp; events</h2>
         </header>
-
         <ol class="talks">
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t1w">Nov 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t1t">Does AI really save your time?</h3>
@@ -523,7 +634,7 @@
             </div>
             <p class="talk__where" data-i18n="talks.t1p">Syrian AI Community</p>
           </li>
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t2w">Nov 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t2t">Introducing the Syrian AI Community</h3>
@@ -531,7 +642,7 @@
             </div>
             <p class="talk__where" data-i18n="talks.t2p">Homs University</p>
           </li>
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t3w">Nov 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t3t">Startup Syria Hackathon</h3>
@@ -539,7 +650,7 @@
             </div>
             <p class="talk__where" data-i18n="talks.t3p">Aleppo University</p>
           </li>
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t4w">Oct 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t4t">The AI job market — reality and roadmap</h3>
@@ -547,7 +658,7 @@
             </div>
             <p class="talk__where" data-i18n="talks.t4p">Syrian AI Community</p>
           </li>
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t5w">Oct 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t5t">Ethos AI Conference</h3>
@@ -555,7 +666,7 @@
             </div>
             <p class="talk__where" data-i18n="talks.t5p">Community partner</p>
           </li>
-          <li class="talk reveal">
+          <li class="talk">
             <p class="talk__when" data-i18n="talks.t6w">2025 — 2026</p>
             <div>
               <h3 class="talk__title" data-i18n="talks.t6t">Syrian AI Camp &amp; seasonal workshops</h3>
@@ -567,180 +678,109 @@
       </div>
     </section>
 
-    <!-- ============================== WRITING ============================== -->
-    <section class="section section--umber" id="writing" aria-labelledby="writing-title">
+    <section class="section" id="assistant" aria-labelledby="assistant-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="writing.index">06 — Writing</span></p>
-          <h2 class="section-head__title display reveal" id="writing-title" data-delay="1" data-i18n="writing.title">Engineering, <em>in writing.</em></h2>
-          <p class="section-head__lede reveal" data-delay="2" data-i18n="writing.lede">Train a neural network, build a character-level language model, or follow the 16-part voice agent guide. Each series includes experiments you can run in Python.</p>
+          <h2 id="assistant-title" data-i18n="assistant.title">Ask about Ibrahim</h2>
         </header>
-        <!--WRITING_CARDS-->
-        <div class="writing__cta reveal">
-          <a class="btn btn--ghost" href="/articles/" data-ar-href="/ar/articles/">
-            <span data-i18n="writing.cta">All articles</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== NOTES ============================== -->
-    <section class="section" id="notes" aria-labelledby="notes-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="notes.index">07 — Notes</span></p>
-          <h2 class="section-head__title display reveal" id="notes-title" data-delay="1" data-i18n="notes.title">Notes on <em>leadership.</em></h2>
-          <p class="section-head__lede reveal" data-delay="2" data-i18n="notes.lede">Short thoughts on building AI, teaching it, and leading the people who make it real.</p>
-        </header>
-
-        <div class="notes">
-          <article class="note reveal">
-            <div class="note__top"><span class="caps" data-i18n="notes.series">Notes on Leadership</span><span class="note__no">No. 01</span></div>
-            <p class="note__quote" data-i18n="notes.n1">A good model starts with a <em>good question.</em></p>
-            <div class="note__foot"><span class="caps">Ibrahim Alobaid</span><span class="monogram" aria-hidden="true">IA</span></div>
-          </article>
-          <article class="note note--ivory reveal" data-delay="1">
-            <div class="note__top"><span class="caps" data-i18n="notes.series2">Notes on Learning</span><span class="note__no">No. 02</span></div>
-            <p class="note__quote" data-i18n="notes.n2">Courses teach the concepts. <em>Building</em> teaches you AI.</p>
-            <div class="note__foot"><span class="caps">Ibrahim Alobaid</span><span class="monogram" aria-hidden="true">IA</span></div>
-          </article>
-          <article class="note note--gilt reveal" data-delay="2">
-            <div class="note__top"><span class="caps" data-i18n="notes.series3">Notes on Tools</span><span class="note__no">No. 03</span></div>
-            <p class="note__quote" data-i18n="notes.n3">AI should <em>save</em> your time — not become another subscription.</p>
-            <div class="note__foot"><span class="caps">Ibrahim Alobaid</span><span class="monogram" aria-hidden="true">IA</span></div>
-          </article>
-        </div>
-        <div class="notes-cta reveal">
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/ibrahimalobaid44/recent-activity/all/" target="_blank" rel="noopener">
-            <span data-i18n="notes.cta">Read more on LinkedIn</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CREDENTIALS ============================== -->
-    <section class="section section--umber" id="credentials" aria-labelledby="cred-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="cred.index">08 — Credentials</span></p>
-          <h2 class="section-head__title display reveal" id="cred-title" data-delay="1" data-i18n="cred.title">Foundations &amp; <em>craft.</em></h2>
-        </header>
-
-        <div class="creds">
-          <div>
-            <h3 class="caps reveal" data-i18n="cred.edu">Education</h3>
-            <ul class="edu">
-              <li class="reveal">
-                <p class="edu__deg" data-i18n="cred.e1">M.Sc. Artificial Intelligence</p>
-                <p class="edu__meta" data-i18n="cred.e1m">Aleppo University · 2025 — Present</p>
-              </li>
-              <li class="reveal">
-                <p class="edu__deg" data-i18n="cred.e2">B.Eng. Informatics Engineering</p>
-                <p class="edu__meta" data-i18n="cred.e2m">Aleppo University · 2019 — 2024</p>
-              </li>
-            </ul>
-
-            <h3 class="caps reveal" style="margin-top:56px" data-i18n="cred.certs">Certifications</h3>
-            <ul class="certs" style="margin-top:0">
-              <li class="reveal"><span>Building Autonomous AI Agents with LangGraph</span><span>Feb 2025</span><small>Packt</small></li>
-              <li class="reveal"><span>ChatGPT Prompt Engineering for Developers</span><span>Jan 2025</span><small>DeepLearning.AI</small></li>
-              <li class="reveal"><span>Advanced Data Science</span><span>Aug 2024</span><small>Omdena</small></li>
-              <li class="reveal"><span>Prompt Engineering for Vision Models</span><span>Mar 2024</span><small>DeepLearning.AI</small></li>
-              <li class="reveal"><span>Improving Deep Neural Networks</span><span>Sep 2023</span><small>DeepLearning.AI</small></li>
-              <li class="reveal"><span>Foundations of Data Science</span><span>Sep 2023</span><small>Google</small></li>
-            </ul>
+        <div class="assistant__grid" data-assistant data-api="">
+          <div class="assistant__panel">
+            <h3 class="display" data-i18n="assistant.chat">Text chat</h3>
+            <div class="assistant__log" role="log" data-chat-log>
+              <p data-i18n="assistant.greeting">What would you like to know about Ibrahim Alobaid?</p>
+            </div>
+            <div class="assistant__prompts" data-chat-prompts>
+              <button type="button" data-i18n="assistant.prompt1" data-answer="#answer-4">What does Ibrahim work on?</button>
+              <button type="button" data-i18n="assistant.prompt2" data-answer="#answer-3">What is the Syrian AI Community?</button>
+            </div>
+            <form class="assistant__form" data-chat-form>
+              <label class="sr-only" for="assistant-question" data-i18n="assistant.question">Your question about Ibrahim</label>
+              <input id="assistant-question" dir="auto" maxlength="700" required />
+              <button class="btn btn--solid" type="submit" data-i18n="assistant.send">Send</button>
+            </form>
+            <p class="assistant__status" role="status" data-chat-status></p>
           </div>
-
-          <div class="skills">
-            <h3 class="caps reveal" data-i18n="cred.skills">Toolkit</h3>
-            <div class="skills__group reveal">
-              <h4 data-i18n="cred.s1">AI &amp; Machine Learning</h4>
-              <div class="skills__list"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">Prompt Engineering</span><span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">VLMs</span></div>
+          <div class="assistant__panel assistant__panel--voice">
+            <div class="assistant__voice-mark" aria-hidden="true"><img src="/assets/ia/IA-light.svg" width="64" height="64" alt=""></div>
+            <h3 class="display" data-i18n="assistant.voice">Voice call in Arabic</h3>
+            <p data-i18n="assistant.disclosure">You’ll hear an AI-generated version of Ibrahim’s voice. The assistant speaks about him and cannot speak on his behalf.</p>
+            <p class="assistant__note" data-i18n="assistant.voicePrivacy">The call uses your microphone and sends audio to a transcription service. This site does not record the call.</p>
+            <div class="assistant__controls">
+              <button class="btn btn--solid" type="button" data-call-start data-i18n="assistant.start">Start call</button>
+              <button class="btn btn--ghost" type="button" data-call-mute hidden data-i18n="assistant.mute">Mute microphone</button>
+              <button class="btn btn--ghost" type="button" data-call-end hidden data-i18n="assistant.end">End call</button>
             </div>
-            <div class="skills__group reveal">
-              <h4 data-i18n="cred.s2">Voice &amp; Real-time</h4>
-              <div class="skills__list"><span class="chip">Pipecat</span><span class="chip">WebRTC</span><span class="chip">STT / TTS</span><span class="chip">VAD</span><span class="chip">Streaming Inference</span><span class="chip">Session Orchestration</span></div>
-            </div>
-            <div class="skills__group reveal">
-              <h4 data-i18n="cred.s3">Engineering</h4>
-              <div class="skills__list"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">MongoDB</span><span class="chip">Qdrant</span><span class="chip">n8n</span><span class="chip">Crawl4AI</span><span class="chip">ETL &amp; Scraping</span><span class="chip">Git</span></div>
-            </div>
-            <div class="skills__group reveal">
-              <h4 data-i18n="cred.s4">Leadership</h4>
-              <div class="skills__list"><span class="chip" data-i18n="cred.k1">Team Leadership</span><span class="chip" data-i18n="cred.k2">0-to-1 Product Builds</span><span class="chip" data-i18n="cred.k3">Community Building</span><span class="chip" data-i18n="cred.k4">Partnerships</span><span class="chip" data-i18n="cred.k5">Public Speaking</span><span class="chip" data-i18n="cred.k6">Mentoring</span></div>
-            </div>
+            <p class="assistant__status" role="status" data-call-status></p>
+            <audio data-call-audio autoplay hidden></audio>
+            <div class="assistant__caption" role="log" lang="ar" dir="rtl" data-call-reply hidden></div>
           </div>
         </div>
+        <p class="assistant__note assistant__fallback">
+          <a class="link-u" href="#faq" data-i18n="assistant.faq">Browse the published Q&amp;A</a>
+        </p>
       </div>
     </section>
 
-    <!-- ============================== Q&A ============================== -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-head__index caps reveal"><span data-i18n="faq.index">09 — Q&amp;A</span></p>
-          <h2 class="section-head__title display reveal" id="faq-title" data-delay="1" data-i18n="faq.title">Questions, <em>answered.</em></h2>
-          <p class="section-head__lede reveal" data-delay="2" data-i18n="faq.lede">Everything people usually ask about me — my work, my community and how to reach me.</p>
+          <h2 id="faq-title" data-i18n="faq.title">Common questions</h2>
         </header>
-
         <div class="faq">
-          <details class="faq__item reveal" open>
+          <details class="faq__item" open>
             <summary><span class="faq__q" data-i18n="faq.q1">Who is Ibrahim Alobaid?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p data-i18n="faq.a1">Ibrahim Alobaid (<bdi lang="ar">إبراهيم العبيد</bdi>) is a Syrian AI engineer from Aleppo with more than four years of experience building production AI systems. He is Lead AI Engineer for Healthcare AI at Cardiac Rhythm, a US company, and the founder of the Syrian AI Community.</p></div>
+            <div class="faq__a"><p data-i18n="faq.a1">Ibrahim Alobaid (<bdi lang="ar">إبراهيم العبيد</bdi>) is a Syrian AI engineer from Aleppo with more than four years of experience building production AI systems. He is Lead AI Engineer for Healthcare AI at Cardiac Rhythm, a US company, and a co-founder of the Syrian AI Community.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q2">What does Ibrahim Alobaid work on at Cardiac Rhythm?</span><span class="faq__icon" aria-hidden="true"></span></summary>
             <div class="faq__a"><p data-i18n="faq.a2">He leads the 0-to-1 development of an AI-powered remote monitoring platform for cardiac implantable electronic devices (CIED). He owns the architecture and delivery of automated device-report processing, clinical reporting, intelligent alerting and human-in-the-loop decision support.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q3">What is the Syrian AI Community?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p data-i18n="faq.a3">The Syrian AI Community is a national community founded by Ibrahim Alobaid that connects Syrian students, engineers and companies around applied AI. It launched the first and second Syrian AI Camps and runs a university tour across Homs, Aleppo and Idlib to prepare students for the global AI job market.</p></div>
+            <div class="faq__a"><p id="answer-3" data-i18n="faq.a3">The Syrian AI Community is a national community co-founded by Ibrahim Alobaid that connects Syrian students, engineers and companies around applied AI. It launched the first and second Syrian AI Camps and runs a university tour across Homs, Aleppo and Idlib to prepare students for the global AI job market.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q4">What are his areas of expertise?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p data-i18n="faq.a4">Healthcare AI and clinical workflows, real-time multilingual voice agents, large language models (LLMs) and RAG, multi-agent systems, AML compliance and entity resolution, and computer vision for autonomous driving.</p></div>
+            <div class="faq__a"><p id="answer-4" data-i18n="faq.a4">Healthcare AI and clinical workflows, real-time multilingual voice agents, large language models (LLMs) and RAG, multi-agent systems, AML compliance and entity resolution, and computer vision for autonomous driving.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q5">Which technologies does he work with?</span><span class="faq__icon" aria-hidden="true"></span></summary>
             <div class="faq__a"><p data-i18n="faq.a5">Mainly Python, FastAPI, LangChain, LangGraph, CrewAI, Pipecat, WebRTC, Docker, MongoDB, Qdrant, YOLO and OpenCV, alongside self-hosted speech and language models.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q6">Where did Ibrahim Alobaid study?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p data-i18n="faq.a6">He holds a Bachelor of Engineering in Informatics Engineering from Aleppo University (2019–2024) and is currently pursuing a Master's degree in Artificial Intelligence at Aleppo University.</p></div>
+            <div class="faq__a"><p data-i18n="faq.a6">He earned a degree in Informatics Engineering at Aleppo University in 2024.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q7">Where is he based?</span><span class="faq__icon" aria-hidden="true"></span></summary>
             <div class="faq__a"><p data-i18n="faq.a7">He is based in Aleppo, Syria, and works remotely with teams in the United States and the United Kingdom.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q8">Is he available for talks, workshops or mentoring?</span><span class="faq__icon" aria-hidden="true"></span></summary>
             <div class="faq__a"><p data-i18n="faq.a8">Yes. He regularly speaks at universities and conferences, trains students in applied AI, and is open to mentoring and community partnerships. Past events include the Syrian AI Camps, the Startup Syria Hackathon at Aleppo University and the Ethos AI Conference.</p></div>
           </details>
-          <details class="faq__item reveal">
+          <details class="faq__item">
             <summary><span class="faq__q" data-i18n="faq.q9">How can I contact Ibrahim Alobaid?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__a"><p data-i18n="faq.a9">By email at ibrahim.alobid44@gmail.com, or through LinkedIn (linkedin.com/in/ibrahimalobaid44) and GitHub (github.com/IbrahimAlobid2).</p></div>
+            <div class="faq__a"><p data-i18n="faq.a9">By email at ibrahim.alobid44@gmail.com, or through LinkedIn (linkedin.com/in/ibrahimalobaid44) and GitHub (github.com/IbrahimAlobaid).</p></div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ============================== CONTACT ============================== -->
-    <section class="section section--umber contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__pattern pattern" aria-hidden="true"></div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <span class="monogram reveal" aria-hidden="true">IA</span>
-        <p class="caps gold reveal" data-i18n="contact.index">10 — Contact</p>
-        <h2 class="contact__title display reveal" id="contact-title" data-delay="1" data-i18n="contact.title">Let's build <em>something intelligent.</em></h2>
-        <p class="contact__text reveal" data-delay="2" data-i18n="contact.text">Open to conversations about AI systems, healthcare AI, speaking, mentoring and community partnerships.</p>
-        <a class="contact__mail reveal" data-delay="3" href="mailto:ibrahim.alobid44@gmail.com">ibrahim.alobid44@gmail.com</a>
-        <div class="socials reveal" data-delay="4">
+        <header class="section-head">
+          <h2 id="contact-title" data-i18n="contact.title">Get in touch</h2>
+        </header>
+        <div class="contact__body">
+          <p data-i18n="contact.text">Have an engineering project in mind, a workshop to plan or a question about an article? Write to me.</p>
+          <a class="contact__mail" dir="ltr" href="mailto:ibrahim.alobid44@gmail.com">ibrahim.alobid44@gmail.com <svg class="forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <div class="socials">
           <a class="social" href="https://www.linkedin.com/in/ibrahimalobaid44/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
             LinkedIn
           </a>
-          <a class="social" href="https://github.com/IbrahimAlobid2" target="_blank" rel="noopener">
+          <a class="social" href="https://github.com/IbrahimAlobaid" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
             GitHub
           </a>
@@ -749,21 +789,21 @@
             <span data-i18n="contact.email">Email</span>
           </a>
         </div>
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <div class="footer__brand">
-        <span class="monogram" aria-hidden="true">IA</span>
-        <span>© <span id="year">2026</span> Ibrahim Alobaid</span>
-      </div>
-      <span class="footer__ar" lang="ar">نبني الذكاء، ونبني من يبنيه</span>
-      <a class="link-u" href="#top" data-i18n="footer.top">Back to top ↑</a>
+      <a href="#top"><img width="568" height="136" src="/assets/ia/Ibrahim-Alobaid-light.svg" alt="Ibrahim Alobaid" /></a>
+      <span dir="ltr">© <span id="year">2026</span> Ibrahim Alobaid</span>
+      <a href="#top" class="text-link"><span data-i18n="footer.top">Back to top</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
 
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>

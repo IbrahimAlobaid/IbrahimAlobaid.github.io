@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 318" role="img" aria-labelledby="review-title review-desc">
+  <title id="review-title">من تقارير أجهزة القلب إلى مراجعة الطبيب</title>
+  <desc id="review-desc">على اليمين رزم من التقارير، وفي الوسط إشارة تتّجه إلى شاشة تُبرز تنبيهًا ذا أولوية أمام طبيب يراجعه. الرسم توضيحي.</desc>
+  <defs>
+    <pattern id="review-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="11" r="1.5" fill="#A4B0B6"/>
+    </pattern>
+    <g id="page-edge" stroke="#172028" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M0 0L84 34L196 -11V0L84 45L0 11Z" fill="#FAFBF9"/>
+      <path d="M0 0L84 34V45L0 11Z" fill="#465967"/>
+    </g>
+    <g id="page-block">
+      <use href="#page-edge" y="44"/>
+      <use href="#page-edge" y="33"/>
+      <use href="#page-edge" y="22"/>
+      <use href="#page-edge" y="11"/>
+      <use href="#page-edge"/>
+    </g>
+    <g id="report-sheet" stroke-linejoin="round">
+      <path d="M0 0L112 -45L196 -11L84 34Z" fill="#FAFBF9" stroke="#172028" stroke-width="2.6"/>
+      <g transform="matrix(1 -.4018 1 .405 0 0)">
+        <path d="M12 13H56M12 64H98M12 72H72" stroke="#465967" stroke-width="4"/>
+        <path d="M88 13H100" stroke="#FF4628" stroke-width="7"/>
+        <path d="M12 42H33L39 33L45 48L53 22L60 55L69 36L77 42H101" stroke="#172028" stroke-width="4" fill="none"/>
+      </g>
+    </g>
+    <g id="review-row">
+      <rect width="226" height="27" fill="#E2E7E9"/>
+      <circle cx="14" cy="13" r="6" fill="#465967"/>
+      <path d="M27 10H83M27 18H65M182 14H208" stroke="#465967" stroke-width="4"/>
+      <path d="M99 14H111L117 9L122 20L127 5L134 15H161" fill="none" stroke="#465967" stroke-width="2.7"/>
+    </g>
+  </defs>
+  <rect width="932" height="318" fill="url(#review-grid)"/>
+
+  <!-- Report volume, illustrated without assigning numbers to the platform. -->
+  <path d="M568 231L730 153L929 231L767 307Z" fill="#A4B0B6" opacity=".62"/>
+  <g transform="translate(676 54)">
+    <use href="#page-block" y="110"/>
+    <use href="#page-block" y="55"/>
+    <use href="#page-block"/>
+    <path d="M163 3L185 -6V5L163 14Z" fill="#FF4628"/>
+    <use href="#report-sheet"/>
+  </g>
+  <g transform="translate(575 128)">
+    <use href="#page-block" y="55"/>
+    <use href="#page-block"/>
+    <path d="M0 33L84 67L196 22V33L84 78L0 44Z" fill="#FF4628" stroke="#172028" stroke-width="2.2"/>
+    <use href="#report-sheet"/>
+  </g>
+  <g transform="translate(726 164)">
+    <use href="#page-block" y="33"/>
+    <use href="#page-edge" y="22"/>
+    <use href="#page-edge" y="11"/>
+    <use href="#page-edge"/>
+    <use href="#report-sheet"/>
+  </g>
+  <g transform="translate(630 236) scale(.86)">
+    <use href="#page-edge" y="22"/>
+    <use href="#page-edge" y="11"/>
+    <use href="#page-edge"/>
+    <use href="#report-sheet"/>
+    <path d="M156 6L180 -4V7L156 17Z" fill="#FF4628"/>
+  </g>
+
+  <!-- The brand accent ties the paper trail to the highlighted item on screen. -->
+  <path d="M557 156H531L518 139L507 188L490 96L476 211L463 150L455 156H421" fill="none" stroke="#FF4628" stroke-width="7" stroke-linejoin="miter"/>
+  <path d="M435 138L413 156L435 174" fill="none" stroke="#FF4628" stroke-width="7"/>
+  <circle cx="557" cy="156" r="6" fill="#FF4628"/>
+
+  <!-- Physician's workstation -->
+  <path d="M7 297H395" stroke="#172028" stroke-width="3"/>
+  <path d="M200 217H262L269 269H292L309 279H166L179 269H198Z" fill="#A4B0B6" stroke="#172028" stroke-width="3"/>
+  <path d="M200 217H262L265 245H200Z" fill="#465967"/>
+  <path d="M83 28H376L387 37V226L376 235H83Z" fill="#465967" stroke="#172028" stroke-width="3"/>
+  <rect x="77" y="27" width="300" height="209" rx="6" fill="#172028"/>
+  <rect x="88" y="38" width="278" height="178" fill="#FAFBF9"/>
+  <path d="M113 39V214" stroke="#A4B0B6" stroke-width="2"/>
+  <path d="M94 53H107M100.5 46V60" stroke="#FF4628" stroke-width="5"/>
+  <path d="M96 74H105M96 85H105M96 96H105" stroke="#465967" stroke-width="4"/>
+  <path d="M126 53H206M321 53H351" stroke="#172028" stroke-width="6"/>
+  <rect x="126" y="68" width="226" height="69" fill="#172028"/>
+  <path d="M126 68H135V137H126Z" fill="#FF4628"/>
+  <path d="M147 103H163L172 96L179 104H192L197 117L206 80L215 124L223 102L233 102Q246 89 260 102H277" stroke="#FAFBF9" stroke-width="4" fill="none"/>
+  <path d="M313 81L336 121H290Z" fill="#FF4628"/>
+  <path d="M313 95V108" stroke="#172028" stroke-width="4.5"/>
+  <circle cx="313" cy="114" r="2.6" fill="#172028"/>
+  <use href="#review-row" x="126" y="144"/>
+  <use href="#review-row" x="126" y="178"/>
+  <circle cx="228" cy="226" r="3.2" fill="#FAFBF9"/>
+  <path d="M190 279H326L344 296H176Z" fill="#465967" stroke="#172028" stroke-width="2.5"/>
+  <path d="M200 285H321M194 291H329" stroke="#E2E7E9" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <path d="M353 296Q355 277 374 282Q383 285 384 296Z" fill="#FAFBF9" stroke="#172028" stroke-width="3"/>
+
+  <!-- A clinician, shown from behind, reviews the highlighted report. -->
+  <g stroke="#172028" stroke-linejoin="round" stroke-width="3">
+    <path d="M67 145L108 107L146 122L151 149L149 162L159 178L149 181L147 196Q146 203 134 204L117 204L116 227L57 222L73 185Z" fill="#FAFBF9"/>
+    <path d="M74 173L94 161L103 183L116 197L135 202L117 205L116 223L69 208Z" fill="#A4B0B6" stroke="none"/>
+    <path d="M64 196Q62 181 50 171Q29 148 44 121L55 112L50 103Q67 105 77 96Q91 83 121 91L128 87L148 100Q163 108 154 124L145 130L128 120L115 131L118 158L106 167L92 174L89 192Z" fill="#172028"/>
+    <path d="M107 163Q95 147 89 160Q84 176 101 181" fill="#FAFBF9"/>
+    <path d="M100 157L143 150H158L155 164L143 167L138 153M93 164L99 169" fill="none" stroke-width="3.7"/>
+    <path d="M52 146Q46 127 69 115L91 110L65 124Z" fill="#465967" stroke="none"/>
+    <path d="M11 298L14 255Q17 234 43 220L67 204L116 217L156 236Q181 247 192 298Z" fill="#FAFBF9"/>
+    <path d="M45 221L55 193L107 199L128 222L73 210Z" fill="#E2E7E9"/>
+    <path d="M101 214L141 240L158 298H146L123 247Z" fill="#A4B0B6" stroke="none"/>
+    <path d="M118 221L140 242L134 251L152 254L159 298M176 298Q166 267 150 262" fill="none"/>
+    <path d="M53 213Q25 232 46 273M108 208Q154 211 162 259" stroke-width="5.5" fill="none"/>
+    <circle cx="46" cy="275" r="11" fill="#465967"/>
+    <circle cx="46" cy="275" r="5" fill="#FAFBF9" stroke="none"/>
+  </g>
+</svg>
