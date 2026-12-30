@@ -900,6 +900,18 @@ def flow_lesson(lang: str) -> Article:
     )
 
 
+def cache_lesson(lang: str) -> Article:
+    ar = lang == "ar"
+    return Article(
+        lang=lang, slug="kv-cache", n=4, date="2026-12-30", level="",
+        meta={"category": "من الانتباه إلى هندسة الوكلاء" if ar else "From Attention to AI Agents"},
+        title="ما الذي يتذكّره النموذج بين كلمتين؟ · KV Cache" if ar else "What does a model keep between words? · KV Cache",
+        description="تتبّع توليد ثلاث كلمات، واختبر ذاكرة المفاتيح والقيم في رأس انتباه صغير، واحسب حجمها عند إطالة المحادثة." if ar else
+                    "Follow a three-word example, test a KV cache on a tiny attention head and calculate how much memory a growing conversation takes.",
+        cover="/articles/assets/kv-cache/cover.jpg",
+    )
+
+
 def attention_page(lesson: Article, editions: dict[str, Article]) -> str:
     template = ROOT / "src" / "articles" / lesson.slug / f"{lesson.lang}.html"
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lesson.lang,
@@ -909,6 +921,7 @@ def attention_page(lesson: Article, editions: dict[str, Article]) -> str:
                   "self-attention": "https://jalammar.github.io/illustrated-transformer/",
                   "rope": "https://arxiv.org/abs/2104.09864",
                   "information-flow": "https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md",
+                  "kv-cache": "https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms",
               }[lesson.slug]}
     metadata = [
         f'<link rel="canonical" href="{lesson.url}">',
@@ -1170,7 +1183,7 @@ def build() -> dict:
             raise ValueError(f"Mismatched chapters in {slug}")
         collections[slug] = editions
     lessons = [{lang: make(lang) for lang in ("en", "ar")}
-               for make in (attention_lesson, rope_lesson, flow_lesson)]
+               for make in (attention_lesson, rope_lesson, flow_lesson, cache_lesson)]
     guide_cards = {lang: "".join(neural_networks.teaser(editions[lang][0]) for editions in collections.values()) for lang in ("en", "ar")}
     series = json.loads((ROOT / "src" / "articles" / "series.json").read_text(encoding="utf-8"))
     legacy_faqs = json.loads((ROOT / "src" / "articles" / "faqs.json").read_text(encoding="utf-8"))

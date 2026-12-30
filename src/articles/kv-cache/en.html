@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What does a model keep between words? · KV Cache</title><link rel="icon" href="/assets/ia/IA.svg">
+@@meta@@
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/kv-cache/cache.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/articles/" title="Back to articles"><img src="/assets/ia/IA.svg" alt="IA"><strong>From Attention to AI Agents</strong></a>
+<div class="tools"><a class="language" lang="ar" hreflang="ar" href="/ar/articles/kv-cache/">العربية</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">Contents <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> LESSON 04 OF 30 <em></em><bdi>KV CACHE</bdi></div>
+<h1>What does a model<br>keep between words?</h1>
+<p class="sample" dir="ltr">Time flies <mark>fast</mark></p>
+<p>When the model reads “fast”, it needs the two words before it. Must it compute their keys and values again? Switch between the two methods and watch the orange cells.</p>
+<div class="go"><a href="#steps" class="primary">Start reading <span>↓</span></a><a href="#lab">Try the cache</a></div>
+<a class="prev" href="/articles/information-flow/">← Lesson 03 · Information flow graphs</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroNet" viewBox="0 0 540 342" role="img" aria-label="A key and a value per word, with one query reading all three"></svg></div>
+<div class="switch" id="modes"><button>With cache</button><button>Recompute</button></div>
+<figcaption id="heroNote" aria-live="polite"></figcaption></figure></div>
+<div class="wrap layout"><nav id="chapters"><div class="navcap">In this lesson</div><div id="toc"></div><a class="return" href="/articles/information-flow/">Lesson 03 · Information flow</a><a class="return" href="/articles/">All articles ↗</a></nav>
+<article>
+<section id="steps" data-title="One generation step">
+<div class="label">01 <em></em> FROM PREDICTION TO INPUT</div>
+<h2>We predicted a word. Is it in the cache yet?</h2>
+<p>At the end of the <a href="/articles/information-flow/#lab">information flow lesson</a> we added a ninth column to a grid of eight. Nothing changed in the view from an older column. Let’s turn that observation into code, starting with one word from Sebastian Raschka’s example.</p>
+<p>Feed in “Time”. The model turns it into a vector and sends it through the layers. Out comes a score for each token in the vocabulary. Suppose we choose “flies”. It is now visible on screen, but no layer has processed it yet. Where are its key and value?</p>
+<div class="panel"><div class="cap">Follow one pass at a time <button class="text" id="play">Play ▷</button></div>
+<div id="rounds" dir="ltr" class="switch"><button>1 · Time</button><button>2 · flies</button><button>3 · fast</button></div>
+<svg id="history" viewBox="0 0 540 280" role="img" aria-label="Input, cache contents and selected token on each pass"></svg>
+<div class="results"><div>Pairs computed so far without cache<bdi id="slow"></bdi></div><div>Pairs computed so far with cache<bdi id="quick"></bdi></div></div>
+<div id="stepNote" class="stepnote" aria-live="polite"></div>
+<p class="caption">Count one key–value pair per position in one head of one layer. Each word stands for one token as in the article’s diagram. A tokenizer may split the text differently.</p></div>
+<p>The pair is created when “flies” goes through the model on pass two. Now we can choose “fast”. Stop here and you have three visible words and just two cached pairs. Pass three processes “fast” if you want to continue. The question mark leaves the next word open.</p>
+<p>This is where the <strong>key–value cache</strong> gets its name. Each layer keeps the pairs it has computed and adds a pair for every new token it processes. Over three passes, one head computes three pairs instead of six. The pair for “Time” remains available on both later passes.</p>
+<h3>What if we supply both words together?</h3>
+<p>With “Time flies” as the prompt, both tokens go through together under a causal mask. This is <strong>prefill</strong>. It fills the cache and supplies the scores used to choose the first new token. Then comes <strong>decode</strong>. In ordinary one-token decoding we feed in just the selected token and read the saved history.</p>
+</section>
+<section id="why" data-title="Why keep K and V?">
+<div class="label">02 <em></em> READING THE LAST ROW</div>
+<h2>Why leave out the query?</h2>
+<p>Recall the <a href="/articles/self-attention/#lab">attention head</a>. A query Q asks a question, a key K is compared with that question, and a value V supplies content. When processing “fast” we need the output at position three. Which row of the attention matrix answers that question?</p>
+<div class="panel"><div class="cap">Select a query to trace its comparisons</div>
+<div id="queries" class="switch" dir="ltr"><button>Q₁ · Time</button><button>Q₂ · flies</button><button>Q₃ · fast</button></div>
+<svg id="matrixView" viewBox="0 0 540 300" role="img" aria-label="Three causal rows and the values contributing to the output"></svg>
+<div class="formula" id="rowFormula"></div><div id="rowNote" class="caption"></div></div>
+<p>Row three needs one question and three keys. Take their dot products, divide by the square root of the key dimension and normalize to weights that sum to one. Multiply each value by its weight and add. For a single head, with vectors written as rows, we have</p>
+<div class="formula">a₃ = softmax(q₃ K₁:₃ᵀ / √dₖ)<br>z₃ = a₃₁ v₁ + a₃₂ v₂ + a₃₃ v₃</div>
+<p>Look for q₁ and q₂ in that expression. They finished their job when we computed outputs one and two. Even their attention weights belong to earlier questions. The keys and values, however, are inputs to every later reader in full attention.</p>
+<aside>The cache holds temporary vectors tied to a particular context. The model’s parameters remain fixed. The next question still needs a fresh answer.</aside>
+<details><summary>Why does this hold in deeper layers?</summary>
+<p>Fix the weights, positions and mask. Disable stochastic operations during inference. The input representations for “Time” and “flies” have not changed. Neither can see “fast” in layer one. They read the same inputs, and the usual normalization and feed-forward network act separately at each position. Their outputs therefore stay the same.</p>
+<p>Those outputs are inputs to layer two. Repeat the argument all the way up. Each layer needs its own cache because the second layer’s key for “flies” is derived from a different representation with different weights. With bidirectional attention an older word could read the new arrival and change, breaking the argument.</p></details>
+</section>
+<section id="lab" data-title="Numerical lab">
+<div class="label">03 <em></em> WORKED EXAMPLE</div>
+<h2>Do we get the same output?</h2>
+<p>Borrow the article’s idea of representing each word with three numbers. We’ll use small numbers chosen for this lesson and build a head you can check by hand. For an input x = [a, b, c], each of our three projections picks two coordinates.</p>
+<div class="formula">q = [c, a] &nbsp; k = [a, b] &nbsp; v = [b, c]</div>
+<p>The first two words have vectors [1, 0, 1] and [0, 1, 2]. Compute their pairs once. Now “fast” arrives with [1, 1, 0], giving a query of [0, 1]. Its dot products with the three keys, before scaling, are 0, 1 and 1.</p>
+<div class="panel"><div class="cap">One head · two computation paths <button class="text" id="resetLab">Reset ↺</button></div>
+<div id="faults" class="switch"><button>Valid cache</button><button>Drop first</button><button>Swap values</button></div>
+<label>Change the last coordinate of <bdi>fast</bdi> <bdi id="cNum"></bdi><input type="range" id="coord" min="-2" max="3" step=".25" value="0" dir="ltr"></label>
+<div class="formula" id="query"></div>
+<div dir="ltr" id="pairs"></div>
+<p class="caption">Each row shows the key, value and weight actually used on the cached path. Bars represent normalized attention weights.</p>
+<div class="results"><div>Full pass<bdi dir="ltr" id="fresh"></bdi></div><div>Cached pass<bdi dir="ltr" id="cached"></bdi></div></div>
+<div class="stepnote" id="difference" aria-live="polite"></div></div>
+<p>The initial weights are approximately [0.198, 0.401, 0.401]. The first coordinates of the values are 0, 1 and 1. Their weighted sum is about 0.802. For the second coordinate we get 0.198 × 1 + 0.401 × 2 + 0.401 × 0 ≈ 1.</p>
+<p>Move the slider. The past keys and values stay fixed while their shares change with the question. Drop the first token. Even the other two weights change because softmax has lost a term in its denominator. Now swap the first two values. The weights remain correct, but they retrieve content from the wrong positions.</p>
+<aside>Set the slider to 1 and swap the values. Equal weights on the first two tokens hide the bug on this input. Test several inputs and compare vectors before choosing a token. The winning word can remain the same even when scores differ.</aside>
+</section>
+<section id="code" data-title="Implementing the cache">
+<div class="label">04 <em></em> INSIDE EACH LAYER</div>
+<h2>Where does the new pair go?</h2>
+<p>In Raschka’s code each attention module registers two PyTorch buffers, cache_k and cache_v, with register_buffer. A use_cache flag travels down through the blocks. The initial pass fills the buffers from the prompt. Later passes use torch.cat to append new data along the sequence axis.</p>
+<p>Lay out each buffer after splitting heads. We have B sequences, Hₖᵥ key–value heads, T positions and d numbers per vector. On the third pass of our example the cache length grows from two to three while the new query has length one.</p>
+<div class="formula">K, V ∈ ℝ<sup>B × Hₖᵥ × T × d</sup><br>Q<sub>new</sub> ∈ ℝ<sup>B × Hq × 1 × d</sup></div>
+<p>Here is another way to write. Reserve space up front to avoid copying the history on every append. The variable past counts valid positions before this pass. Keys arrive here after any required position transform. This sketch assumes equal sequence lengths with no padding.</p>
+<pre dir="ltr"><code>n = k_new.shape[2]
+end = past + n
+if end &gt; K.shape[2]:
+    raise ValueError("cache full")
+K[:, :, past:end, :] = k_new
+V[:, :, past:end, :] = v_new
+keys = K[:, :, :end, :]
+values = V[:, :, :end, :]</code></pre>
+<p>All layers use the same starting offset for this pass. Advance a shared counter only after the chunk has crossed every layer, or the second layer would put the same token into a different slot. Reserved cells beyond end are unwritten and must stay out of the read.</p>
+<details><summary>Trace the generation loop in code</summary>
+<p>Here is a sketch of greedy generation for at least one requested output. Pick the highest-scoring token in the final row. Feed back just that token if another pass is needed. Assume evaluation mode with gradients disabled.</p>
+<pre dir="ltr"><code>model.reset_kv_cache()
+scores = model(prompt, use_cache=True)
+for step in range(count):
+    token = scores[:, -1].argmax(-1, keepdim=True)
+    yield token
+    if step + 1 &lt; count:
+        scores = model(token, use_cache=True)</code></pre>
+<p>During ordinary training the target sequence is available up front, so causal rows can be computed in parallel. We use caching during inference, when the next input depends on the token we select.</p></details>
+<h3>A mask shifted to the wrong position</h3>
+<p>Suppose we cache two positions and then send two fresh tokens together. With zero-based indexing the new queries have positions 2 and 3. The first should see keys 0, 1 and 2. The second should see all four. What if the mask starts at row zero?</p>
+<div class="panel"><div class="cap">Align the mask <bdi id="shape"></bdi></div>
+<div class="switch" id="align"><button>Use offset</button><button>Start at zero</button></div>
+<div class="controls"><label>Cached positions <bdi id="pastNum"></bdi><input id="past" type="range" min="0" max="5" value="2" dir="ltr"></label><label>New tokens <bdi id="newNum"></bdi><input id="chunk" type="range" min="1" max="3" value="2" dir="ltr"></label></div>
+<svg id="offsetGrid" viewBox="0 0 540 245" role="img" aria-label="Keys visible to each new query after mask alignment"></svg>
+<div class="caption">Dark cells are visible. Orange marks keys blocked by the bug. Pale cells are future positions.</div>
+<div class="stepnote" id="offsetNote"></div></div>
+<div class="formula">allowed(i, j) = ( j ≤ past + i )</div>
+<p>Here i indexes a row within the new chunk and j a key column across the entire cache. With one fresh token, every valid key through its position is available under full causal attention. Padding or a local window requires its own restrictions too.</p>
+<p>Recall <a href="/articles/rope/#lab">lesson two on RoPE</a>. If old keys were rotated at 0 and 1, the next position is 2. Rotating its query at zero changes its relative distance to every stored key. With RoPE we can store rotated keys and rotate each new query and key at its proper position. The article’s GPT uses learned position embeddings instead. The counter selects which ones to add.</p>
+<details><summary>Run the check locally with Python</summary>
+<p>This dependency-free script runs the numerical head, checks each row against full recomputation, then tests a multi-token chunk and catches the mask error. Reset before an independent context to clear all pairs and restart the counter.</p>
+<pre dir="ltr"><code>python3 cache.py</code></pre><a download href="/articles/assets/kv-cache/cache.py">Download the experiment and tests · cache.py ↓</a></details>
+</section>
+<section id="cost" data-title="Work saved">
+<div class="label">05 <em></em> COUNTING WORK</div>
+<h2>How often do we compute the first key?</h2>
+<p>The article tests a model with roughly 124 million parameters on this prompt. Its tokenizer produces four tokens, and the author asks for 200 more.</p>
+<div class="formula" dir="ltr">Hello, I am</div>
+<p>For the first output we process four positions. For the second we either process five again or feed one more with the cache. To select output 200, the input length reaches 203. We’ll stop as soon as the last requested token is selected.</p>
+<div class="panel"><div class="cap">Projection work<button id="benchmark" class="text">Article preset ↺</button></div>
+<div class="controls"><label>Prompt length <bdi id="pNum"></bdi><input type="range" min="1" max="512" value="4" id="promptLen" dir="ltr"></label>
+<label>Outputs requested <bdi id="gNum"></bdi><input type="range" min="1" max="512" value="200" id="gen" dir="ltr"></label></div>
+<div class="meter">Recompute <bdi id="allWork"></bdi><div><i></i></div></div><div class="meter">With cache <bdi id="cacheWork"></bdi><div><i id="workBar"></i></div></div>
+<div id="economy" class="stepnote"></div>
+<p class="caption">The bars count key–value pair computations in one head of one layer. They do not measure elapsed time.</p></div>
+<div class="formula">P + (P + 1) + … + (P + G − 1)<br>= GP + G(G − 1)/2<br><br>KV cache → P + G − 1</div>
+<p>P is prompt length and G is the number of requested outputs. The example drops from 20,700 pair computations to 203. Why might another implementation show 204? The article’s loop also processes the last selected token, preparing scores for another round. That is useful if generation will continue. Our calculator stops one pass earlier.</p>
+<h3>Why isn’t the response a hundred times faster?</h3>
+<p>Separate creating a key from reading it. At length T the new query still compares against every key and mixes all values. For a head of width d, one full-attention row costs O(Td) versus O(T²d) to recompute every row. As length grows from 1 to T, the accumulated work for new rows remains quadratic. Memory traffic and the rest of the model still take time.</p>
+<blockquote>Raschka reported about a fivefold speedup on a Mac mini M4 CPU in his teaching example. He used an untrained model and compared the text from both runs. Results depend on hardware, implementation and sequence length.</blockquote>
+</section>
+<section id="memory" data-title="Memory and limits">
+<div class="label">06 <em></em> THE MEMORY TRADE-OFF</div>
+<h2>How much space does one conversation take?</h2>
+<p>Consider a hypothetical model with 32 layers and eight key–value heads per layer. Each head stores 128 numbers per vector at two bytes each. One token takes 2 × 32 × 8 × 128 × 2 = 131,072 bytes, or 128 KiB. The leading two counts both the key and the value.</p>
+<div class="formula">bytes = 2 × B × L × T × Hₖᵥ × d × b</div>
+<div class="panel"><div class="cap">KV storage alone <button class="text" id="resetMem">Reset ↺</button></div>
+<p class="caption">Assume 32 query heads. Vary the number of key–value heads they share.</p>
+<div class="switch" id="sharing" dir="ltr"><button>MHA · 32</button><button>GQA · 8</button><button>MQA · 1</button></div>
+<svg id="sharingPlot" viewBox="0 0 540 150" role="img" aria-label="Query heads connected to shared key–value heads"></svg>
+<div class="controls"><label>Tokens per sequence <bdi id="tNum"></bdi><input type="range" min="8" max="17" value="13" id="tokens" dir="ltr"></label><label>Concurrent sequences <bdi id="bNum"></bdi><input type="range" min="1" max="32" value="1" id="batch" dir="ltr"></label></div>
+<div class="results"><div>Per token per sequence<bdi id="perToken" dir="ltr"></bdi></div><div>Total size<bdi id="totalMem" dir="ltr"></bdi></div></div>
+<div class="caption">Fixed at 32 layers, width 128 and two bytes per number. Sequences have equal lengths and no shared prefix storage. Model weights, workspace and spare capacity are excluded.</div></div>
+<p>At 8,192 tokens our example takes 1 GiB per sequence. Switch to MHA, where each query head has its own key–value head, and the size quadruples. In our GQA example four query heads share each KV head. MQA shares a single KV head across all queries. These are architecture comparisons. Changing the head layout of a trained model also requires work on its weights.</p>
+<h3>When does a cache become invalid?</h3>
+<p>Suppose the user edits a message instead of appending to it. With the model and settings fixed, select a word to change it. Which part of the cache is still safe to reuse across all layers?</p>
+<div class="panel"><div class="cap">Edit one position <button class="text" id="restore">Restore ↺</button></div>
+<div id="edit" dir="ltr" class="switch"><button>Time</button><button>flies</button><button>fast</button></div>
+<div id="valid" dir="ltr"></div><div class="stepnote" id="editNote"></div>
+<div class="caption">Dark cells are reusable. Orange cells need recomputation. Token boundaries are fixed in this illustration.</div></div>
+<p>Match the longest identical prefix of token IDs at the same positions. Every later state might change because it can read the edit. In practice, check the actual IDs after tokenization along with model version, mask and position settings. Start an independent request with a clean cache unless a matching prefix is deliberately shared.</p>
+<aside>The article discusses preallocation and a window of, for example, 512 positions. Preallocation reduces copying but may leave unused space. Evicting older keys changes what full attention can read. Revisit the <a href="/articles/information-flow/#window">sliding window</a> to see when that restriction belongs to the model design.</aside>
+</section>
+<section id="test" data-title="Check your understanding"><div class="label">07 <em></em> REVIEW</div>
+<h2>Can you spot a cache bug?</h2>
+<p>Select an answer to see the explanation. You can revise it and rerun the experiments.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>Next reading &nbsp; / &nbsp; 05</small><h3>Can we compute attention without storing the whole matrix?</h3>
+<p>A long prompt arrives with an empty cache. Its attention still has to be computed. Next we’ll split the work into blocks and see how FlashAttention reduces data movement between levels of memory.</p>
+<a href="https://crfm.stanford.edu/2023/01/13/flashattention.html">Read about FlashAttention ↗</a></div>
+<a href="/articles/information-flow/">Return to lesson 03 · Information flow graphs</a>
+<div class="refs"><h3>Original article and references</h3>
+<p>The text generation example and reported benchmark come from Sebastian Raschka’s article. The vectors, deliberate errors, diagrams and calculators were built for this walkthrough. The experiments run locally without calling an external model.</p>
+<ul><li><a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">Sebastian Raschka · Understanding and Coding the KV Cache in LLMs from Scratch</a></li>
+<li><a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_ch04.py">GPT</a> · <a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_with_kv_cache.py">GPT + KV Cache</a> · <a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_with_kv_cache_optimized.py">Optimized implementation</a></li>
+<li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">Hugging Face · How caching works</a></li>
+<li><a href="https://arxiv.org/abs/2305.13245">Ainslie et al. · GQA</a></li></ul></div></section>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="Ibrahim Alobaid"><a href="#top">Back to top ↑</a></footer>
+<script src="/articles/assets/kv-cache/cache.js"></script></body></html>

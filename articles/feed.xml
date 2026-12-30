@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 19:42:23 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 22:59:00 +0000</lastBuildDate>
+  <item>
+    <title>What does a model keep between words? · KV Cache</title>
+    <link>https://ibrahim-dev.me/articles/kv-cache/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/kv-cache/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Follow a three-word example, test a KV cache on a tiny attention head and calculate how much memory a growing conversation takes.</description>
+    <category>From Attention to AI Agents</category>
+  </item>
   <item>
     <title>How does information travel through a Transformer?</title>
     <link>https://ibrahim-dev.me/articles/information-flow/</link>

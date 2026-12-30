@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ما الذي يتذكّره النموذج بين كلمتين؟ · KV Cache</title><link rel="icon" href="/assets/ia/IA.svg">
+<link rel="canonical" href="https://ibrahim-dev.me/ar/articles/kv-cache/">
+<link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/kv-cache/">
+<link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/kv-cache/">
+<link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/kv-cache/">
+<meta name="description" content="تتبّع توليد ثلاث كلمات، واختبر ذاكرة المفاتيح والقيم في رأس انتباه صغير، واحسب حجمها عند إطالة المحادثة.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ما الذي يتذكّره النموذج بين كلمتين؟ · KV Cache">
+<meta property="og:description" content="تتبّع توليد ثلاث كلمات، واختبر ذاكرة المفاتيح والقيم في رأس انتباه صغير، واحسب حجمها عند إطالة المحادثة.">
+<meta property="og:url" content="https://ibrahim-dev.me/ar/articles/kv-cache/">
+<meta property="og:image" content="https://ibrahim-dev.me/articles/assets/kv-cache/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ar", "headline": "ما الذي يتذكّره النموذج بين كلمتين؟ · KV Cache", "description": "تتبّع توليد ثلاث كلمات، واختبر ذاكرة المفاتيح والقيم في رأس انتباه صغير، واحسب حجمها عند إطالة المحادثة.", "url": "https://ibrahim-dev.me/ar/articles/kv-cache/", "image": "https://ibrahim-dev.me/articles/assets/kv-cache/cover.jpg", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "datePublished": "2026-12-30", "isBasedOn": "https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms"}</script>
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/kv-cache/cache.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/ar/articles/" title="العودة إلى المقالات"><img src="/assets/ia/IA.svg" alt="IA"><strong>من الانتباه إلى هندسة الوكلاء</strong></a>
+<div class="tools"><a class="language" lang="en" hreflang="en" href="/articles/kv-cache/">English</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">فهرس الدرس <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> الدرس 04 من 30 <em></em><bdi>KV CACHE</bdi></div>
+<h1>ما الذي يتذكّره النموذج<br>بين كلمتين؟</h1>
+<p class="sample" dir="ltr">Time flies <mark>fast</mark></p>
+<p>حين يقرأ النموذج كلمة <bdi>fast</bdi> يحتاج إلى الكلمتين السابقتين. فهل يُعيد حساب مفاتيحهما وقيمهما؟ بدّل بين الطريقتين وراقب الخانات البرتقالية.</p>
+<div class="go"><a href="#steps" class="primary">ابدأ الشرح <span>↓</span></a><a href="#lab">جرّب الذاكرة</a></div>
+<a class="prev" href="/ar/articles/information-flow/">→ الدرس الثالث · تدفّق المعلومات</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroNet" viewBox="0 0 540 342" role="img" aria-label="مفتاح وقيمة لكل كلمة، واستعلام واحد يقرأ الثلاثة"></svg></div>
+<div class="switch" id="modes"><button>مع الذاكرة</button><button>إعادة الحساب</button></div>
+<figcaption id="heroNote" aria-live="polite"></figcaption></figure></div>
+<div class="wrap layout"><nav id="chapters"><div class="navcap">في هذا الدرس</div><div id="toc"></div><a class="return" href="/ar/articles/information-flow/">الدرس الثالث · تدفّق المعلومات</a><a class="return" href="/ar/articles/">جميع المقالات ↗</a></nav>
+<article>
+<section id="steps" data-title="جولة توليد واحدة">
+<div class="label">01 <em></em> من التوقّع إلى الإدخال</div>
+<h2>توقّعنا كلمة. هل صارت في الذاكرة؟</h2>
+<p>في نهاية <a href="/ar/articles/information-flow/#lab">درس تدفّق المعلومات</a> أضفنا عمودًا تاسعًا إلى شبكة من ثمانية أعمدة. لم يتغيّر ما يراه أيّ عمود قديم. سنحوّل تلك الملاحظة إلى برنامج، ونبدأ بكلمة واحدة من مثال سيباستيان راشكا.</p>
+<p>أدخل <bdi>Time</bdi>. يحوّل النموذج الكلمة إلى متجه، ويمرّره عبر طبقاته. نحصل في النهاية على درجة لكل رمز من المفردات. لنفترض أننا اخترنا <bdi>flies</bdi>. صارت الكلمة ظاهرة على الشاشة، لكن لم تعالجها أيّ طبقة بعد. أين إذًا مفتاحها وقيمتها؟</p>
+<div class="panel"><div class="cap">شغّل جولة واحدة في كل مرة <button class="text" id="play">تشغيل ▷</button></div>
+<div id="rounds" dir="ltr" class="switch"><button>1 · Time</button><button>2 · flies</button><button>3 · fast</button></div>
+<svg id="history" viewBox="0 0 540 280" role="img" aria-label="الدخل في كل جولة ومحتوى الذاكرة والرمز المختار"></svg>
+<div class="results"><div>أزواج حُسبت بلا ذاكرة<bdi id="slow"></bdi></div><div>أزواج حُسبت مع الذاكرة<bdi id="quick"></bdi></div></div>
+<div id="stepNote" class="stepnote" aria-live="polite"></div>
+<p class="caption">نعدّ زوج مفتاح وقيمة واحدًا لكل موضع في رأس واحد وطبقة واحدة. نفترض أن كل كلمة رمز واحد كما في رسم المقالة. قد يختلف التقسيم مع أداة الترميز.</p></div>
+<p>يتكوّن الزوج عند تمرير <bdi>flies</bdi> في الجولة الثانية. عندها نستطيع اختيار <bdi>fast</bdi>. لو توقفنا هنا لرأينا ثلاث كلمات على الشاشة وزوجين فقط في الذاكرة. نمرّر <bdi>fast</bdi> في الجولة الثالثة إذا أردنا متابعة الجملة. علامة الاستفهام في الرسم تترك الكلمة التالية مفتوحة.</p>
+<p>هنا تظهر فائدة <strong>ذاكرة المفاتيح والقيم</strong> <bdi>(Key–Value Cache)</bdi>. نحتفظ بالأزواج التي حسبناها لكل طبقة ونضيف إليها زوجًا عند معالجة كل رمز جديد. في ثلاث جولات نحسب ثلاثة أزواج في الرأس الواحد بدلًا من ستة. يظلّ زوج <bdi>Time</bdi> متاحًا في الجولتين التاليتين.</p>
+<h3>ولو أعطيناه الكلمتين معًا؟</h3>
+<p>لو كان الطلب الأصلي <bdi>Time flies</bdi>، يعالج النموذج الرمزين معًا تحت قناع سببي. تسمّى هذه المرحلة <bdi>Prefill</bdi>، وفيها نملأ الذاكرة ونحصل على الدرجات اللازمة لاختيار أول رمز جديد. بعد ذلك تأتي مرحلة <bdi>Decode</bdi>. نمرّر الرمز المختار وحده في كل خطوة توليد عادية، ونقرأ ما حُفظ قبله.</p>
+</section>
+<section id="why" data-title="لماذا نحفظ K وV؟">
+<div class="label">02 <em></em> قراءة الصف الأخير</div>
+<h2>لماذا لا نحفظ الاستعلام أيضًا؟</h2>
+<p>تذكّر <a href="/ar/articles/self-attention/#lab">رأس الانتباه</a>. لكل موضع استعلام <bdi>Q</bdi> يسأل، ومفتاح <bdi>K</bdi> نقارنه بالسؤال، وقيمة <bdi>V</bdi> نأخذ منها حصة. عند معالجة <bdi>fast</bdi> نريد تكوين خرج الموضع الثالث. أيّ صف في مصفوفة الانتباه يجيب عن ذلك؟</p>
+<div class="panel"><div class="cap">اختر الاستعلام لتضيء مقارناته</div>
+<div id="queries" class="switch" dir="ltr"><button>Q₁ · Time</button><button>Q₂ · flies</button><button>Q₃ · fast</button></div>
+<svg id="matrixView" viewBox="0 0 540 300" role="img" aria-label="قناع سببي بثلاثة صفوف، ومساهمات القيم في الخرج"></svg>
+<div class="formula" id="rowFormula"></div><div id="rowNote" class="caption"></div></div>
+<p>يتطلّب الصف الثالث سؤالًا واحدًا وثلاثة مفاتيح. نحسب درجات التشابه، ونقسّمها على الجذر التربيعي لبُعد المفتاح، ثم نحوّلها إلى أوزان مجموعها واحد. نضرب كل وزن في قيمته ونجمع. الصيغة لرأس واحد، والمتجهات هنا صفوف.</p>
+<div class="formula">a₃ = softmax(q₃ K₁:₃ᵀ / √dₖ)<br>z₃ = a₃₁ v₁ + a₃₂ v₂ + a₃₃ v₃</div>
+<p>ابحث عن <bdi>q₁</bdi> و<bdi>q₂</bdi> في المعادلة. انتهى دورهما حين حسبنا خرجي الموضعين الأول والثاني. حتى أوزان الانتباه القديمة لا تصلح للسؤال الجديد. أمّا المفتاح والقيمة فيعود إليهما كل قارئ لاحق في الانتباه الكامل.</p>
+<aside>إذن الذاكرة هنا مجموعة متجهات مؤقّتة مرتبطة بسياق محدّد. لا نغيّر أوزان النموذج ولا نحتفظ بإجابة جاهزة عن السؤال التالي.</aside>
+<details><summary>لماذا يصحّ ذلك في الطبقات العميقة؟</summary>
+<p>ثبّت الأوزان والمواضع والقناع وعطّل العشوائية أثناء الاستدلال. لم يتغيّر تمثيل <bdi>Time</bdi> و<bdi>flies</bdi> عند الإدخال. في الطبقة الأولى لا يحق لهما النظر إلى <bdi>fast</bdi>. تبقى المدخلات التي يقرآنها كما هي، وتعمل الشبكة الأمامية والتطبيع المعتاد على كل موضع مستقلًا. إذًا يبقى خرجاهما كما هما.</p>
+<p>هذان الخرجان مدخلان للطبقة الثانية. كرّر الحجة حتى آخر طبقة. لهذا نحتفظ بذاكرة منفصلة في كل طبقة، فمفتاح <bdi>flies</bdi> في الطبقة الثانية يُشتق من تمثيل مختلف وبأوزان مختلفة. في انتباه ثنائي الاتجاه قد تقرأ الكلمة القديمة الإضافة الجديدة فتتغيّر، وعندها تنهار الحجة.</p></details>
+</section>
+<section id="lab" data-title="مختبر الأرقام">
+<div class="label">03 <em></em> تجربة عددية</div>
+<h2>هل نحصل على الخرج نفسه؟</h2>
+<p>نأخذ من رسم المقالة فكرة تمثيل كل كلمة بثلاثة أعداد. سنختار أعدادًا صغيرة خاصة بهذا الدرس، ونبني رأسًا يمكن التحقّق من حساباته باليد. لتمثيل <bdi dir="ltr">x = [a, b, c]</bdi> سنجعل الإسقاطات الثلاثة تنتقي مركّبتين في كل مرة.</p>
+<div class="formula">q = [c, a] &nbsp; k = [a, b] &nbsp; v = [b, c]</div>
+<p>للكلمة الأولى متجه <bdi dir="ltr">[1, 0, 1]</bdi> وللثانية <bdi dir="ltr">[0, 1, 2]</bdi>. نحسب زوجيهما مرة واحدة. يدخل الآن <bdi>fast</bdi> بمتجه <bdi dir="ltr">[1, 1, 0]</bdi> فيكون استعلامه <bdi dir="ltr">[0, 1]</bdi>. قبل التحجيم، ضربه في المفاتيح الثلاثة يعطينا بالترتيب 0 و1 و1.</p>
+<div class="panel"><div class="cap">رأس واحد · مساران للحساب <button class="text" id="resetLab">إعادة الضبط ↺</button></div>
+<div id="faults" class="switch"><button>ذاكرة سليمة</button><button>احذف الأول</button><button>بدّل قيمتين</button></div>
+<label>غيّر المركّبة الأخيرة لكلمة <bdi>fast</bdi> <bdi id="cNum"></bdi><input type="range" id="coord" min="-2" max="3" step=".25" value="0" dir="ltr"></label>
+<div class="formula" id="query"></div>
+<div dir="ltr" id="pairs"></div>
+<p class="caption">يعرض كل سطر المفتاح والقيمة والوزن المستخدم فعليًا في مسار الذاكرة. الأشرطة تمثّل الأوزان بعد التطبيع.</p>
+<div class="results"><div>حساب كامل<bdi dir="ltr" id="fresh"></bdi></div><div>باستخدام الذاكرة<bdi dir="ltr" id="cached"></bdi></div></div>
+<div class="stepnote" id="difference" aria-live="polite"></div></div>
+<p>عند البداية تكون الأوزان تقريبًا <bdi dir="ltr">[0.198, 0.401, 0.401]</bdi>. خذ المركّبة الأولى من القيم، وهي 0 و1 و1. نضرب ونجمع فنحصل على نحو <bdi>0.802</bdi>. في المركّبة الثانية نحصل على <bdi dir="ltr">0.198 × 1 + 0.401 × 2 + 0.401 × 0 ≈ 1</bdi>.</p>
+<p>غيّر المنزلق. بقيت مفاتيح الماضي وقيمه ثابتة وتغيّرت حصصها لأن السؤال تغيّر. جرّب حذف الأول. حتى وزنا الكلمتين الباقيتين يتغيّران لأن مقام <bdi>Softmax</bdi> فقد حدًّا. ثم بدّل أول قيمتين. تبقى الأوزان صحيحة لكن كل وزن يقرأ الآن محتوى موضع آخر.</p>
+<aside>اضبط المنزلق على 1 ثم بدّل القيمتين. تساوى الوزنان الأول والثاني، فأخفى هذا المثال الخطأ. لذلك نختبر عدة مدخلات ونقارن المتجهات قبل اختيار الرمز، فقد تتفق الكلمة الفائزة رغم اختلاف الدرجات.</aside>
+</section>
+<section id="code" data-title="تنفيذ الذاكرة">
+<div class="label">04 <em></em> داخل كل طبقة</div>
+<h2>أين نكتب الزوج الجديد؟</h2>
+<p>في شيفرة راشكا، لكل وحدة انتباه مخزنان <bdi>cache_k</bdi> و<bdi>cache_v</bdi>. يسجّلهما عبر <bdi>register_buffer</bdi> في <bdi>PyTorch</bdi> ويمرّر خيار <bdi>use_cache</bdi> إلى الطبقات. في أول مرور يمتلئ المخزنان بمفاتيح الطلب وقيمه. بعد ذلك يلحق البيانات الجديدة بمحور التسلسل باستخدام <bdi>torch.cat</bdi>.</p>
+<p>لنرتّب أبعاد كل مخزن بعد فصل الرؤوس. لدينا <bdi>B</bdi> سلاسل و<bdi>Hₖᵥ</bdi> رؤوس مفاتيح وقيم و<bdi>T</bdi> مواضع، وفي كل متجه <bdi>d</bdi> أعداد. في الجولة الثالثة لمثالنا، يزيد طول الذاكرة من 2 إلى 3 بينما طول الاستعلام الجديد واحد فقط.</p>
+<div class="formula">K, V ∈ ℝ<sup>B × Hₖᵥ × T × d</sup><br>Q<sub>new</sub> ∈ ℝ<sup>B × Hq × 1 × d</sup></div>
+<p>فيما يلي طريقة أخرى للكتابة. نحجز المساحة سلفًا لتفادي نسخ الماضي عند كل إلحاق. يمثّل <bdi>past</bdi> عدد المواضع الصالحة قبل الجولة. تأتي المفاتيح إلى هذه الخطوة بعد تطبيق ترميز الموضع المناسب. الشيفرة التوضيحية تفترض تسلسلات متساوية الطول بلا حشو.</p>
+<pre dir="ltr"><code>n = k_new.shape[2]
+end = past + n
+if end &gt; K.shape[2]:
+    raise ValueError("cache full")
+K[:, :, past:end, :] = k_new
+V[:, :, past:end, :] = v_new
+keys = K[:, :, :end, :]
+values = V[:, :, :end, :]</code></pre>
+<p>تستعمل الطبقات كلها قيمة البداية نفسها في الجولة. نزيد العدّاد المشترك مرة واحدة بعد مرور الدفعة الجديدة بكل الطبقات، وإلا وضعت الطبقة الثانية بيانات الكلمة نفسها في خانة مختلفة. الخانات المحجوزة بعد <bdi>end</bdi> لم تُكتب بعد، فنستبعدها من القراءة.</p>
+<details><summary>تتبّع حلقة التوليد في الشيفرة</summary>
+<p>هذه صيغة مختصرة للتوليد الجشع عندما نطلب رمزًا واحدًا على الأقل. نختار أعلى درجة من الصف الأخير، ثم نُدخل الرمز المختار وحده إذا احتجنا إلى جولة أخرى. تفترض الشيفرة أن النموذج في وضع التقييم وأننا عطّلنا حساب التدرّجات.</p>
+<pre dir="ltr"><code>model.reset_kv_cache()
+scores = model(prompt, use_cache=True)
+for step in range(count):
+    token = scores[:, -1].argmax(-1, keepdim=True)
+    yield token
+    if step + 1 &lt; count:
+        scores = model(token, use_cache=True)</code></pre>
+<p>في التدريب المعتاد تتاح الرموز المستهدفة مسبقًا، فنحسب صفوف التسلسل بالتوازي تحت القناع السببي. هنا نستخدم الذاكرة أثناء الاستدلال، حين لا نعرف مُدخل الجولة التالية حتى نختار الرمز.</p></details>
+<h3>خطأ صغير في موضع القناع</h3>
+<p>افترض أننا حفظنا موضعين ثم أرسلنا رمزين جديدين معًا. بترقيم يبدأ من الصفر، يحمل الاستعلامان الجديدان الرقمين 2 و3. ينبغي أن يرى الأول المفاتيح 0 و1 و2، وأن يرى الثاني الأربعة. ماذا يحدث إن بدأنا صف القناع من صفر؟</p>
+<div class="panel"><div class="cap">محاذاة القناع <bdi id="shape"></bdi></div>
+<div class="switch" id="align"><button>مع الإزاحة</button><button>ابدأ من صفر</button></div>
+<div class="controls"><label>المواضع المحفوظة <bdi id="pastNum"></bdi><input id="past" type="range" min="0" max="5" value="2" dir="ltr"></label><label>الرموز الجديدة <bdi id="newNum"></bdi><input id="chunk" type="range" min="1" max="3" value="2" dir="ltr"></label></div>
+<svg id="offsetGrid" viewBox="0 0 540 245" role="img" aria-label="المفاتيح المتاحة لكل استعلام جديد بعد محاذاة القناع"></svg>
+<div class="caption">الداكن قراءة متاحة، والبرتقالي مفتاح حجبه الخطأ، والفاتح موضع مستقبلي.</div>
+<div class="stepnote" id="offsetNote"></div></div>
+<div class="formula">allowed(i, j) = ( j ≤ past + i )</div>
+<p>يشير <bdi>i</bdi> إلى الصف داخل الدفعة الجديدة و<bdi>j</bdi> إلى عمود المفتاح في الذاكرة كاملة. عند إدخال رمز واحد فقط تكون كل المفاتيح الصالحة حتى موضعه متاحة في الانتباه السببي الكامل. إذا وُجد حشو أو نافذة محلية نطبّق قيودهما أيضًا.</p>
+<p>وتذكّر <a href="/ar/articles/rope/#lab">الدرس الثاني عن RoPE</a>. إذا دار مفتاحا الماضي عند 0 و1، فموضع الرمز التالي 2. تدوير استعلامه عند صفر يغيّر المسافة التي يقيسها مع كل مفتاح محفوظ. عند استخدام <bdi>RoPE</bdi> يمكن حفظ المفاتيح بعد الدوران وتدوير الاستعلام والمفتاح الجديدين بموضعهما الصحيح. في نموذج المقالة تُستخدم تضمينات موضعية متعلّمة، ويحدّد العدّاد أيّها نضيف.</p>
+<details><summary>نفّذ الاختبار على جهازك ببايثون</summary>
+<p>يشغّل الملف رأس التجربة العددية بلا مكتبات إضافية. يقارن كل صف بالحساب الكامل، ثم يفحص دفعة متعددة الرموز ويكشف خطأ القناع. أعد التهيئة قبل بدء سياق مستقل لمسح الأزواج وإعادة العدّاد للصفر.</p>
+<pre dir="ltr"><code>python3 cache.py</code></pre><a download href="/articles/assets/kv-cache/cache.py">نزّل التجربة والاختبارات · cache.py ↓</a></details>
+</section>
+<section id="cost" data-title="ما الذي اختصرناه؟">
+<div class="label">05 <em></em> عدّ العمليات</div>
+<h2>كم مرة سنحسب مفتاح الكلمة الأولى؟</h2>
+<p>في تجربة المقالة يبدأ نموذج بحوالي 124 مليون معامل بالعبارة التالية، وهي أربعة رموز وفق تقسيم النموذج. يطلب الكاتب توليد 200 رمز جديد.</p>
+<div class="formula" dir="ltr">Hello, I am</div>
+<p>لإخراج أول رمز نمرّر أربعة مواضع. للثاني، نعيد تمرير خمسة بلا ذاكرة أو نمرّر موضعًا جديدًا واحدًا معها. ولإخراج الرمز رقم 200 نصل إلى مدخل طوله 203. سنوقف الحساب فور اختيار آخر رمز مطلوب.</p>
+<div class="panel"><div class="cap">حاسبة أعمال الإسقاط<button id="benchmark" class="text">مثال المقالة ↺</button></div>
+<div class="controls"><label>طول الطلب <bdi id="pNum"></bdi><input type="range" min="1" max="512" value="4" id="promptLen" dir="ltr"></label>
+<label>رموز مطلوبة <bdi id="gNum"></bdi><input type="range" min="1" max="512" value="200" id="gen" dir="ltr"></label></div>
+<div class="meter">إعادة الحساب <bdi id="allWork"></bdi><div><i></i></div></div><div class="meter">مع الذاكرة <bdi id="cacheWork"></bdi><div><i id="workBar"></i></div></div>
+<div id="economy" class="stepnote"></div>
+<p class="caption">نعدّ مرات حساب أزواج المفاتيح والقيم في رأس واحد وطبقة واحدة. لا تقيس هذه الأشرطة زمن التنفيذ.</p></div>
+<div class="formula">P + (P + 1) + … + (P + G − 1)<br>= GP + G(G − 1)/2<br><br>KV cache → P + G − 1</div>
+<p>يمثّل <bdi>P</bdi> طول الطلب و<bdi>G</bdi> عدد الرموز المطلوبة. في المثال ينخفض عدد الأزواج المحسوبة من 20,700 إلى 203. لماذا قد ترى 204 في تنفيذ آخر؟ حلقة المقالة تمرّر آخر رمز مختار أيضًا، فتجهّز درجات جولة أخرى. إن كنت ستتابع التوليد فهذه خطوة مفيدة. حاسبتنا تتوقف قبلها.</p>
+<h3>لماذا لا تتسارع الإجابة مئة مرة؟</h3>
+<p>لنفصل إنشاء المفتاح عن قراءته. في خطوة طولها <bdi>T</bdi> ما زال الاستعلام الجديد يقارن نفسه بكل المفاتيح ويخلط كل القيم. في الانتباه الكامل وبرأس عرضه <bdi>d</bdi> يكلف الصف الواحد <bdi>O(Td)</bdi> مقابل <bdi>O(T²d)</bdi> لإعادة حساب جميع الصفوف. ومع تزايد الطول من 1 إلى <bdi>T</bdi> يبقى مجموع كلفة الصفوف الجديدة تربيعيًا. وتظل كلفة قراءة الذاكرة والطبقات الأخرى قائمة.</p>
+<blockquote>سجّل راشكا تسريعًا يقارب خمسة أضعاف على المعالج المركزي لجهاز <bdi>Mac mini M4</bdi> في تجربته التعليمية. استخدم نموذجًا غير مدرّب وقارن النص الناتج في المسارين. تتغيّر النتيجة باختلاف العتاد والتنفيذ وطول النص.</blockquote>
+</section>
+<section id="memory" data-title="حجم الذاكرة وحدودها">
+<div class="label">06 <em></em> ثمن الاحتفاظ بالماضي</div>
+<h2>كم تستهلك محادثة واحدة؟</h2>
+<p>جرّب نموذجًا افتراضيًا فيه 32 طبقة و8 رؤوس للمفاتيح والقيم في كل طبقة. عرض الرأس 128 عددًا وكل عدد يشغل بايتين. يكلّف الرمز الواحد <bdi dir="ltr">2 × 32 × 8 × 128 × 2 = 131,072</bdi> بايت، أي <bdi>128 KiB</bdi>. العامل الأول للمفتاح والقيمة معًا.</p>
+<div class="formula">bytes = 2 × B × L × T × Hₖᵥ × d × b</div>
+<div class="panel"><div class="cap">ذاكرة المفاتيح والقيم وحدها <button class="text" id="resetMem">إعادة الضبط ↺</button></div>
+<p class="caption">نفترض 32 رأس استعلام. غيّر عدد رؤوس المفاتيح والقيم التي تشترك فيها.</p>
+<div class="switch" id="sharing" dir="ltr"><button>MHA · 32</button><button>GQA · 8</button><button>MQA · 1</button></div>
+<svg id="sharingPlot" viewBox="0 0 540 150" role="img" aria-label="اتصال رؤوس الاستعلام بمجموعات المفاتيح والقيم"></svg>
+<div class="controls"><label>رموز كل سلسلة <bdi id="tNum"></bdi><input type="range" min="8" max="17" value="13" id="tokens" dir="ltr"></label><label>السلاسل المتزامنة <bdi id="bNum"></bdi><input type="range" min="1" max="32" value="1" id="batch" dir="ltr"></label></div>
+<div class="results"><div>لكل رمز في سلسلة<bdi id="perToken" dir="ltr"></bdi></div><div>الحجم الكلي<bdi id="totalMem" dir="ltr"></bdi></div></div>
+<div class="caption">ثوابت التجربة هي 32 طبقة وعرض 128 وبايتان لكل عدد. نفترض أطوالًا متساوية من دون مشاركة البادئة. نستبعد أوزان النموذج والمساحات المؤقتة والحجز الزائد.</div></div>
+<p>عند 8192 رمزًا تستهلك السلسلة في مثالنا <bdi>1 GiB</bdi>. انتقل إلى <bdi>MHA</bdi> حيث لكل استعلام رأس مفاتيح وقيم خاص به، فيصير الحجم أربعة أضعاف. في <bdi>GQA</bdi> تشترك كل أربعة رؤوس استعلام في رأس واحد هنا. في <bdi>MQA</bdi> تشترك الرؤوس كلها في رأس واحد. هذه مقارنات بين معماريات مختلفة، وتغيير عدد الرؤوس في نموذج مدرّب يتطلّب معالجة أوزانه أيضًا.</p>
+<h3>متى تنتهي صلاحية الذاكرة؟</h3>
+<p>لنفترض أن المستخدم عدّل رسالته بدل أن يضيف إليها. مع ثبات النموذج وإعداداته، انقر على كلمة لتغييرها وشاهد أيّ جزء من الذاكرة يمكن إعادة استخدامه بأمان عبر كل الطبقات.</p>
+<div class="panel"><div class="cap">عدّل موضعًا واحدًا <button class="text" id="restore">استعد النص ↺</button></div>
+<div id="edit" dir="ltr" class="switch"><button>Time</button><button>flies</button><button>fast</button></div>
+<div id="valid" dir="ltr"></div><div class="stepnote" id="editNote"></div>
+<div class="caption">الداكن صالح لإعادة الاستخدام. البرتقالي يحتاج إلى حساب جديد. نفترض بقاء حدود الرموز ثابتة هنا.</div></div>
+<p>نطابق أطول بادئة متطابقة من معرّفات الرموز في المواضع نفسها. قد يتغيّر تمثيل كل موضع بعد التعديل لأنه يستطيع القراءة منه. في التطبيق نتحقّق من المعرّفات الفعلية بعد الترميز، ومن إصدار النموذج والقناع وإعدادات المواضع. لطلب مستقل نبدأ بذاكرة نظيفة ما لم تكن هناك آلية مقصودة لمشاركة بادئة متطابقة.</p>
+<aside>يقترح المقال حجز مساحة مسبقة، أو الاحتفاظ بآخر 512 موضعًا مثلًا. الحجز يخفّف نسخ البيانات وقد يترك مساحة غير مستخدمة. أمّا حذف المفاتيح الأقدم فيغيّر ما يستطيع الانتباه الكامل قراءته. راجع <a href="/ar/articles/information-flow/#window">النافذة المنزلقة</a> لترى متى يكون ذلك جزءًا من تصميم النموذج.</aside>
+</section>
+<section id="test" data-title="اختبر فهمك"><div class="label">07 <em></em> مراجعة</div>
+<h2>هل تستطيع اكتشاف خطأ في الذاكرة؟</h2>
+<p>اختر إجابة ثم راجع تفسيرها. يمكنك تغييرها وإعادة التجارب.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>القراءة التالية &nbsp; / &nbsp; 05</small><h3>كيف نحسب الانتباه من دون تخزين المصفوفة كاملة؟</h3>
+<p>إذا وصل طلب طويل دفعة واحدة فذاكرته فارغة، وعلينا حساب انتباه الطلب نفسه. في القراءة التالية نقسّم الحساب إلى كتل ونتتبّع كيف يحدّ <bdi>FlashAttention</bdi> من حركة البيانات بين مستويات الذاكرة.</p>
+<a href="https://crfm.stanford.edu/2023/01/13/flashattention.html">اقرأ عن FlashAttention ↗</a></div>
+<a href="/ar/articles/information-flow/">العودة إلى الدرس الثالث · تدفّق المعلومات</a>
+<div class="refs"><h3>المقالة الأصلية والمراجع</h3>
+<p>استُخدم مثالا التوليد وقياس الأداء من مقالة سيباستيان راشكا. المتجهات والأخطاء المقصودة والرسوم والحاسبات أمثلة تعليمية أعددناها للدرس. لا تستدعي التجارب نموذجًا خارجيًا.</p>
+<ul><li><a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">Sebastian Raschka · Understanding and Coding the KV Cache in LLMs from Scratch</a></li>
+<li><a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_ch04.py">GPT</a> · <a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_with_kv_cache.py">GPT + KV Cache</a> · <a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/gpt_with_kv_cache_optimized.py">النسخة المحسّنة</a></li>
+<li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">Hugging Face · How caching works</a></li>
+<li><a href="https://arxiv.org/abs/2305.13245">Ainslie et al. · GQA</a></li></ul></div></section>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="إبراهيم العبيد"><a href="#top">إلى البداية ↑</a></footer>
+<script src="/articles/assets/kv-cache/cache.js"></script></body></html>

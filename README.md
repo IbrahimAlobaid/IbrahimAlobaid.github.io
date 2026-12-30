@@ -28,6 +28,9 @@ git add -A && git commit -m "Update site" && git push
 
 ## Articles
 
+Lesson 04 on KV caching uses `src/articles/kv-cache/{ar,en}.html` and `articles/assets/kv-cache/`.
+Run `python3 articles/assets/kv-cache/cache.py` to test cached attention against full recomputation.
+
 Lesson 03 on information flow graphs uses `src/articles/information-flow/{ar,en}.html`
 and `articles/assets/information-flow/`. Run `python3 articles/assets/information-flow/flow.py`
 to check the worked path and edge counts. Both editions link back to lesson 02.

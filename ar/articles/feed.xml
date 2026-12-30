@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Wed, 30 Dec 2026 19:42:24 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 22:59:00 +0000</lastBuildDate>
+  <item>
+    <title>ما الذي يتذكّره النموذج بين كلمتين؟ · KV Cache</title>
+    <link>https://ibrahim-dev.me/ar/articles/kv-cache/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/kv-cache/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع توليد ثلاث كلمات، واختبر ذاكرة المفاتيح والقيم في رأس انتباه صغير، واحسب حجمها عند إطالة المحادثة.</description>
+    <category>من الانتباه إلى هندسة الوكلاء</category>
+  </item>
   <item>
     <title>كيف تنتقل المعلومة داخل المحوّل؟</title>
     <link>https://ibrahim-dev.me/ar/articles/information-flow/</link>
