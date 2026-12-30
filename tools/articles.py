@@ -876,12 +876,25 @@ def attention_lesson(lang: str) -> Article:
     )
 
 
+def rope_lesson(lang: str) -> Article:
+    ar = lang == "ar"
+    return Article(
+        lang=lang, slug="rope", n=2, date="2026-12-30", level="",
+        meta={"category": "من الانتباه إلى هندسة الوكلاء" if ar else "From Attention to AI Agents"},
+        title="كيف يقيس RoPE المسافة بين الكلمات؟" if ar else "How does RoPE measure distance between tokens?",
+        description="دوّر الاستعلام والمفتاح وانقل الجملة ألف موضع. اكتشف متى تبقى درجة الانتباه ثابتة ولماذا قد يتغيّر وزنها." if ar else
+                    "Rotate a query and key, shift a sentence by a thousand positions, and see when an attention score can stay fixed while its weight changes.",
+        cover="/articles/assets/rope/cover.jpg",
+    )
+
+
 def attention_page(lesson: Article, editions: dict[str, Article]) -> str:
     template = ROOT / "src" / "articles" / lesson.slug / f"{lesson.lang}.html"
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lesson.lang,
               "headline": lesson.title, "description": lesson.description, "url": lesson.url,
               "image": SITE + lesson.cover, "author": PERSON, "datePublished": lesson.date,
-              "isBasedOn": "https://jalammar.github.io/illustrated-transformer/"}
+              "isBasedOn": ("https://arxiv.org/abs/2104.09864" if lesson.slug == "rope"
+                            else "https://jalammar.github.io/illustrated-transformer/")}
     metadata = [
         f'<link rel="canonical" href="{lesson.url}">',
         *(f'<link rel="alternate" hreflang="{lang}" href="{art.url}">' for lang, art in editions.items()),
@@ -904,7 +917,7 @@ def attention_card(lesson: Article) -> str:
     action = "افتح الدرس" if ar else "Open lesson"
     return f'''<a class="nn-teaser" href="{lesson.path}">
       <img src="{lesson.cover}" width="1200" height="630" alt="">
-      <div><p class="caps gold">{lesson.meta["category"]} · {kind}</p>
+      <div><p class="caps gold">{lesson.meta["category"]} · {kind} {lesson.n:02d}</p>
       <h2 class="nn-teaser__title">{esc(lesson.title)}</h2><p>{esc(lesson.description)}</p></div>
       <span class="nn-teaser__link">{action}</span></a>'''
 
@@ -1141,7 +1154,8 @@ def build() -> dict:
         if [a.slug for a in editions["en"][1]] != [a.slug for a in editions["ar"][1]]:
             raise ValueError(f"Mismatched chapters in {slug}")
         collections[slug] = editions
-    lessons = {lang: attention_lesson(lang) for lang in ("en", "ar")}
+    lessons = [{lang: make(lang) for lang in ("en", "ar")}
+               for make in (attention_lesson, rope_lesson)]
     guide_cards = {lang: "".join(neural_networks.teaser(editions[lang][0]) for editions in collections.values()) for lang in ("en", "ar")}
     series = json.loads((ROOT / "src" / "articles" / "series.json").read_text(encoding="utf-8"))
     legacy_faqs = json.loads((ROOT / "src" / "articles" / "faqs.json").read_text(encoding="utf-8"))
@@ -1192,10 +1206,11 @@ def build() -> dict:
                 encoding="utf-8",
             )
         base.mkdir(parents=True, exist_ok=True)
-        lesson = lessons[lang]
-        dest = base / lesson.slug
-        dest.mkdir(exist_ok=True)
-        (dest / "index.html").write_text(attention_page(lesson, lessons), encoding="utf-8")
+        interactive = [editions[lang] for editions in lessons]
+        for lesson, editions in zip(interactive, lessons):
+            dest = base / lesson.slug
+            dest.mkdir(exist_ok=True)
+            (dest / "index.html").write_text(attention_page(lesson, editions), encoding="utf-8")
         guides, chapters = [], []
         for editions in collections.values():
             guide, parts = editions[lang]
@@ -1208,18 +1223,19 @@ def build() -> dict:
         cover = img_tag(series, series["cover"], "", sizes, sizes_attr="(max-width: 700px) 90vw, 250px")
         status = series_status(UI[lang], len(published[lang]), len(series["roadmap"]))
         voice_card = series_card(lang, voice_hub_path(series, lang), series["name"][lang], status, series["card"][lang], cover)
-        cards = attention_card(lesson) + "".join(neural_networks.teaser(guide, "h2") for guide in guides) + voice_card
-        (base / "index.html").write_text(index_page(series, lang, [lesson, *guides], cards), encoding="utf-8")
+        cards = "".join(attention_card(item) for item in interactive)
+        cards += "".join(neural_networks.teaser(guide, "h2") for guide in guides) + voice_card
+        (base / "index.html").write_text(index_page(series, lang, [*interactive, *guides], cards), encoding="utf-8")
         hub = base / series["slug"]
         hub.mkdir(exist_ok=True)
         (hub / "index.html").write_text(voice_hub_page(series, lang, published[lang], sizes, len(terms)), encoding="utf-8")
-        (base / "feed.xml").write_text(feed(series, lang, [*published[lang], *chapters, lesson]), encoding="utf-8")
+        (base / "feed.xml").write_text(feed(series, lang, [*published[lang], *chapters, *interactive]), encoding="utf-8")
         (base / "glossary").mkdir(exist_ok=True)
         (base / "glossary" / "index.html").write_text(glossary_page(series, lang, published[lang], terms), encoding="utf-8")
 
     cover_og = f"/articles/assets/{series['slug']}/{Path(series['cover']).stem}-og.jpg"
     pages = [("/articles/", "/ar/articles/", cover_og), ("/articles/glossary/", "/ar/articles/glossary/", cover_og)]
-    pages.append((lessons["en"].path, lessons["ar"].path, lessons["en"].cover))
+    pages.extend((pair["en"].path, pair["ar"].path, pair["en"].cover) for pair in lessons)
     pages.append((voice_hub_path(series, "en"), voice_hub_path(series, "ar"), cover_og))
     pages += [
         (a.path, by_slug["ar"][a.slug].path, f"/articles/assets/{series['slug']}/{Path(a.cover).stem}-og.jpg")

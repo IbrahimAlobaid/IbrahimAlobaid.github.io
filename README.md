@@ -28,6 +28,10 @@ git add -A && git commit -m "Update site" && git push
 
 ## Articles
 
+Lesson 02 on rotary position embedding uses `src/articles/rope/{ar,en}.html` and
+`articles/assets/rope/`. It shares the first lesson’s base stylesheet. Both lessons
+are registered in `tools/articles.py` and link to each other in each language.
+
 The bilingual interactive self-attention lesson lives in `src/articles/self-attention/{ar,en}.html`.
 Its styles, interactive components and cover are under `articles/assets/self-attention/`.
 Run `python tools/build.py` to publish both editions at `/ar/articles/self-attention/` and

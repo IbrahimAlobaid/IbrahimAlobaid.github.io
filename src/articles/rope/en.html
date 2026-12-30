@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How does RoPE measure distance between tokens?</title><link rel="icon" href="/assets/ia/IA.svg">
+@@meta@@
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/rope/rope.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/articles/" title="Back to articles"><img src="/assets/ia/IA.svg" alt="IA"><strong>From Attention to AI Agents</strong></a>
+<div class="tools"><a class="language" lang="ar" hreflang="ar" href="/ar/articles/rope/">العربية</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">Contents <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> LESSON 02 OF 30 <em></em><bdi>RoPE</bdi></div>
+<h1>How does <bdi>RoPE</bdi><br>measure distance?</h1>
+<p class="sample" dir="ltr">Alice <strong>hits</strong> Bob, who’s <mark>hurt</mark>.</p>
+<p>Three steps separate the action from the injury. Move the sentence a thousand positions forward. Will the attention score between those two words change?</p>
+<div class="go"><a class="primary" href="#distance">Start reading <span>↓</span></a><a href="#lab">Try the rotation</a></div>
+<a class="prev" href="/articles/self-attention/">← Lesson 01 · Self-attention</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroDial" viewBox="0 0 540 342" role="img" aria-label="Two vectors rotate together while staying sixty degrees apart"></svg></div>
+<div class="switch" id="heroModes"><button>Original</button><button>Shift by 1,000</button><button>Rotate both</button></div>
+<figcaption>The arrows turn together. Watch their angle and their dot product. We use 20° per step to make the geometry easy to see.</figcaption></figure>
+</div>
+<div class="wrap layout">
+<nav id="chapters"><div class="navcap">In this lesson</div><div id="toc"></div><a class="return" href="/articles/self-attention/">Lesson 01 · Self-attention</a><a class="return" href="/articles/">All articles ↗</a></nav>
+<article>
+<section id="distance" data-title="Position and distance">
+<div class="label">01 <em></em> FROM LESSON ONE</div>
+<h2>What should stay the same?</h2>
+<p>In the <a href="/articles/self-attention/#lab">self-attention lab</a>, we compared the query for <em>Thinking</em> with the key for <em>Machines</em>. We took their dot product, divided by the square root of the head dimension and applied softmax across the scores. Today we’ll change one step just before the dot product.</p>
+<p>Consider Chi Zhang’s sentence above. Alice hits Bob and he gets hurt. If <em>hurt</em> reads from <em>hits</em>, it helps to know that the verb came three steps earlier. We’ll treat the five words as five tokens and ignore punctuation. A real tokenizer may split them differently.</p>
+<div class="panel"><div class="cap">Move the sentence <bdi>n − m</bdi></div>
+<div class="tokens" dir="ltr" id="sentence"></div><svg id="span" viewBox="0 0 540 56" aria-hidden="true"></svg>
+<div class="switch" id="offsets"><button>+0</button><button>+10</button><button>+1000</button></div>
+<div class="formula" id="delta" aria-live="polite"></div><div class="caption">We count from zero. The query is at m and the key is at n. A negative offset means the source comes before the reader.</div></div>
+<p>After a shift of a thousand, the verb sits at 1,001 and the adjective at 1,004. The labels change, but <bdi>1001 − 1004 = −3</bdi>. How could we design the attention calculation so that position enters through this difference?</p>
+<blockquote>Keep the query and key content fixed and change only the position labels. This lets us isolate what position alone contributes.</blockquote>
+</section>
+<section id="addition" data-title="Adding position">
+<div class="label">02 <em></em> SINUSOIDAL ENCODING</div>
+<h2>If we already have sine waves, why rotate anything?</h2>
+<p>In the original Transformer we added a position signal to each token embedding. Take one pair of coordinates and put cosine first so we can draw it on the horizontal axis. Let ω be the angle per step. As the position advances, the tip travels around a circle of radius one.</p>
+<div class="formula">p(t) = [cos(tω), sin(tω)]<br>p(m) · p(n) = cos((n − m)ω)</div>
+<p>That looks promising. Compare the two position signals alone and the starting point disappears. But the head sees content plus position. For a simple counterexample, let the query and key projections be identity matrices, so each passes its input through unchanged. Expand the product.</p>
+<div class="formula">(x + pₘ) · (y + pₙ)<br>= x · y + <u>x · pₙ + pₘ · y</u> + pₘ · pₙ</div>
+<p>The first term compares content. The last compares positions. Each underlined term mixes one word’s content with the other word’s position. What happens to those terms when the sentence moves?</p>
+<div class="panel"><div class="cap">Shift test <bdi>x = y = [1, 0]</bdi></div>
+<label>Shift both positions <bdi id="shiftVal"></bdi><input id="shift" type="range" dir="ltr" min="0" max="18" value="0"></label>
+<div class="compare" id="compare"></div><div class="caption">All four rows start at m = 4 and n = 1 with 20° per step. Bar length shows magnitude. Negative values extend to the left of zero.</div></div>
+<p>Move the slider nine steps. Both arrows turn halfway around, reversing the signs of the mixed terms. The position-only product stays at 0.5. This example shows why addition alone cannot guarantee shift invariance. Learned projections can modify the result further.</p>
+</section>
+<section id="turn" data-title="Rotating a pair">
+<div class="label">03 <em></em> ROTARY POSITION EMBEDDING</div>
+<h2>Turn the vector itself</h2>
+<p>This is the idea behind Rotary Position Embedding, or <strong>RoPE</strong>. First project the token representations into queries and keys. Treat each pair of coordinates as an arrow in a plane. Position tells us how far to rotate the arrow. In the usual attention formulation the values V stay unrotated.</p>
+<p>Start with the vector [3, 4]. Its length is five because 3² + 4² = 5². After a quarter turn counterclockwise, the horizontal component points up and the vertical component points left. Predict the coordinates before you select 90°.</p>
+<div class="panel"><div class="cap">Direction changes, length stays fixed <bdi>R(φ)</bdi></div><svg id="turnPlot" viewBox="0 0 540 282" role="img" aria-label="A rotating vector and its projections onto the axes"></svg>
+<div class="switch" id="angles" dir="ltr"><button>0°</button><button>45°</button><button>90°</button><button>180°</button></div>
+<label>Rotation angle <bdi id="angleVal"></bdi><input type="range" id="angle" dir="ltr" min="0" max="360" value="0"></label>
+<div class="formula" id="rotOut"></div></div>
+<p>At angle φ, the horizontal unit vector becomes [cos φ, sin φ]. The vertical unit vector becomes [−sin φ, cos φ]. Multiply the first by a and the second by b. Adding them gives the rule for rotating any pair.</p>
+<div class="formula">a′ = a cos φ − b sin φ<br>b′ = a sin φ + b cos φ</div>
+<p>At 90° the result is [−4, 3]. Recall that a dot product multiplies two lengths by the cosine of the angle between the arrows. Rotation preserves both lengths, so the change in the comparison comes from the angle between them.</p>
+</section>
+<section id="lab" data-title="Relative position lab">
+<div class="label">04 <em></em> THE MAIN EXPERIMENT</div>
+<h2>Where did the absolute positions go?</h2>
+<p>Return to <em>hurt</em> and <em>hits</em>. For this example both query and key start at [1, 0]. At 20° per step the query at position four turns through 80° and the key at position one through 20°. The signed angle from query to key is 20° − 80° = −60°.</p>
+<div class="panel" id="playground"><div class="cap">Rotation lab <button id="reset" class="text">Reset ↺</button></div>
+<svg id="labDial" viewBox="0 0 540 342" role="img" aria-label="Query and key directions and their dot product"></svg>
+<div class="switch" id="baseKey"><button>k = [1, 0]</button><button>k = [0, 1]</button></div>
+<div class="controls"><label>Query position <bdi id="mNum"></bdi><input type="range" id="m" min="0" max="12" value="4" dir="ltr"></label><label>Key position <bdi id="nNum"></bdi><input type="range" id="n" min="0" max="12" value="1" dir="ltr"></label></div>
+<div class="switch" id="moves"><button>+0</button><button>+10</button><button>+1000</button></div>
+<div class="formula" id="proofCalc"></div><div class="caption" id="labNote" aria-live="polite"></div></div>
+<h3>Three checks to try</h3>
+<ol><li>Choose +1000. Both arrows change coordinates while the dot product stays at 0.500.</li>
+<li>Move the key from 1 to 2. The gap falls to two steps and the score becomes cos(−40°) ≈ 0.766.</li>
+<li>Reset and change the key to [0, 1]. Its starting angle increases by 90°, giving cos(90° − 60°) ≈ 0.866. Now try swapping the two positions.</li></ol>
+<p>With identical starting vectors the sign of the gap was invisible because cosine is even. In the third case swapping positions gives cos(90° + 60°) ≈ −0.866. The starting content determines how direction affects the score. Distance alone cannot determine it.</p>
+<details open><summary>A three-line proof</summary>
+<p>Use column vectors and write Rₜ = R(tω) for the rotation at position t. Undoing a rotation recovers the original vector. For a rotation matrix, the transpose is exactly this inverse.</p>
+<div class="formula">q′ = Rₘ q &nbsp; · &nbsp; k′ = Rₙ k<br>q′ᵀ k′ = qᵀ Rₘᵀ Rₙ k<br>= qᵀ R₋ₘ Rₙ k = qᵀ Rₙ₋ₘ k</div>
+<p>Rotations add their angles. Shifting both labels by s leaves (n + s) − (m + s) = n − m. Each rotated vector can still depend on its absolute index. With fixed inputs, their comparison depends on the offset.</p></details>
+</section>
+<section id="frequencies" data-title="Multiple frequencies">
+<div class="label">05 <em></em> FROM A PAIR TO A HEAD</div>
+<h2>What happens after a full turn?</h2>
+<p>At 20° per step an arrow comes back to its starting point after 18 steps. This pair alone cannot distinguish offsets of 3 and 21. Imagine looking at only the minute hand of a clock. It cannot tell you whether the time is 2:15 or 3:15.</p>
+<p>Give each pair of coordinates a different speed. An eight-dimensional head gives us four pairs. The earlier examples used degrees for readability. From here on we’ll use <strong>radians</strong>, with 2π radians per turn.</p>
+<div class="formula">ωᵢ = B<sup>−2i/d</sup> &nbsp; · &nbsp; φᵢ(t) = t ωᵢ<br>d = 8 &nbsp; · &nbsp; B = 10 000 &nbsp; · &nbsp; i ∈ {0, 1, 2, 3}</div>
+<p>This is a common RoPE schedule. We use a base of 10,000 here. Other models can choose different bases. The dimension d counts the rotated coordinates within a head. These four frequencies range from one radian per step down to one thousandth.</p>
+<div class="panel"><div class="cap">Four speeds, one offset <button class="text" id="runFreq">▶ Play</button></div>
+<svg id="clocks" viewBox="0 0 540 184" role="img" aria-label="Four hands turning at different rates"></svg>
+<label>Position gap <bdi id="gapVal"></bdi><input type="range" min="0" max="512" value="6" dir="ltr" id="gap"></label>
+<div class="switch" id="gaps" dir="ltr"><button>0</button><button>6</button><button>63</button><button>512</button></div>
+<svg id="curve" viewBox="0 0 540 196" role="img" aria-label="Average cosine across 512 positions"></svg>
+<div class="caption" id="freqCap"></div></div>
+<p>Try 63. The second hand has almost completed a turn because 63 × 0.1 = 6.3. The third has traveled only 0.63 radians. A slower pair can distinguish cases that look almost identical to a faster pair.</p>
+<aside>The curve averages the cosines of four identical starting pairs [1, 0]. This is a special case. The curve sometimes rises as the gap grows. A trained head has different lengths and directions for each pair. RoPE does not guarantee that the nearest word wins.</aside>
+<h3>How do we compute this without a large matrix?</h3>
+<p>Rotate each pair independently and reassemble the pairs in the same order. A fully rotated 64-dimensional head uses 32 angles per position. This costs linear work in the dimension per token. Comparing all queries against all keys remains a separate operation.</p>
+<details><summary>Try the Python code and test shift invariance</summary>
+<p>This example pairs adjacent coordinates. Some libraries pair coordinates from opposite halves of the vector. The layout must match the one used to train the weights.</p>
+<pre dir="ltr"><code id="python">from math import cos, sin, isclose
+
+def rope(x, pos, base=10_000):
+    d = len(x)
+    assert d > 0 and d % 2 == 0
+    out = []
+    for j in range(0, d, 2):
+        a, b = x[j:j+2]
+        angle = pos * base ** (-j / d)
+        c, s = cos(angle), sin(angle)
+        out.extend([a*c - b*s, a*s + b*c])
+    return out
+
+q = [1, 2, 0, 1, 1, 0, 2, 1]
+k = [2, 1, 1, 0, 1, 3, 0, 1]
+
+def score(m, n):
+    u, v = rope(q, m), rope(k, n)
+    return sum(a*b for a, b in zip(u, v))
+
+print(score(4, 1), score(1004, 1001))
+assert isclose(score(4, 1), score(1004, 1001),
+               abs_tol=1e-10)</code></pre>
+<a href="/articles/assets/rope/rope.py" download>Download Python example</a></details>
+</section>
+<section id="competition" data-title="Scores and weights">
+<div class="label">06 <em></em> BACK TO ATTENTION</div>
+<h2>Does the same score mean the same weight?</h2>
+<p>Earlier we shifted the sentence a thousand positions. That sounds similar to writing a thousand words before it. But extra words can introduce new keys into the competition. Let’s isolate the difference with just one extra source.</p>
+<p>Use a two-dimensional toy head. Set the query for <em>hurt</em> and all five keys to [1, 0] before rotation. Return to 20° per step to isolate the effect of distance. Compute each dot product, divide by √2 and apply softmax once across the entire row.</p>
+<div class="formula">sⱼ = cos((j − m)ω) / √2<br>αⱼ = exp(sⱼ) / ∑ᵣ exp(sᵣ)</div>
+<div class="panel"><div class="cap">What does “hurt” read? <bdi>SOFTMAX</bdi></div>
+<div class="switch" id="contexts"><button>Original</button><button>Shift only</button><button>Extra key</button></div>
+<div id="rowWeights" dir="ltr"></div>
+<div class="results"><div>Scaled score for hits<bdi id="sHits"></bdi></div><div>Weight for hits<bdi id="aHits"></bdi></div></div>
+<div class="stepnote" id="rowNote" aria-live="polite"></div></div>
+<p>To see what the weight does to the output, give <em>hits</em> the value [1, 0] and every other source a zero value. The first coordinate of the output now equals the verb’s weight. An extra key with score zero increases the denominator by exp(0) = 1 even if it sends no useful content.</p>
+<blockquote>With the vectors fixed, a common shift preserves each pair’s score. Keep the visible sources fixed as well and the weights stay the same. A real prefix can change both the available sources and the content representations.</blockquote>
+<h3>Can we extend the context indefinitely?</h3>
+<p>We can compute a rotation for an index never seen during training. The model may still encounter unfamiliar gaps and combinations of phases. One studied approach is <strong>position interpolation</strong>. To stretch the range by four, for example, use t / 4 when computing angles. This also quarters the angle between neighbors, so accuracy needs to be tested. The interpolation paper studied this change together with additional fine-tuning.</p>
+<details><summary>What happens when we cache keys?</summary><p>In an implementation that caches rotated keys, an old key keeps the angle of its original position. Rotate the new query at its correct position and compare it directly with those keys. Restarting the query index at zero while keeping old key indices would change the offsets. They need a shared frame of reference.</p></details>
+</section>
+<section id="check" data-title="Check your understanding">
+<div class="label">07 <em></em> RECALL</div><h2>Predict before you move the arrow</h2>
+<p>Choose one answer per question. Revisit the lab and try again whenever you like.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>Next reading &nbsp; / &nbsp; 03</small><h3>If we know a word’s position, may we read it?</h3><p>A future key can receive a large score. Rotation changes that score but does not hide the key. Next we’ll see how a causal mask keeps the model from reading the very answer it is learning to predict.</p><a href="https://jalammar.github.io/illustrated-gpt2/">Read the third article · The Illustrated GPT-2 ↗</a></div>
+<a href="/articles/self-attention/">Back to lesson one · Self-attention</a>
+</section>
+<div class="refs"><h3>Sources</h3>
+<p>The sentence example comes from Chi Zhang’s article. The numerical examples, diagrams and simulations here are teaching aids, not measurements from a trained model.</p>
+<ul><li><a href="https://huggingface.co/blog/zhangchitc/how-rope-improves-on-sinusoidal-positional-encodin">Chi Zhang · How RoPE Improves on Sinusoidal Positional Encoding</a> · The sentence and the mixed terms.</li>
+<li><a href="https://arxiv.org/html/2104.09864v5">Su et al. · RoFormer</a> · The rotation derivation and its higher-dimensional form.</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need</a> · Sinusoidal encoding and scaling.</li>
+<li><a href="https://arxiv.org/abs/2306.15595">Chen et al. · Position Interpolation</a> · Extending the context window.</li></ul></div>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="Ibrahim Alobaid"><a href="#top">Back to top ↑</a></footer>
+<script src="/articles/assets/rope/rope.js"></script></body></html>

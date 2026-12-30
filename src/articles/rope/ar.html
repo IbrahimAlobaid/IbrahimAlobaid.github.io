@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كيف يقيس RoPE المسافة بين الكلمات؟</title><link rel="icon" href="/assets/ia/IA.svg">
+@@meta@@
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/rope/rope.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/ar/articles/" title="العودة إلى المقالات"><img src="/assets/ia/IA.svg" alt="IA"><strong>من الانتباه إلى هندسة الوكلاء</strong></a>
+<div class="tools"><a class="language" lang="en" hreflang="en" href="/articles/rope/">English</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">فهرس الدرس <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> الدرس 02 من 30 <em></em><bdi>RoPE</bdi></div>
+<h1>كيف يقيس <bdi>RoPE</bdi><br>المسافة بين الكلمات؟</h1>
+<p class="sample" dir="ltr">Alice <strong>hits</strong> Bob, who’s <mark>hurt</mark>.</p>
+<p>ثلاث خطوات تفصل الفعل عن وصف الإصابة. انقل الجملة ألف موضع إلى الأمام. هل تتغيّر درجة الانتباه بين الكلمتين؟</p>
+<div class="go"><a class="primary" href="#distance">ابدأ الشرح <span>↓</span></a><a href="#lab">جرّب الدوران</a></div>
+<a class="prev" href="/ar/articles/self-attention/">→ الدرس الأول · الانتباه الذاتي</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroDial" viewBox="0 0 540 342" role="img" aria-label="سهمان يدوران معًا وتبقى الزاوية بينهما ستين درجة"></svg></div>
+<div class="switch" id="heroModes"><button>الموضع الأصلي</button><button>إزاحة 1000</button><button>دوران مشترك</button></div>
+<figcaption>يتحرّك السهمان بالقدر نفسه. راقب الزاوية بينهما ودرجة التشابه. سرعة الدوران هنا 20° لكل خطوة لتسهيل الرسم.</figcaption></figure>
+</div>
+<div class="wrap layout">
+<nav id="chapters"><div class="navcap">في هذا الدرس</div><div id="toc"></div><a class="return" href="/ar/articles/self-attention/">الدرس 01 · الانتباه الذاتي</a><a class="return" href="/ar/articles/">جميع المقالات ↗</a></nav>
+<article>
+<section id="distance" data-title="الموضع والمسافة">
+<div class="label">01 <em></em> من الدرس الأول</div>
+<h2>ما الذي ينبغي أن يبقى ثابتًا؟</h2>
+<p>في <a href="/ar/articles/self-attention/#lab">مختبر الانتباه الذاتي</a> قارنّا استعلام <bdi>Thinking</bdi> بمفتاح <bdi>Machines</bdi>. أخذنا حاصل الضرب النقطي، ثم قسّمناه على جذر البُعد، ثم قارنّاه بسائر الدرجات باستخدام <bdi>Softmax</bdi>. اليوم سنعدّل خطوة واحدة قبل الضرب.</p>
+<p>تأمّل جملة تشي تشانغ في مطلع الدرس. ضربت أليس بوب فتأذّى. إذا كان موضع <bdi>hurt</bdi> يقرأ من <bdi>hits</bdi>، فمن المفيد أن يعرف أن الفعل يسبقه بثلاث خطوات. سنعامل الكلمات الخمس كخمسة رموز ونتجاهل علامات الترقيم. قد يقسّمها نموذج حقيقي بطريقة أخرى.</p>
+<div class="panel"><div class="cap">حرّك الجملة كاملة <bdi>n − m</bdi></div>
+<div class="tokens" dir="ltr" id="sentence"></div><svg id="span" viewBox="0 0 540 56" aria-hidden="true"></svg>
+<div class="switch" id="offsets"><button>+0</button><button>+10</button><button>+1000</button></div>
+<div class="formula" id="delta" aria-live="polite"></div><div class="caption">نبدأ العدّ من الصفر. يرمز <bdi>m</bdi> إلى موضع الاستعلام و<bdi>n</bdi> إلى موضع المفتاح. الإشارة السالبة تعني أن المصدر يقع قبل القارئ.</div></div>
+<p>عند الإزاحة بمقدار ألف، يصبح موضع الفعل 1001 وموضع الوصف 1004. تغيّر الرقمان، وبقي الفرق <bdi>1001 − 1004 = −3</bdi>. لو كان علينا تصميم آلية للانتباه، فكيف نجعل هذا الفرق هو ما يؤثّر في المقارنة؟</p>
+<blockquote>سنثبّت محتوى الاستعلام والمفتاح ونغيّر أرقام المواضع فقط. هذا الشرط هو الذي يسمح لنا بعزل أثر الموضع عن أثر المعنى.</blockquote>
+</section>
+<section id="addition" data-title="حدود جمع الإشارات">
+<div class="label">02 <em></em> الترميز الجيبي</div>
+<h2>إذا كانت لدينا موجات جيبية، فلماذا نحتاج إلى الدوران؟</h2>
+<p>أضفنا في المحوّل الأصلي إشارة موضع إلى تضمين كل رمز. لنأخذ زوجًا واحدًا من مركباتها، ونكتب جيب التمام أولًا كي نرسمه على المحور الأفقي. يمثّل <bdi>ω</bdi> الزاوية المقطوعة مع كل خطوة. بتقدّم الموضع يدور طرف السهم على دائرة نصف قطرها واحد.</p>
+<div class="formula">p(t) = [cos(tω), sin(tω)]<br>p(m) · p(n) = cos((n − m)ω)</div>
+<p>هذه نتيجة واعدة. عند ضرب إشارتَي الموضع وحدهما، تختفي نقطة البداية. لكن ما يدخل رأس الانتباه هو محتوى مضاف إليه موضع. لنفترض مؤقتًا أن مصفوفتَي الإسقاط هما مصفوفتا الوحدة، أي إنهما تمرّران المدخل كما هو. نوزّع الضرب على الجمع.</p>
+<div class="formula">(x + pₘ) · (y + pₙ)<br>= x · y + <u>x · pₙ + pₘ · y</u> + pₘ · pₙ</div>
+<p>الحد الأول للمحتوى، والأخير للموضعين. كل حدّ تحته خط يجمع محتوى كلمة بإشارة موضع الأخرى. ماذا يفعل هذان الحدّان عندما تنتقل الجملة؟</p>
+<div class="panel"><div class="cap">اختبار الإزاحة <bdi>x = y = [1, 0]</bdi></div>
+<label>أضف إلى كلا الموضعين <bdi id="shiftVal"></bdi><input id="shift" type="range" dir="ltr" min="0" max="18" value="0"></label>
+<div class="compare" id="compare"></div><div class="caption">تبدأ التجربة عند <bdi dir="ltr">m = 4, n = 1</bdi> بزاوية <bdi dir="ltr">20°</bdi> لكل خطوة. طول الشريط يبيّن المقدار، وامتداده يسار الصفر يعني قيمة سالبة.</div></div>
+<p>حرّك المؤشر تسع خطوات. يدور كل سهم نصف دورة فتنقلب إشارتا الحدّين المختلطين. يبقى حاصل ضرب الموضعين <bdi>0.5</bdi>. يوضّح المثال لماذا لا يضمن الجمع وحده ثبات الدرجة مع الإزاحة. ويمكن للإسقاطات المتعلّمة أن تغيّر النتيجة أكثر.</p>
+</section>
+<section id="turn" data-title="تدوير زوج من الأعداد">
+<div class="label">03 <em></em> ROTARY POSITION EMBEDDING</div>
+<h2>خذ السهم نفسه وأدِره</h2>
+<p>هذه فكرة <bdi>RoPE</bdi>، أي التضمين الموضعي الدوراني. احسب الاستعلام والمفتاح من محتوى كل رمز أولًا، ثم خذ كل زوج من مركباتهما كسهم في مستوى. يحدّد رقم الموضع مقدار الدوران. في الصيغة المعتادة للانتباه نترك القيم <bdi>V</bdi> من دون تدوير.</p>
+<p>ابدأ بالسهم <bdi>[3, 4]</bdi>. طوله خمسة لأن <bdi>3² + 4² = 5²</bdi>. عند ربع دورة عكس عقارب الساعة تصبح المركبة الأفقية القديمة رأسية، وتصبح الرأسية القديمة أفقية في الاتجاه السالب. توقّع النتيجة قبل أن تضغط 90°.</p>
+<div class="panel"><div class="cap">تغيّر الاتجاه وثبات الطول <bdi>R(φ)</bdi></div><svg id="turnPlot" viewBox="0 0 540 282" role="img" aria-label="سهم ومتجه بعد الدوران وإسقاطاه على المحورين"></svg>
+<div class="switch" id="angles" dir="ltr"><button>0°</button><button>45°</button><button>90°</button><button>180°</button></div>
+<label>زاوية الدوران <bdi id="angleVal"></bdi><input type="range" id="angle" dir="ltr" min="0" max="360" value="0"></label>
+<div class="formula" id="rotOut"></div></div>
+<p>لكل زاوية <bdi>φ</bdi>، يدور سهم الوحدة الأفقي إلى <bdi>[cos φ, sin φ]</bdi>، والعمودي إلى <bdi>[−sin φ, cos φ]</bdi>. اضرب الأول في <bdi>a</bdi> والثاني في <bdi>b</bdi> ثم اجمع، فتحصل على قاعدة تدوير أي زوج.</p>
+<div class="formula">a′ = a cos φ − b sin φ<br>b′ = a sin φ + b cos φ</div>
+<p>عند 90° نحصل على <bdi dir="ltr">[−4, 3]</bdi>. والآن أعد النظر إلى ما يقيسه الضرب النقطي. إنه حاصل ضرب طولَي السهمين في جيب تمام الزاوية بينهما. يحافظ الدوران على الطولين، فتتغيّر المقارنة من خلال الزاوية الفاصلة.</p>
+</section>
+<section id="lab" data-title="مختبر الموضع النسبي">
+<div class="label">04 <em></em> التجربة الأساسية</div>
+<h2>كيف يختفي رقم الموضع المطلق؟</h2>
+<p>نعود إلى <bdi>hurt</bdi> و<bdi>hits</bdi>. اخترنا للتوضيح استعلامًا ومفتاحًا يبدأ كلاهما من <bdi>[1, 0]</bdi>. مع 20° لكل خطوة، يدور الاستعلام عند الموضع الرابع 80° والمفتاح عند الأول 20°. الزاوية الموقّعة من الاستعلام إلى المفتاح هي <bdi>20° − 80° = −60°</bdi>.</p>
+<div class="panel" id="playground"><div class="cap">مختبر الدوران <button id="reset" class="text">إعادة الضبط ↺</button></div>
+<svg id="labDial" viewBox="0 0 540 342" role="img" aria-label="زاوية الاستعلام والمفتاح ونتيجة ضربهما"></svg>
+<div class="switch" id="baseKey"><button>k = [1, 0]</button><button>k = [0, 1]</button></div>
+<div class="controls"><label>موضع الاستعلام <bdi id="mNum"></bdi><input type="range" id="m" min="0" max="12" value="4" dir="ltr"></label><label>موضع المفتاح <bdi id="nNum"></bdi><input type="range" id="n" min="0" max="12" value="1" dir="ltr"></label></div>
+<div class="switch" id="moves"><button>+0</button><button>+10</button><button>+1000</button></div>
+<div class="formula" id="proofCalc"></div><div class="caption" id="labNote" aria-live="polite"></div></div>
+<h3>جرّب ثلاث حالات</h3>
+<ol><li>اضغط <bdi>+1000</bdi>. تتبدّل إحداثيات السهمين، لكن حاصل الضرب يبقى <bdi>0.500</bdi>.</li>
+<li>حرّك المفتاح من 1 إلى 2. يصير الفرق خطوتين، والدرجة <bdi dir="ltr">cos(−40°) ≈ 0.766</bdi>.</li>
+<li>أعِد الضبط وغيّر المفتاح إلى <bdi>[0, 1]</bdi>. أضفتَ إلى اتجاهه الأصلي 90°، فأصبح حاصل الضرب <bdi>cos(90° − 60°) ≈ 0.866</bdi>. جرّب تبديل الموضعين الآن.</li></ol>
+<p>عندما بدأ السهمان متطابقين، لم نميّز بين اليمين واليسار لأن جيب التمام دالة زوجية. في الحالة الثالثة يعطي تبديل الموضعين <bdi>cos(90° + 60°) ≈ −0.866</bdi>. إذن المحتوى يشارك في تحديد أثر الاتجاه، ولا تختزل الدرجة في عدد الخطوات وحده.</p>
+<details open><summary>البرهان في ثلاثة أسطر</summary>
+<p>نكتب المتجهات هنا على شكل أعمدة، ونرمز إلى دوران الموضع <bdi>t</bdi> بالرمز <bdi>Rₜ = R(tω)</bdi>. تدوير متجه ثم عكس الدوران يعيد المتجه نفسه. لذلك فإن منقول مصفوفة الدوران هو معكوسها.</p>
+<div class="formula">q′ = Rₘ q &nbsp; · &nbsp; k′ = Rₙ k<br>q′ᵀ k′ = qᵀ Rₘᵀ Rₙ k<br>= qᵀ R₋ₘ Rₙ k = qᵀ Rₙ₋ₘ k</div>
+<p>تجمع الدورانات زواياها. بعد نقل الاثنين بمقدار <bdi>s</bdi> تبقى <bdi>(n + s) − (m + s) = n − m</bdi>. قد يظل كل متجه على حدة مرتبطًا برقمه المطلق، بينما تعتمد المقارنة بينهما على الفرق عند تثبيت المدخلين.</p></details>
+</section>
+<section id="frequencies" data-title="تعدّد الترددات">
+<div class="label">05 <em></em> من زوج إلى رأس كامل</div>
+<h2>ماذا يحدث بعد دورة كاملة؟</h2>
+<p>عند <bdi dir="ltr">20°</bdi> لكل خطوة، يعود السهم إلى المكان نفسه بعد 18 خطوة. لن يستطيع هذا الزوج وحده التفريق بين إزاحتين مقدارهما 3 و21. يمكنك أن ترى المشكلة في ساعة الحائط. عقرب الدقائق وحده لا يخبرك إن كانت الساعة الثانية والربع أم الثالثة والربع.</p>
+<p>نعطي كل زوج من المركبات سرعة مختلفة. في رأس بثمانية أبعاد، نأخذ أربعة أزواج. استخدمنا الدرجات حتى الآن لسهولة القراءة. من هنا سنستخدم <strong>الراديان</strong>، حيث تساوي الدورة الكاملة <bdi>2π</bdi>.</p>
+<div class="formula">ωᵢ = B<sup>−2i/d</sup> &nbsp; · &nbsp; φᵢ(t) = t ωᵢ<br>d = 8 &nbsp; · &nbsp; B = 10 000 &nbsp; · &nbsp; i ∈ {0, 1, 2, 3}</div>
+<p>هذه صيغة شائعة في <bdi>RoPE</bdi>. نستخدم قاعدة 10 آلاف في التجربة، وقد تختار النماذج قواعد مختلفة. يمثّل <bdi>d</bdi> عدد الأبعاد التي ندوّرها داخل الرأس. ينتج هنا أربعة ترددات، من راديان واحد لكل خطوة إلى جزء من ألف.</p>
+<div class="panel"><div class="cap">أربع سرعات لإزاحة واحدة <button class="text" id="runFreq">▶ تشغيل</button></div>
+<svg id="clocks" viewBox="0 0 540 184" role="img" aria-label="أربعة عقارب تتقدم بترددات مختلفة"></svg>
+<label>الفرق بين الموضعين <bdi id="gapVal"></bdi><input type="range" min="0" max="512" value="6" dir="ltr" id="gap"></label>
+<div class="switch" id="gaps" dir="ltr"><button>0</button><button>6</button><button>63</button><button>512</button></div>
+<svg id="curve" viewBox="0 0 540 196" role="img" aria-label="متوسط جيوب التمام على امتداد 512 خطوة"></svg>
+<div class="caption" id="freqCap"></div></div>
+<p>جرّب 63. يكمل العقرب الثاني دورة تقريبًا لأن <bdi>63 × 0.1 = 6.3</bdi>، بينما قطع الثالث 0.63 راديان فقط. يستطيع الزوج الأبطأ تمييز حالتين تكادان تتطابقان لدى الزوج الأسرع.</p>
+<aside>المنحنى هو متوسط جيوب التمام لأربعة أزواج متطابقة تبدأ من <bdi>[1, 0]</bdi>. لذلك يعرض حالة خاصة، ويصعد أحيانًا مع زيادة المسافة. في رأس متعلَّم يختلف طول واتجاه كل زوج. لا يفرض <bdi>RoPE</bdi> أن تحوز أقرب كلمة أعلى وزن.</aside>
+<h3>كيف نحسب ذلك من دون مصفوفة ضخمة؟</h3>
+<p>نطبّق قاعدة الدوران على كل زوج وحده، ثم نضمّ الأزواج بالترتيب نفسه. إذا كان طول الرأس 64 ودوّرناه كاملًا، فنحتاج إلى 32 زاوية لكل موضع. التعقيد خطي في عدد الأبعاد لكل رمز. وتبقى مقارنة كل استعلام بجميع المفاتيح عملية مستقلة.</p>
+<details><summary>جرّب الشيفرة ببايثون واختبر ثبات الإزاحة</summary>
+<p>يتبع هذا المثال طريقة الأزواج المتجاورة. تطبّق بعض المكتبات ترتيبًا يقابل نصف المتجه بنصفه الآخر. عند استخدام أوزان مدرّبة يجب أن يطابق ترتيب الأزواج ما استُخدم في التدريب.</p>
+<pre dir="ltr"><code id="python">from math import cos, sin, isclose
+
+def rope(x, pos, base=10_000):
+    d = len(x)
+    assert d > 0 and d % 2 == 0
+    out = []
+    for j in range(0, d, 2):
+        a, b = x[j:j+2]
+        angle = pos * base ** (-j / d)
+        c, s = cos(angle), sin(angle)
+        out.extend([a*c - b*s, a*s + b*c])
+    return out
+
+q = [1, 2, 0, 1, 1, 0, 2, 1]
+k = [2, 1, 1, 0, 1, 3, 0, 1]
+
+def score(m, n):
+    u, v = rope(q, m), rope(k, n)
+    return sum(a*b for a, b in zip(u, v))
+
+print(score(4, 1), score(1004, 1001))
+assert isclose(score(4, 1), score(1004, 1001),
+               abs_tol=1e-10)</code></pre>
+<a href="/articles/assets/rope/rope.py" download>تنزيل الشيفرة</a></details>
+</section>
+<section id="competition" data-title="من الدرجة إلى الوزن">
+<div class="label">06 <em></em> إغلاق حلقة الحساب</div>
+<h2>هل تعني الدرجة الثابتة وزنًا ثابتًا؟</h2>
+<p>في بداية الدرس نقلنا الجملة ألف موضع. وقد يبدو ذلك مساويًا لكتابة ألف كلمة قبلها. لكن كتابة كلمات إضافية قد تخلق مفاتيح جديدة تدخل المقارنة. لنختبر الفرق بمصدر إضافي واحد.</p>
+<p>نستخدم رأسًا تعليميًا من بُعدين. نثبّت استعلام <bdi>hurt</bdi> وجميع مفاتيح الكلمات الخمس عند <bdi>[1, 0]</bdi> قبل الدوران، ونعيد استخدام 20° لكل خطوة لعزل أثر المسافة. لكل مصدر نحسب الضرب النقطي ثم نقسمه على <bdi>√2</bdi>. نطبّق <bdi>Softmax</bdi> على الصف كله مرة واحدة.</p>
+<div class="formula">sⱼ = cos((j − m)ω) / √2<br>αⱼ = exp(sⱼ) / ∑ᵣ exp(sᵣ)</div>
+<div class="panel"><div class="cap">من أين يقرأ hurt؟ <bdi>SOFTMAX</bdi></div>
+<div class="switch" id="contexts"><button>الأصل</button><button>إزاحة فقط</button><button>مصدر إضافي</button></div>
+<div id="rowWeights" dir="ltr"></div>
+<div class="results"><div>درجة hits المحجّمة<bdi id="sHits"></bdi></div><div>وزن hits<bdi id="aHits"></bdi></div></div>
+<div class="stepnote" id="rowNote" aria-live="polite"></div></div>
+<p>لاختبار أثر الوزن في الخرج، اجعل قيمة <bdi>hits</bdi> هي <bdi>[1, 0]</bdi> وجميع القيم الأخرى أصفارًا. عندئذ يكون أول عنصر من الخرج مساويًا تمامًا لوزن الفعل. إضافة مفتاح آخر بدرجة صفر تزيد المقام بمقدار <bdi>exp(0) = 1</bdi> حتى إن لم يرسل المفتاح أي محتوى مفيد.</p>
+<blockquote>عند ثبات المتجهات، تحافظ الإزاحة المشتركة على درجة كل زوج. وعند ثبات مجموعة المصادر المسموح بها أيضًا، تبقى الأوزان نفسها. في نص حقيقي قد تغيّر البادئة الجديدة المصادر وتمثيلات المحتوى معًا.</blockquote>
+<h3>هل يمكن تمديد السياق إلى أي طول؟</h3>
+<p>يمكن حساب دوران عند موضع لم يظهر في التدريب. لكن النموذج قد يصادف فروقًا وتركيبات زوايا لم يتعلّم التعامل معها. إحدى الطرق المدروسة هي <strong>استيفاء المواضع</strong>. عند تمديد المجال بمعامل أربعة مثلًا، نستعمل <bdi>t / 4</bdi> في حساب الزاوية. تنخفض أيضًا الزاوية بين الجيران إلى الربع، ولهذا ينبغي اختبار الدقّة بعد التغيير. درست ورقة الاستيفاء هذا التعديل مع ضبط إضافي للنموذج.</p>
+<details><summary>وماذا يحدث عند تخزين المفاتيح؟</summary><p>في تطبيق يخزّن المفاتيح بعد تدويرها، يحتفظ المفتاح القديم بزاوية موضعه. عند وصول رمز جديد نحسب استعلامه بموضعه الصحيح ونقارنه بالمفاتيح المخزّنة مباشرة. إذا أعدنا عدّ الاستعلام من الصفر مع بقاء المفاتيح في نظام العدّ القديم، فسيتغيّر فرق الموضعين. يجب الحفاظ على مرجع واحد لكليهما.</p></details>
+</section>
+<section id="check" data-title="اختبر فهمك">
+<div class="label">07 <em></em> اختبار قصير</div><h2>تنبّأ قبل أن تحرّك السهم</h2>
+<p>اختر إجابة لكل سؤال. يمكنك العودة إلى المختبر وإعادة المحاولة.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>القراءة التالية &nbsp; / &nbsp; 03</small><h3>إذا عرفنا موضع الكلمة، فهل يحق لنا قراءتها؟</h3><p>قد يحصل مفتاح في المستقبل على درجة عالية. الدوران يغيّر الدرجة ولا يحجب المفتاح. في القراءة الثالثة سنتتبّع كيف يمنع القناع السببي النموذج من رؤية الجواب الذي يتدرّب على توقّعه.</p><a href="https://jalammar.github.io/illustrated-gpt2/">اقرأ المقالة الثالثة · The Illustrated GPT-2 ↗</a></div>
+<a href="/ar/articles/self-attention/">العودة إلى الدرس الأول · الانتباه الذاتي</a>
+</section>
+<div class="refs"><h3>مصادر الدرس</h3>
+<p>مثال الجملة من مقال تشي تشانغ. الأرقام المختارة والرسوم والمحاكاة أمثلة تعليمية خاصة بهذا الشرح، وليست قياسات من نموذج مدرَّب.</p>
+<ul><li><a href="https://huggingface.co/blog/zhangchitc/how-rope-improves-on-sinusoidal-positional-encodin">Chi Zhang · How RoPE Improves on Sinusoidal Positional Encoding</a> · مثال الجملة ومشكلة الحدود المختلطة.</li>
+<li><a href="https://arxiv.org/html/2104.09864v5">Su et al. · RoFormer</a> · اشتقاق الدوران وتعميمه على أبعاد الرأس.</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need</a> · الترميز الجيبي والتحجيم.</li>
+<li><a href="https://arxiv.org/abs/2306.15595">Chen et al. · Position Interpolation</a> · تمديد نافذة السياق.</li></ul></div>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="إبراهيم العبيد"><a href="#top">إلى البداية ↑</a></footer>
+<script src="/articles/assets/rope/rope.js"></script></body></html>

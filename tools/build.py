@@ -195,9 +195,10 @@ def main() -> None:
         lines.extend(["", "### " + en.title, f"- [{en.title}]({en.url}) · [{ar.title}]({ar.url})"])
         for en_part, ar_part in zip(en_parts, ar_parts):
             lines.append(f"- [{en_part.n:02d} · {en_part.title}]({en_part.url}) · [{ar_part.title}]({ar_part.url})")
-    en_lesson, ar_lesson = info["lessons"]["en"], info["lessons"]["ar"]
-    lines.extend(["", "### From Attention to AI Agents",
-                  f"- [{en_lesson.title}]({en_lesson.url}) · [{ar_lesson.title}]({ar_lesson.url})"])
+    lines.extend(["", "### From Attention to AI Agents"])
+    for pair in info["lessons"]:
+        en_lesson, ar_lesson = pair["en"], pair["ar"]
+        lines.append(f"- [{en_lesson.title}]({en_lesson.url}) · [{ar_lesson.title}]({ar_lesson.url})")
     lines.append(f"- RSS: {SITE}/articles/feed.xml · {SITE}/ar/articles/feed.xml")
     text = llms.read_text(encoding="utf-8")
     text = re.sub(r"## Articles.*?(?=\n## Contact)", "\n".join(lines) + "\n", text, flags=re.S)
