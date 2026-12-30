@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Fri, 04 Dec 2026 21:50:42 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 18:42:50 +0000</lastBuildDate>
+  <item>
+    <title>على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل</title>
+    <link>https://ibrahim-dev.me/ar/articles/self-attention/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/self-attention/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع كيف يقرأ رأس الانتباه الكلمات، وجرّب تغيير المفاتيح والقيم، ثم شاهد كيف يولّد المحوّل ترجمة كلمةً بكلمة.</description>
+    <category>من الانتباه إلى هندسة الوكلاء</category>
+  </item>
   <item>
     <title>درّب الشبكة بالتدرّجات التي كتبتها</title>
     <link>https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/</link>

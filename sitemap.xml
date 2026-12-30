@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://ibrahim-dev.me/ar/articles/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/" />
@@ -49,6 +49,22 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/glossary/" />
     <image:image><image:loc>https://ibrahim-dev.me/articles/assets/voice-ai-engineering/voice-agent-cover-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/articles/self-attention/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/self-attention/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/self-attention/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/self-attention/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/self-attention/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/self-attention/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/self-attention/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/self-attention/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/self-attention/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/self-attention/cover.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ibrahim-dev.me/articles/voice-ai-engineering/</loc>

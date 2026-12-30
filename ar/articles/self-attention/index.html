@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>على مَن يعود الضمير it؟ | الانتباه الذاتي في المحوّل</title><link rel="icon" href="/assets/ia/IA.svg">
+<link rel="canonical" href="https://ibrahim-dev.me/ar/articles/self-attention/">
+<link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/self-attention/">
+<link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/self-attention/">
+<link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/self-attention/">
+<meta name="description" content="تتبّع كيف يقرأ رأس الانتباه الكلمات، وجرّب تغيير المفاتيح والقيم، ثم شاهد كيف يولّد المحوّل ترجمة كلمةً بكلمة.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل">
+<meta property="og:description" content="تتبّع كيف يقرأ رأس الانتباه الكلمات، وجرّب تغيير المفاتيح والقيم، ثم شاهد كيف يولّد المحوّل ترجمة كلمةً بكلمة.">
+<meta property="og:url" content="https://ibrahim-dev.me/ar/articles/self-attention/">
+<meta property="og:image" content="https://ibrahim-dev.me/articles/assets/self-attention/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ar", "headline": "على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل", "description": "تتبّع كيف يقرأ رأس الانتباه الكلمات، وجرّب تغيير المفاتيح والقيم، ثم شاهد كيف يولّد المحوّل ترجمة كلمةً بكلمة.", "url": "https://ibrahim-dev.me/ar/articles/self-attention/", "image": "https://ibrahim-dev.me/articles/assets/self-attention/cover.jpg", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "datePublished": "2026-12-30", "isBasedOn": "https://jalammar.github.io/illustrated-transformer/"}</script>
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/ar/articles/" title="العودة إلى المقالات"><img src="/assets/ia/IA.svg" alt="IA"><strong>من الانتباه إلى هندسة الوكلاء</strong></a>
+<div class="tools"><a class="language" lang="en" hreflang="en" href="/articles/self-attention/">English</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">فهرس الدرس <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> الدرس 01 من 30 <em></em><bdi>SELF-ATTENTION</bdi></div>
+<h1>على مَن يعود <br>الضمير <bdi>it</bdi>؟</h1>
+<p class="sample" dir="ltr">The <strong>animal</strong> didn’t cross the <strong>street</strong> because <mark>it</mark> was too <strong>tired</strong>.</p>
+<p>لم يعبر الحيوان الشارع لأنه كان مُرهَقًا جدًا. كيف يربط المحوّل الضمير بالحيوان، وبينهما خمس كلمات؟</p>
+<div class="go"><a class="primary" href="#meaning">ابدأ الشرح <span>↓</span></a><a href="#lab">جرّب الحسابات</a></div></div>
+<figure class="heroArt"><div class="graph"><svg id="flow" viewBox="0 0 540 330" role="img" aria-label="رأسان ينقلان إلى الضمير إشارتين من الحيوان ومن وصف التعب"></svg></div>
+<div class="switch" id="phrases"><button aria-pressed="true">الرأسان معًا</button><button aria-pressed="false">الرأس الأول</button><button aria-pressed="false">الرأس الثاني</button></div>
+<figcaption id="meaningText" aria-live="polite"></figcaption></figure>
+</div>
+<div class="wrap layout">
+<nav id="chapters"><div class="navcap">في هذا الدرس</div><div id="toc"></div><a class="return" href="/ar/articles/">جميع المقالات ↗</a></nav>
+<article>
+<section id="meaning" data-title="الرمز والسياق">
+<div class="label">01 <em></em> من الكلمة إلى المتجه</div>
+<h2>اقرأ الجملة حتى الضمير وتوقّف</h2>
+<p>وصلتَ إلى <bdi>because it</bdi>. أمامك اسمان مرشّحان، <bdi>animal</bdi> و<bdi>street</bdi>. الأقرب إلى الضمير هو الشارع. أكمل الجملة إلى <bdi>tired</bdi> وستعرف لماذا لا تكفي المسافة وحدها. صفة التعب تناسب الحيوان، مع أنه أبعد.</p>
+<p>هنا تكمن المسألة التي يطرحها جاد العمار في مقالته. نريد تمثيلًا للضمير يحمل شيئًا عن الكائن الذي يشير إليه وشيئًا عن حالته. وقبل أن نسأل كيف تعبر المعلومة من كلمة إلى أخرى، دعنا ننظر إلى ما يدخل النموذج أصلًا.</p>
+<p>يُقسَّم النص إلى <strong>رموز</strong> <bdi>(Tokens)</bdi>. قد يمثل الرمز كلمة أو جزءًا منها. سنتعامل مع كل كلمة في الرسم كرمز واحد كما يفعل المقال للتبسيط. يحمل كل رمز رقمًا يختار صفًا من <strong>جدول التضمين</strong> المتعلَّم. جرّب الكلمات الآتية.</p>
+<div class="panel"><div class="cap">جرّب اختيار كلمة <bdi>EMBEDDING</bdi></div><div id="tokens" class="switch"></div>
+<div class="embed"><div><small>رقم الرمز</small><bdi id="tokenid"></bdi></div><span>←</span><div><small>صف من الجدول</small><div class="vector" id="vec" dir="ltr"></div></div></div>
+<div class="caption" id="vecText"></div></div>
+<p>كل صف قائمة أعداد، أي <strong>متجه</strong>. في النسخة الأساسية من المحوّل الأصلي طوله 512. اختصرناه في الرسم إلى ست خانات. في بداية المعالجة يحصل الرمز <bdi>it</bdi> على التضمين نفسه أينما ورد. يضيف النموذج إليه إشارة لموضعه، لكنه ما زال بحاجة إلى قراءة جيرانه ليتأثر بما يقولونه.</p>
+<blockquote>تخيّل أن لكل موضع دفترًا. في بداية الطبقة يقرأ كل موضع من دفاتر الآخرين، ثم يضيف ما جمعه إلى دفتره. يقرأ الجميع النسخة نفسها قبل التحديث، فيمكن إنجاز القراءات بالتوازي.</blockquote>
+<p>نسمّي هذه البنية <strong>المحوّل</strong> <bdi>(Transformer)</bdi>. في قلبها آلية لتبادل المعلومات بين مواضع النص. تلك هي الفكرة وراء <strong>الانتباه الذاتي</strong>. وصفُه بالذاتي يعني أن مواضع القراءة ومصادر المعلومات تأتي من التسلسل نفسه. ويمكن للموضع أن يقرأ من نفسه أيضًا. في مثالنا نراقب موضع <bdi>it</bdi>، لكن العملية تحدث عند كل موضع.</p>
+<aside>في رسم المقالة يركّز رأس على عبارة <bdi>the animal</bdi>، وآخر على <bdi>tired</bdi>. يُظهر الرسم أعلاه الاتجاهين بصورة مبسّطة. ولا تكفي أوزان الانتباه وحدها لإثبات أن النموذج حسم مرجع الضمير.</aside>
+</section>
+<section id="qkv" data-title="الاستعلام والمفتاح والقيمة">
+<div class="label">02 <em></em> داخل رأس واحد</div><h2>كيف يختار الموضع ما يقرأه؟</h2>
+<p>لننتقل إلى المثال القصير الذي استخدمه الكاتب للحساب، <bdi>Thinking Machines</bdi>، أي «آلات تفكّر». سنراقب الموضع الأول <bdi>Thinking</bdi>. لو أخذ متوسطًا عاديًا فستحصل كل كلمة على نصف الأثر مهما تغيّر المحتوى. كيف نجعل النسب قابلة للتعلّم؟</p>
+<p>الرأس وحدة حساب داخل طبقة الانتباه. يصنع من كل صف ثلاث نسخ مختلفة الوظيفة.</p>
+<div class="roles"><div><b>Q</b><div><strong>الاستعلام · Query</strong><p>ما النمط الذي يبحث عنه الموضع القارئ؟ سنأخذ الاستعلام من <bdi>Thinking</bdi>.</p></div></div><div><b>K</b><div><strong>المفتاح · Key</strong><p>بأيّ سمات يعرّف كل مصدر نفسه للقارئ؟ سنقارن الاستعلام بمفتاح كل كلمة.</p></div></div><div><b>V</b><div><strong>القيمة · Value</strong><p>ما المعلومات التي سيرسلها المصدر؟ نضرب هذا المتجه في الوزن الذي فاز به.</p></div></div></div>
+<p>لإنتاج هذه المتجهات، نضرب صفّ الإدخال <bdi>x</bdi> في ثلاث مصفوفات مختلفة. يُضبط محتواها أثناء التدريب، وتُستخدم المصفوفات نفسها في جميع مواضع الرأس الواحد.</p>
+<div class="formula">q = x W<sub>Q</sub> &nbsp; &nbsp; k = x W<sub>K</sub> &nbsp; &nbsp; v = x W<sub>V</sub></div>
+<div class="panel"><div class="cap">من صف واحد إلى ثلاثة متجهات <bdi>Q · K · V</bdi></div><div class="switch" id="pick"></div><div id="split"></div><div class="caption">بدّل الكلمة لترى كيف يتغيّر ناتج كل إسقاط. نعرض أول عنصرين فقط، ونفترض أن العناصر الـ62 الباقية أصفار. اخترنا هذه المتجهات لإعادة إنتاج درجات المثال المنشور.</div></div>
+<details><summary>كيف أشتق هذه الأرقام بضرب المصفوفات؟</summary>
+<p>لنضع في أول خانتين من صفّ الإدخال الأول <bdi>[1, 0]</bdi>، ومن الثاني <bdi>[0, 1]</bdi>، ونملأ ما بقي بالأصفار. الأول ينتقي الصف الأول من مصفوفة الأوزان، والثاني ينتقي الصف الثاني. هذه الزاوية العلوية من كل مصفوفة، بصفّين وعمودين.</p><div id="weights"></div><p>مثلًا، أول عنصر في استعلام <bdi>Thinking</bdi> يساوي <bdi>1 × 8 + 0 × 0 = 8</bdi>. في النموذج الأصلي أبعاد كل مصفوفة إسقاط للرأس الواحد <bdi>512 × 64</bdi>، وعادةً تختلط في الخرج إسهامات عناصر كثيرة. المتجهات المبسّطة هنا مدخلات مستقلة لهذا الحساب، وليست مأخوذة من رسم التضمين السابق.</p></details>
+<p>لماذا نفصل المفتاح عن القيمة؟ لو غيّرنا ما ترسله <bdi>Machines</bdi> من معلومات وأبقينا مفتاحها كما هو، فهل ستتغيّر حصتها؟ خذ توقّعك معك إلى التجربة.</p>
+</section>
+<section id="lab" data-title="حساب الانتباه">
+<div class="label">03 <em></em> تجربة عددية</div><h2>كيف حصلت <bdi>Thinking</bdi> على 88٪؟</h2>
+<p>نأخذ استعلام الكلمة الأولى فقط. نضرب كل عنصر منه في العنصر المناظر من مفتاح الكلمة المراد قراءتها، ثم نجمع. هذه العملية هي <strong>الضرب النقطي</strong>. تتأثر النتيجة باتجاه المتجهين وطوليهما.</p>
+<div class="formula">q₁ · k₁ = 8 × 8 + 8 × 6 = 112<br>q₁ · k₂ = 8 × 4 + 8 × 8 = 96</div>
+<p>الدرجتان <bdi>112</bdi> و<bdi>96</bdi> من رسم المقالة. اخترنا عناصر متجهات تعطي الدرجتين نفسيهما كي تستطيع تعديلها. اضغط تشغيل، ثم غيّر عنصرًا واحدًا في كل تجربة.</p>
+<div class="panel lab"><div class="cap">مختبر رأس الانتباه <button class="text" id="reset">إعادة الضبط ↺</button></div>
+<div class="switch" id="steps"><button>١. التشابه</button><button>٢. التحجيم</button><button>٣. الأوزان</button><button>٤. المزج</button></div>
+<div id="calc"></div><div class="stepnote" id="explain" aria-live="polite"></div>
+<div class="playrow"><button id="back">السابق</button><button class="primary" id="auto">▶ تشغيل الخطوات</button><button id="forward">التالي</button></div>
+<div class="controls"><label>العنصر الأول من مفتاح <bdi>Machines</bdi> <bdi id="kk"></bdi><input dir="ltr" type="range" min="0" max="10" step=".1" value="4" id="k"></label>
+<label>العنصر الأول من قيمة <bdi>Machines</bdi> <bdi id="vv"></bdi><input dir="ltr" type="range" min="-2" max="4" step=".1" value="0" id="v"></label></div>
+<div class="results"><div>وزن <bdi>Machines</bdi> <bdi id="weight"></bdi></div><div>خرج الرأس <bdi id="answer"></bdi></div></div>
+<div id="take" class="caption"></div></div>
+<h3>لماذا نقسم على جذر البُعد؟</h3>
+<p>يتكوّن المفتاح من 64 عنصرًا، حتى لو عرضنا اثنين فقط. نقسم على <bdi>√64 = 8</bdi> فتصبح الدرجتان <bdi>14</bdi> و<bdi>12</bdi>. لو افترضنا أن عناصر الاستعلام والمفتاح مستقلة بمتوسط صفر وتباين واحد، فجمع <bdi>dₖ</bdi> حاصل ضرب يعطي تباينًا قدره <bdi>dₖ</bdi>. القسمة على جذره تُبقي حجم التقلبات قريبًا من الواحد.</p>
+<p>لماذا يهم ذلك؟ إذا اتسعت الفروق كثيرًا فقد تمنح الخطوة التالية معظم الوزن لمصدر واحد، وتصبح استجابتها للتغيّرات الصغيرة ضعيفة. فلو مرّرنا 112 و96 مباشرة إلى الدالّة لاقترب وزن الكلمة الأولى من 100٪.</p>
+<h3>كيف تصبح الدرجات حصصًا؟</h3>
+<p>يمكن أن تكون الدرجة سالبة، ومجموع الدرجات غير مقيّد. تستخدم دالّة <bdi>Softmax</bdi> الأسّ لتحويل كل درجة إلى عدد موجب، وتقسمه على مجموع الأعداد في الصف. بذلك يصبح المجموع واحدًا.</p>
+<div class="formula">sⱼ = (q · kⱼ) / √dₖ &nbsp; &nbsp; αⱼ = exp(sⱼ) / ∑ₘ exp(sₘ)</div>
+<p>في الإعداد الأول، نسبة الوزن الأول إلى الثاني هي <bdi>e¹⁴ / e¹² = e² ≈ 7.39</bdi>. بقسمة كل عدد على المجموع نحصل على <bdi>88.08%</bdi> و<bdi>11.92%</bdi>. أضف العدد نفسه إلى كل الدرجات ولن تتغيّر النِّسب. لهذا نطرح أكبر درجة قبل حساب الأسّ في شيفرة المختبر لتفادي الأعداد الهائلة.</p>
+<h3>ما الذي يصل إلى الكلمة الأولى؟</h3>
+<p>كل وزن يضرب <strong>متجه القيمة بأكمله</strong>. نجمع النتائج عنصرًا بعنصر. لنضع <bdi>v₁ = [2, 0]</bdi> و<bdi>v₂ = [0, 2]</bdi> في الخانتين الظاهرتين. هكذا نستطيع تمييز أثر كل كلمة في الخرج. عند الإعدادات الأصلية نحصل على الآتي.</p><div class="formula" id="sum">z₁ ≈ 0.8808 × [2, 0] + 0.1192 × [0, 2]<br>≈ [1.7616, 0.2384]</div>
+<p>حرّك منزلق القيمة فقط. ستلاحظ أن الخرج يتغيّر بينما تبقى الأوزان ثابتة. ثم حرّك المفتاح. هذه المرة تتغيّر حصة كل مصدر، لأن المقام مشترك. تلك هي الإجابة العملية عن سؤال الفرق بين <bdi>K</bdi> و<bdi>V</bdi>.</p>
+</section>
+<section id="matrix" data-title="المصفوفة والقناع">
+<div class="label">04 <em></em> جميع المواضع دفعة واحدة</div><h2>ماذا لو قرأت <bdi>Machines</bdi> أيضًا؟</h2>
+<p>حتى الآن حسبنا صفًا واحدًا. نضع استعلام الكلمة الثانية في صف جديد ونكرّر العملية بالمفاتيح نفسها. في مثالنا التعليمي اخترنا <bdi>q₂ = [0, 12]</bdi>، لذلك نحصل على درجتَين جديدتين <bdi>72</bdi> و<bdi>96</bdi>. لا يلزم أن يكون اهتمام الكلمة الأولى بالثانية مساويًا لاهتمام الثانية بالأولى.</p>
+<div class="formula">Q = XW<sub>Q</sub> &nbsp; K = XW<sub>K</sub> &nbsp; V = XW<sub>V</sub><br><strong>Attention(Q, K, V) = softmax(QKᵀ / √dₖ + M) V</strong></div>
+<p>نقلب صفوف <bdi>K</bdi> إلى أعمدة حتى يقارن الضرب كل استعلام بكل مفتاح. ينتج جدول مربّع. طبّق <bdi>Softmax</bdi> على كل صف مستقلًا، ثم اضرب الجدول في <bdi>V</bdi> لتجد خرجًا لكل موضع. يحدّد <bdi>M</bdi> الخانات المسموح بها.</p>
+<div class="panel"><div class="cap">الصف يقرأ من العمود <bdi>2 × 2</bdi></div><div class="switch" id="mask"><button>المُرمِّز · سياق كامل</button><button>تجربة القناع السببي</button></div><div id="grid"></div><div class="stepnote" id="gridNote" aria-live="polite"></div><div class="caption">اختر أي خانة لتفحصها. تستخدم الخريطة الإعدادات الأصلية للمثال، بمعزل عن المنزلقات السابقة.</div></div>
+<p>عند قراءة نصّ المصدر في الترجمة تكون الكلمات كلها متاحة. أمّا إذا اعتبرنا الكلمتين بداية نص نولّده، فيجب ألّا ترى الأولى الثانية. نضع <bdi>−∞</bdi> في الخانة المحجوبة قبل التطبيع، فيؤول أسّها إلى صفر. يبقى المصدر الأول وحده في صفّه فيأخذ 100٪. هذا هو <strong>القناع السببي</strong>.</p>
+<details><summary>تتبّع الأبعاد وكلفة الذاكرة</summary><p>لجملة من <bdi>n</bdi> رموز، تأتي <bdi>X</bdi> بأبعاد <bdi>n × 512</bdi>. تعطي الإسقاطات الثلاثة مصفوفات <bdi>n × 64</bdi> لكل رأس. ينتج عن <bdi>QKᵀ</bdi> جدول <bdi>n × n</bdi>، وبعد ضرب الأوزان في القيم نعود إلى <bdi>n × 64</bdi>.</p><label>طول التسلسل <bdi id="lenNum"></bdi><input dir="ltr" id="len" type="range" min="7" max="14" value="10"></label><div id="cost" class="stepnote"></div><p>هذا تقدير لمصفوفة واحدة مخزّنة بالكامل، بدقة 16 بت لكل عنصر ولرأس واحد. إذا ضاعفت الطول تضاعف عدد الخانات أربع مرات. ويمكن تنفيذ الانتباه دون تخزين الجدول كاملًا، كما سنرى في درس <bdi>FlashAttention</bdi>.</p></details>
+</section>
+<section id="layer" data-title="الرؤوس والطبقة">
+<div class="label">05 <em></em> العودة إلى الضمير</div><h2>كيف يقرأ <bdi>it</bdi> إشارتين مختلفتين؟</h2>
+<p>عُد إلى الحيوان الذي لم يعبر الشارع. استعلام واحد ينتج مجموعة أوزان واحدة. لكننا نريد التقاط هوية من شعر بالتعب، وحالته أيضًا. في <strong>الانتباه متعدد الرؤوس</strong> يتلقى كل رأس الصفوف نفسها ويستخدم مصفوفات إسقاط خاصة به. وهكذا يستطيع موضع واحد أن يقرأ الجملة بعدة طرق في الطبقة نفسها.</p>
+<div class="panel"><div class="cap">ثمانية رؤوس تعمل بالتوازي <bdi>MULTI-HEAD</bdi></div><svg id="heads" role="img" aria-label="متجه الموضع يدخل ثمانية رؤوس ثم تُجمع مخرجاتها جنبًا إلى جنب وتمرّ بإسقاط الخرج" viewBox="0 0 540 286"></svg>
+<div class="caption">يمثل كل مسار خرج رأس طوله 64. نضع المخارج جنبًا إلى جنب، ثم تمزج مصفوفة الخرج معلوماتها في 512 بُعدًا.</div></div>
+<div class="formula">Y = Concat(Z₁, …, Z₈) W<sub>O</sub></div>
+<p>انتبه إلى الفرق بين <strong>المزج داخل الرأس</strong>، حيث نجمع قيم الكلمات بأوزان، و<strong>دمج الرؤوس</strong>، حيث نرصّ المخرجات ثم نسقطها خطيًّا. ولم يكتب المبرمج قاعدة تقول إن الرأس الأول للضمائر والثاني للصفات. التخصص الظاهر في مثال المقالة ملاحظة على جملة بعينها.</p>
+<details><summary>نظرة أعمق من مقالة تدفّق المعلومات · دائرتا QK وOV</summary><p>إذا فككت مصفوفة الخرج إلى كتل، واحدة لكل رأس، أمكن كتابة المساهمة من الموضع <bdi>j</bdi> إلى الموضع <bdi>i</bdi> بالشكل التالي، مع إهمال الانحيازات.</p>
+<div class="formula">scoreᵢⱼ ∝ xᵢ W<sub>Q</sub> W<sub>K</sub>ᵀ xⱼᵀ<br>Δxᵢ ← αᵢⱼ (xⱼ W<sub>V</sub> W<sub>O,h</sub>)</div>
+<p>تحدّد دائرة <bdi>QK</bdi> ملاءمة المصدر، وتحدّد دائرة <bdi>OV</bdi> ما يكتبه الرأس منه بعد إسقاط الخرج. نجمع المساهمات على المصادر والرؤوس. قد يكون الوزن عاليًا لكن المتجه المكتوب صغيرًا، أو قد تعاكسه مساهمة رأس آخر. لهذا لا تكفي خريطة الأوزان وحدها لتفسير القرار النهائي.</p></details>
+<h3>لماذا نحتاج إلى إشارة للموقع؟</h3>
+<p>تخيّل أن صفَّي <bdi>Thinking Machines</bdi> تبادلا مكانيهما. في انتباه كامل بلا معلومات موضعية، تنتقل مع كل صف استعلاماته ومفاتيحه وقيمه، فتنقلب صفوف الناتج معه. لا يملك الرأس حينها إشارة مستقلة إلى مَن جاء أولًا.</p>
+<p>في المحوّل الأصلي نضيف إلى تضمين الرمز متجهًا يعتمد على رقم موضعه. تتناوب فيه موجات جيب وجيب تمام بسرعات مختلفة. جرّب تحريك الموضع. ستجد أن بعض المركبات تتبدّل بسرعة وأخرى ببطء.</p>
+<div class="panel"><div class="cap">إشارة الموضع <bdi>POSITIONAL ENCODING</bdi></div><svg id="waves" viewBox="0 0 540 178" role="img" aria-label="مركبتا جيب بترددين مختلفين"></svg><label>الموضع <bdi id="posNum"></bdi><input type="range" dir="ltr" id="pos" min="0" max="31" value="7"></label><div id="posText" dir="ltr"></div><div class="caption">نعرض مركبتين من أصل 512، عند <bdi>i = 0</bdi> و<bdi>i = 64</bdi>. نبدأ العد من الصفر، لذا يقع الضمير في الموضع 7 في تقسيمنا المبسّط.</div></div>
+<div class="formula">θ = pos / 10000<sup>2i / dₘₒdₑₗ</sup><br>PE(pos, 2i) = sin(θ)<br>PE(pos, 2i+1) = cos(θ)</div>
+<h3>ماذا يبقى من الصف الأصلي؟</h3>
+<p>يُضاف خرج الانتباه إلى المدخل عبر <strong>وصلة متبقية</strong>. هكذا يظل للتمثيل السابق طريق مباشر إلى عملية الجمع. في بنية 2017 يأتي تطبيع الطبقة بعد الجمع، فيعيد ضبط متوسط خصائص الصف وتباينها، ثم يطبّق تحجيمًا وإزاحة متعلَّمين.</p>
+<div class="formula">H = LayerNorm(X + MultiHead(X))<br>Y = LayerNorm(H + FFN(H))</div>
+<p>تعمل الشبكة الأمامية <bdi>FFN</bdi> على كل موضع منفردًا بالأوزان نفسها. في النسخة الأساسية توسّع الصف من 512 إلى 2048 عنصرًا، تطبّق <bdi>ReLU</bdi> التي تصفّر القيم السالبة، ثم تعيده إلى 512. ينتقل الناتج إلى الطبقة التالية. بذلك تتناوب القراءة بين المواضع والمعالجة داخل كل موضع.</p>
+</section>
+<section id="translate" data-title="الترجمة والتوليد">
+<div class="label">06 <em></em> المحوّل كاملًا</div><h2>كيف تظهر الترجمة كلمةً كلمة؟</h2>
+<p>نصل إلى مثال الترجمة في المقالة. المصدر الفرنسي <bdi>je suis étudiant</bdi>، والترجمة الإنجليزية <bdi>I am a student</bdi>. تتكوّن الجملة الإنجليزية من أربع كلمات، رغم أن المصدر ثلاث. كيف يعرف النموذج متى يضيف <bdi>a</bdi> ومتى يتوقّف؟</p>
+<p>يقرأ <strong>المُرمِّز</strong> الجملة الفرنسية كاملةً عبر ست طبقات. يحصل <strong>مفكّك الترميز</strong> على ما صدر من الترجمة حتى اللحظة. في كل واحدة من طبقاته الست يقرأ أولًا البادئة الإنجليزية بقناع سببي، ثم يرجع إلى تمثيلات المصدر بعملية <strong>الانتباه المتقاطع</strong>، ثم يعالج كل موضع بشبكته الأمامية.</p>
+<div class="panel decoder"><div class="cap">محاكاة الترجمة <bdi id="frame"></bdi></div>
+<div class="machine"><div class="twoways">
+<div><div class="ribbon">المصدر <bdi>je suis étudiant</bdi></div><div class="unit">المُرمّز × 6 <small>تمثيل النص الفرنسي</small></div><div class="wire">المفاتيح والقيم <bdi>K, V</bdi></div></div>
+<div><div class="ribbon">البادئة الإنجليزية <bdi id="prefix"></bdi></div><div class="unit">انتباه ذاتي مقنّع <small>داخل مفكّك الترميز</small></div><div class="wire">الاستعلام <bdi>Q</bdi></div></div>
+</div><div class="unit dark">الانتباه المتقاطع <small>ثم الشبكة الأمامية في كل طبقة من طبقات مفكّك الترميز الست</small></div></div>
+<div class="cap">احتمالات الكلمة التالية <bdi>SOFTMAX</bdi></div><div id="vocab" dir="ltr"></div>
+<div id="chosen" class="stepnote" aria-live="polite"></div><div class="playrow"><button id="restart">من البداية</button><button class="primary" id="run">▶ تشغيل الترجمة</button><button id="next">خطوة</button></div>
+<div class="caption">المفردات الست من المقالة، والاحتمالات محاكاة تعليمية. يمثّل <bdi>&lt;bos&gt;</bdi> بداية الإدخال و<bdi>&lt;eos&gt;</bdi> قرار إنهاء التوليد.</div></div>
+<h3>أين اختبأ الفرق بين نوعَي الانتباه؟</h3>
+<p>في الانتباه الذاتي تأتي <bdi>Q</bdi> و<bdi>K</bdi> و<bdi>V</bdi> من تسلسل واحد. في المتقاطع يتكوّن الاستعلام من حالة مفكّك الترميز، وتأتي المفاتيح والقيم من خرج المُرمِّز. تبقى عملية الضرب والتحجيم والتطبيع والمزج كما هي.</p>
+<p>في النهاية تحوّل طبقة خطية الصف الأخير إلى درجة لكل مفردة ممكنة. يحوّلها <bdi>Softmax</bdi> إلى توزيع احتمالات. في المختبر السابق تنافست <strong>مواضع الجملة</strong> على انتقال المعلومات، وهنا تتنافس <strong>مفردات القاموس</strong> على أن تكون الخرج التالي.</p>
+<details><summary>ماذا لو لم نختر أعلى احتمال في كل خطوة؟</summary><p>في المحاكاة نختار دائمًا الاحتمال الأكبر. يسمّى ذلك الاختيار الجشع. في البحث بالحزمة <bdi>Beam Search</bdi> بعرض اثنين، نحتفظ ببادئتين واعدتين مثل <bdi>I</bdi> و<bdi>a</bdi>، ونوسّع كلًّا منهما ثم نقارن مجموع لوغاريتمات الاحتمالات للمسارات. قد تقود بداية أقل احتمالًا إلى ترجمة كاملة أفضل. عرض الحزمة المحدود لا يضمن العثور على أفضل تسلسل ممكن.</p></details>
+<h3>كيف يتعلّم أن يختار <bdi>thanks</bdi>؟</h3>
+<p>في مثال التدريب الأقصر، المصدر <bdi>merci</bdi> والهدف <bdi>thanks</bdi>. نعرف الجواب، لذا نستطيع قياس الخطأ. لو أعطى النموذج الكلمة الصحيحة احتمالًا ضعيفًا، كان ثمن الخطأ كبيرًا. حرّك الاحتمال لتشاهد خسارة الإنتروبيا المتقاطعة لهدف واحد من دون تنعيم.</p>
+<div class="panel"><label>احتمال <bdi>thanks</bdi> <bdi id="probNum"></bdi><input id="prob" type="range" dir="ltr" min="1" max="100" value="20"></label><div class="formula" id="loss"></div><div class="caption">خلال التدريب يُحسب التدرّج وتُحدَّث الأوزان لتقليل الخسارة. استخدمت الورقة الأصلية أيضًا تنعيمًا للتسميات، وهنا عزلنا الفكرة الأساسية.</div></div>
+<p>في الجملة الأطول نعرف الترجمة الصحيحة مسبقًا، فنقدّمها مزاحة موضعًا واحدًا ونحسب خسائر مواضع عديدة بالتوازي. يمنع القناع كل موضع من رؤية جوابه. عند الاستخدام نحتاج إلى إنتاج كل رمز قبل إلحاقه بالمدخل للخطوة التالية.</p>
+<aside>هذا وصف للمحوّل الأصلي المخصّص للترجمة. في نماذج مثل <bdi>GPT-2</bdi> تتراصّ طبقات ذات انتباه سببي من دون مُرمّز مستقل أو انتباه متقاطع إلى نص مصدر.</aside>
+</section>
+<section id="check" data-title="اختبر فهمك">
+<div class="label">07 <em></em> استرجاع الفكرة</div><h2>هل تستطيع توقّع النتيجة؟</h2>
+<p>حاول الإجابة قبل الرجوع إلى الرسوم. ستجد تفسيرًا بعد كل اختيار.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>القراءة التالية &nbsp; / &nbsp; 02</small><h3>كيف تدخل المسافة بين الرموز في الحساب؟</h3><p>أضفنا في هذا الدرس إشارة الموضع إلى التضمين. ماذا لو دوّرنا الاستعلام والمفتاح بحيث يظهر فرق موضعيهما مباشرة في الضرب النقطي؟</p><a href="https://huggingface.co/blog/zhangchitc/how-rope-improves-on-sinusoidal-positional-encodin" target="_blank" rel="noopener">اقرأ عن <bdi>RoPE</bdi> ↖</a></div>
+</section>
+<div class="refs"><h3>مصادر الدرس</h3>
+<p>شرح عربي تفاعلي مبني على أمثلة جاد العمار في <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer</a>. أُعيد بناء الرسوم والحسابات وأُضيفت تجارب وأسئلة بالعربية. المادة المقتبسة والمكيّفة وفق <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+<ul><li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · البنية والأبعاد والتدريب.</li><li><a href="https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md">Information Flow Graphs</a> · تتبّع المعلومة بين المواضع.</li><li><a href="https://transformer-circuits.pub/2021/framework/index.html">A Mathematical Framework for Transformer Circuits</a> · تحليل دائرتَي <bdi>QK</bdi> و<bdi>OV</bdi>.</li></ul></div>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="إبراهيم العبيد"><a href="#top">إلى البداية ↑</a></footer>
+<script src="/articles/assets/self-attention/lesson.js"></script></body></html>

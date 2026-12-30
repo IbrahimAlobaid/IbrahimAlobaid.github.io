@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 21:50:42 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 18:42:50 +0000</lastBuildDate>
+  <item>
+    <title>What does “it” refer to? Self-attention in the Transformer</title>
+    <link>https://ibrahim-dev.me/articles/self-attention/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/self-attention/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Trace a pronoun through an attention head, change keys and values in a live calculation, and watch a Transformer translate one word at a time.</description>
+    <category>From Attention to AI Agents</category>
+  </item>
   <item>
     <title>Train with the gradients you derived</title>
     <link>https://ibrahim-dev.me/articles/manual-backpropagation/train/</link>

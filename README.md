@@ -28,6 +28,11 @@ git add -A && git commit -m "Update site" && git push
 
 ## Articles
 
+The bilingual interactive self-attention lesson lives in `src/articles/self-attention/{ar,en}.html`.
+Its styles, interactive components and cover are under `articles/assets/self-attention/`.
+Run `python tools/build.py` to publish both editions at `/ar/articles/self-attention/` and
+`/articles/self-attention/` and refresh the article directories, feeds and sitemap.
+
 Source Markdown lives in `Voice-Agent-Series/` (Obsidian format: callouts, `[[wikilinks]]`, `![[images]]`,
 Mermaid, `$$math$$`, footnotes). The build turns it into:
 

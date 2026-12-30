@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What does “it” refer to? | Self-attention in the Transformer</title><link rel="icon" href="/assets/ia/IA.svg">
+@@meta@@
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/articles/" title="Back to articles"><img src="/assets/ia/IA.svg" alt="IA"><strong>From Attention to AI Agents</strong></a>
+<div class="tools"><a class="language" lang="ar" hreflang="ar" href="/ar/articles/self-attention/">العربية</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">Contents <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> LESSON 01 OF 30 <em></em><bdi>SELF-ATTENTION</bdi></div>
+<h1>What does <br>“<bdi>it</bdi>” refer to?</h1>
+<p class="sample" dir="ltr">The <strong>animal</strong> didn’t cross the <strong>street</strong> because <mark>it</mark> was too <strong>tired</strong>.</p>
+<p>Five words separate the pronoun from the animal. How does a Transformer connect the two?</p>
+<div class="go"><a class="primary" href="#meaning">Start reading <span>↓</span></a><a href="#lab">Try the math</a></div></div>
+<figure class="heroArt"><div class="graph"><svg id="flow" viewBox="0 0 540 330" role="img" aria-label="Two heads carry information about the animal and its fatigue to the pronoun"></svg></div>
+<div class="switch" id="phrases"><button aria-pressed="true">Both heads</button><button aria-pressed="false">Head 1</button><button aria-pressed="false">Head 2</button></div>
+<figcaption id="meaningText" aria-live="polite"></figcaption></figure>
+</div>
+<div class="wrap layout">
+<nav id="chapters"><div class="navcap">In this lesson</div><div id="toc"></div><a class="return" href="/articles/">All articles ↗</a></nav>
+<article>
+<section id="meaning" data-title="Tokens and context">
+<div class="label">01 <em></em> FROM WORD TO VECTOR</div>
+<h2>Stop reading at the pronoun</h2>
+<p>Read as far as <em>because it</em>. You have two candidates for the pronoun, <em>animal</em> and <em>street</em>. The street is closer. Read on until you reach <em>tired</em> and you can see why distance alone is a poor guide. An animal can get tired. A street can’t.</p>
+<p>This is the puzzle Jay Alammar poses in his article. We want the representation of the pronoun to carry information about both the creature and its condition. Before we trace how that information travels, what exactly does the model receive?</p>
+<p>A tokenizer splits text into <strong>tokens</strong>. A token can represent a word or part of a word. We’ll treat each word as one token to keep the diagram simple. Each token has a numerical ID that selects a row in a learned <strong>embedding table</strong>. Try selecting a word below.</p>
+<div class="panel"><div class="cap">Pick a word <bdi>EMBEDDING</bdi></div><div id="tokens" class="switch"></div>
+<div class="embed"><div><small>Token ID</small><bdi id="tokenid"></bdi></div><span>→</span><div><small>Embedding row</small><div class="vector" id="vec" dir="ltr"></div></div></div>
+<div class="caption" id="vecText"></div></div>
+<p>Each row is a list of numbers called a <strong>vector</strong>. The original base Transformer uses 512 numbers per row. The diagram shows six. At the start of processing, the token <em>it</em> gets the same embedding wherever it occurs. Adding a position signal tells the model where the token is. To bring in context, the token needs a way to read from its neighbors.</p>
+<blockquote>Imagine a notebook at each position. At the start of a layer, each position reads from the other notebooks and adds what it collects to its own. Everyone reads the same snapshot, so all those reads can happen in parallel.</blockquote>
+<p>One of the central operations in a <strong>Transformer</strong> moves information between positions in just this way. We call it <strong>self-attention</strong> because the readers and sources belong to the same sequence. A position can even read from itself. We’ll follow <em>it</em>, but every position gets a turn as the reader.</p>
+<aside>In the article’s visualization, one head focuses on <em>the animal</em> and another on <em>tired</em>. The diagram above simplifies these two paths. Attention weights alone cannot establish how the model resolved the pronoun.</aside>
+</section>
+<section id="qkv" data-title="Queries, keys and values">
+<div class="label">02 <em></em> INSIDE A SINGLE HEAD</div><h2>How does a position choose what to read?</h2>
+<p>Let’s switch to the shorter example from the article, <em>Thinking Machines</em>. Follow the first position, <em>Thinking</em>. A simple average would give each word half the influence, whatever the words were. How could we learn to vary those proportions?</p>
+<p>A head is a computation inside the attention layer. It produces three vectors from each input row, each with a different job.</p>
+<div class="roles"><div><b>Q</b><div><strong>Query</strong><p>What pattern is the reader looking for? We’ll use the query from <em>Thinking</em>.</p></div></div><div><b>K</b><div><strong>Key</strong><p>How does each source describe itself? The reader compares its query with each word’s key.</p></div></div><div><b>V</b><div><strong>Value</strong><p>What information can this source send? Its attention weight scales this vector.</p></div></div></div>
+<p>Multiply the input row <bdi>x</bdi> by three different matrices. Training adjusts their entries. Within a head, every position uses the same three matrices.</p>
+<div class="formula">q = x W<sub>Q</sub> &nbsp; &nbsp; k = x W<sub>K</sub> &nbsp; &nbsp; v = x W<sub>V</sub></div>
+<div class="panel"><div class="cap">One row, three projections <bdi>Q · K · V</bdi></div><div class="switch" id="pick"></div><div id="split"></div><div class="caption">Switch words to compare projections. We show two coordinates and set the other 62 to zero. These illustrative vectors reproduce the scores in the article.</div></div>
+<details><summary>How does matrix multiplication give us these numbers?</summary>
+<p>Start the two input rows with <bdi>[1, 0]</bdi> and <bdi>[0, 1]</bdi> respectively, filling the remaining coordinates with zeros. The first input picks out the first row of each weight matrix. The second picks out the second row. Here are the top left corners of the three matrices.</p><div id="weights"></div><p>For example, the first coordinate of the query for <em>Thinking</em> is <bdi>1 × 8 + 0 × 0 = 8</bdi>. A projection matrix in one head of the base model has shape <bdi>512 × 64</bdi>. In practice, many coordinates usually contribute. This calculation uses its own simplified inputs, separate from the earlier embedding diagram.</p></details>
+<p>Why have separate keys and values? If we changed the information that <em>Machines</em> sends while keeping its key fixed, would its share change? Take your prediction to the lab.</p>
+</section>
+<section id="lab" data-title="Computing attention">
+<div class="label">03 <em></em> NUMERICAL EXPERIMENT</div><h2>Why does <em>Thinking</em> get 88%?</h2>
+<p>Take the first word’s query. Multiply each coordinate by its counterpart in a source key, then add the products. This is the <strong>dot product</strong>. It depends on the lengths of both vectors and the angle between them.</p>
+<div class="formula">q₁ · k₁ = 8 × 8 + 8 × 6 = 112<br>q₁ · k₂ = 8 × 4 + 8 × 8 = 96</div>
+<p>The scores <bdi>112</bdi> and <bdi>96</bdi> come from the original diagram. The numbers inside the vectors are one way to obtain those scores. Play the steps, then change one coordinate at a time.</p>
+<div class="panel lab"><div class="cap">Attention lab <button class="text" id="reset">Reset ↺</button></div>
+<div class="switch" id="steps"><button>1. Score</button><button>2. Scale</button><button>3. Weight</button><button>4. Mix</button></div>
+<div id="calc"></div><div class="stepnote" id="explain" aria-live="polite"></div>
+<div class="playrow"><button id="back">Back</button><button class="primary" id="auto">▶ Play steps</button><button id="forward">Next</button></div>
+<div class="controls"><label>First entry in the <bdi>Machines</bdi> key <bdi id="kk"></bdi><input dir="ltr" type="range" min="0" max="10" step=".1" value="4" id="k"></label>
+<label>First entry in the <bdi>Machines</bdi> value <bdi id="vv"></bdi><input dir="ltr" type="range" min="-2" max="4" step=".1" value="0" id="v"></label></div>
+<div class="results"><div>Weight of <bdi>Machines</bdi> <bdi id="weight"></bdi></div><div>Head output <bdi id="answer"></bdi></div></div>
+<div id="take" class="caption"></div></div>
+<h3>Why divide by the square root of the dimension?</h3>
+<p>The keys have 64 entries even though we display only two. Dividing by <bdi>√64 = 8</bdi> gives <bdi>14</bdi> and <bdi>12</bdi>. Suppose the query and key entries are independent, with mean zero and variance one. A sum of <bdi>dₖ</bdi> products then has variance <bdi>dₖ</bdi>. Dividing by its square root keeps the typical fluctuations near one.</p>
+<p>Why care? If scores grow too far apart, the next step can give almost all the weight to one source and become insensitive to small changes. Passing 112 and 96 directly to softmax would give the first word nearly 100%.</p>
+<h3>From scores to shares</h3>
+<p>Scores can be negative, and their sum is unconstrained. <strong>Softmax</strong> exponentiates each score to make it positive, then divides by the sum of the exponentials in that row. The resulting weights add up to one.</p>
+<div class="formula">sⱼ = (q · kⱼ) / √dₖ &nbsp; &nbsp; αⱼ = exp(sⱼ) / ∑ₘ exp(sₘ)</div>
+<p>Initially, the ratio of the weights is <bdi>e¹⁴ / e¹² = e² ≈ 7.39</bdi>. Normalizing gives <bdi>88.08%</bdi> and <bdi>11.92%</bdi>. Adding the same number to both scores leaves their ratio after exponentiation unchanged. The lab subtracts the largest score before exponentiating to avoid very large numbers.</p>
+<h3>What reaches the first word?</h3>
+<p>Each weight scales an <strong>entire value vector</strong>. Add the results coordinate by coordinate. Let <bdi>v₁ = [2, 0]</bdi> and <bdi>v₂ = [0, 2]</bdi> in the two visible coordinates. This makes each word’s contribution easy to spot. At the initial settings we get the following result.</p><div class="formula" id="sum">z₁ ≈ 0.8808 × [2, 0] + 0.1192 × [0, 2]<br>≈ [1.7616, 0.2384]</div>
+<p>Move only the value slider. The output changes while the weights stay fixed. Now move the key slider. This time both shares change because they have a common denominator. That is the practical difference between <bdi>K</bdi> and <bdi>V</bdi>.</p>
+</section>
+<section id="matrix" data-title="The matrix and mask">
+<div class="label">04 <em></em> EVERY POSITION AT ONCE</div><h2>What if <em>Machines</em> reads too?</h2>
+<p>We’ve computed just one row. Put the second word’s query in a new row and reuse the same keys. In our example we chose <bdi>q₂ = [0, 12]</bdi>, which gives two new scores, 72 and 96. The attention that the first word gives the second can differ from the attention it receives in return.</p>
+<div class="formula">Q = XW<sub>Q</sub> &nbsp; K = XW<sub>K</sub> &nbsp; V = XW<sub>V</sub><br><strong>Attention(Q, K, V) = softmax(QKᵀ / √dₖ + M) V</strong></div>
+<p>Transpose <bdi>K</bdi> so its rows become columns. The matrix product now compares every query with every key, making a square table. Apply softmax to each row separately, then multiply the weights by <bdi>V</bdi> to get one output per position. The mask <bdi>M</bdi> controls which entries are available.</p>
+<div class="panel"><div class="cap">Rows read from columns <bdi>2 × 2</bdi></div><div class="switch" id="mask"><button>Full context</button><button>Causal mask</button></div><div id="grid"></div><div class="stepnote" id="gridNote" aria-live="polite"></div><div class="caption">Select a cell to inspect it. This table uses the original example independently of the sliders above.</div></div>
+<p>A translator can read the entire source sentence. But if our two words were the beginning of a sequence being generated, the first position must have no access to the second. Set the blocked entry to <bdi>−∞</bdi> before normalizing. Its exponential is zero, so the only remaining source in the first row gets 100%. This is a <strong>causal mask</strong>.</p>
+<details><summary>Follow the shapes and memory cost</summary><p>For <bdi>n</bdi> tokens, <bdi>X</bdi> has shape <bdi>n × 512</bdi>. Each of the three projections yields an <bdi>n × 64</bdi> matrix per head. Multiplying <bdi>QKᵀ</bdi> creates an <bdi>n × n</bdi> table. Multiplying the weights by the values brings us back to <bdi>n × 64</bdi>.</p><label>Sequence length <bdi id="lenNum"></bdi><input dir="ltr" id="len" type="range" min="7" max="14" value="10"></label><div id="cost" class="stepnote"></div><p>This estimate counts one fully materialized matrix, with 16 bits per element, for one head. Twice the sequence length gives four times as many cells. We’ll see in the FlashAttention lesson how to compute attention without storing this entire table.</p></details>
+</section>
+<section id="layer" data-title="Heads and layers">
+<div class="label">05 <em></em> BACK TO THE PRONOUN</div><h2>How can “it” read two different signals?</h2>
+<p>Return to the animal that didn’t cross the street. A query gives us one set of weights. We want information about both the creature and its condition. In <strong>multi-head attention</strong>, each head receives the same input rows and applies its own projection matrices. The same position can now read the sentence in several ways within one layer.</p>
+<div class="panel"><div class="cap">Eight heads in parallel <bdi>MULTI-HEAD</bdi></div><svg id="heads" role="img" aria-label="A row passes through eight heads. Their outputs are concatenated and projected." viewBox="0 0 540 286"></svg>
+<div class="caption">Each path gives a 64-dimensional output. Stack the outputs side by side and use an output matrix to mix them into 512 dimensions.</div></div>
+<div class="formula">Y = Concat(Z₁, …, Z₈) W<sub>O</sub></div>
+<p><strong>Within a head</strong>, we add weighted value vectors from different words. <strong>Across heads</strong>, we concatenate the results and apply a linear projection. Nobody programmed a rule assigning pronouns to head one or adjectives to head two. The earlier diagram shows what particular heads did on this particular sentence.</p>
+<details><summary>A closer look at information flow through QK and OV circuits</summary><p>Split the output matrix into blocks, one per head. Ignoring biases, we can write the contribution of source <bdi>j</bdi> to position <bdi>i</bdi> as follows.</p>
+<div class="formula">scoreᵢⱼ ∝ xᵢ W<sub>Q</sub> W<sub>K</sub>ᵀ xⱼᵀ<br>Δxᵢ ← αᵢⱼ (xⱼ W<sub>V</sub> W<sub>O,h</sub>)</div>
+<p>The <bdi>QK</bdi> circuit scores the source. The <bdi>OV</bdi> circuit determines what the head writes from that source after output projection. Sum the contributions across sources and heads. A large weight can carry a small vector, and another head can counteract that contribution. This explains why weights alone cannot tell us what caused the final decision.</p></details>
+<h3>How do we tell which word came first?</h3>
+<p>Swap the two rows for <em>Thinking Machines</em>. With full attention and no position signals, each row takes its query, key and value along with it. The output rows swap in the same way. The head has no independent information about which token came first.</p>
+<p>The original Transformer adds a vector based on the position index to each token embedding. Its entries alternate between sine and cosine waves running at different rates. Move the slider and compare how quickly the two coordinates change.</p>
+<div class="panel"><div class="cap">Position signal <bdi>POSITIONAL ENCODING</bdi></div><svg id="waves" viewBox="0 0 540 178" role="img" aria-label="Two sine components at different frequencies"></svg><label>Position <bdi id="posNum"></bdi><input type="range" dir="ltr" id="pos" min="0" max="31" value="7"></label><div id="posText" dir="ltr"></div><div class="caption">We show two of the 512 coordinates, using <bdi>i = 0</bdi> and <bdi>i = 64</bdi>. Counting from zero, the pronoun occupies position 7 in our simplified tokenization.</div></div>
+<div class="formula">θ = pos / 10000<sup>2i / dₘₒdₑₗ</sup><br>PE(pos, 2i) = sin(θ)<br>PE(pos, 2i+1) = cos(θ)</div>
+<h3>What survives from the original row?</h3>
+<p>A <strong>residual connection</strong> adds the attention output to its input. The earlier representation has a direct path into this sum. In the 2017 architecture, layer normalization follows the addition. It normalizes the features of each row using their mean and variance, then applies a learned scale and shift.</p>
+<div class="formula">H = LayerNorm(X + MultiHead(X))<br>Y = LayerNorm(H + FFN(H))</div>
+<p>The feed-forward network (<bdi>FFN</bdi>) processes each position separately with the same weights. In the base model it expands each row from 512 to 2,048 coordinates, applies <bdi>ReLU</bdi> to set negative values to zero, then projects back to 512. The next layer receives the result. Each layer alternates between reading across positions and processing each position locally.</p>
+</section>
+<section id="translate" data-title="Translation and generation">
+<div class="label">06 <em></em> THE FULL TRANSFORMER</div><h2>How does the translation emerge one word at a time?</h2>
+<p>Consider the article’s translation example. The French source <em>je suis étudiant</em> has three words. Its English translation, <em>I am a student</em>, has four. How does the model know when to insert <em>a</em> and when to stop?</p>
+<p>The <strong>encoder</strong> reads the complete French sentence through six layers. The <strong>decoder</strong> receives the translation so far. Each of its six layers reads the English prefix using a causal mask, consults the source representations through <strong>cross-attention</strong>, then applies its feed-forward network at each position.</p>
+<div class="panel decoder"><div class="cap">Translation simulator <bdi id="frame"></bdi></div>
+<div class="machine"><div class="twoways">
+<div><div class="ribbon">Source <bdi>je suis étudiant</bdi></div><div class="unit">Encoder × 6 <small>French representations</small></div><div class="wire">Keys and values <bdi>K, V</bdi></div></div>
+<div><div class="ribbon">English prefix <bdi id="prefix"></bdi></div><div class="unit">Masked self-attention <small>Inside the decoder</small></div><div class="wire">Query <bdi>Q</bdi></div></div>
+</div><div class="unit dark">Cross-attention <small>Followed by a feed-forward network in each of the six decoder layers</small></div></div>
+<div class="cap">Next-word probabilities <bdi>SOFTMAX</bdi></div><div id="vocab" dir="ltr"></div>
+<div id="chosen" class="stepnote" aria-live="polite"></div><div class="playrow"><button id="restart">Restart</button><button class="primary" id="run">▶ Play translation</button><button id="next">Step</button></div>
+<div class="caption">The six vocabulary items come from the article. These illustrative probabilities simulate decoding. The input begins with <bdi>&lt;bos&gt;</bdi> and generation stops at <bdi>&lt;eos&gt;</bdi>.</div></div>
+<h3>Where do the two kinds of attention differ?</h3>
+<p>Self-attention derives <bdi>Q</bdi>, <bdi>K</bdi> and <bdi>V</bdi> from the same sequence. In cross-attention, the decoder state supplies the query and the encoder output supplies the keys and values. The dot products, scaling, normalization and mixing work exactly as before.</p>
+<p>A final linear layer turns the last row into a score for every possible vocabulary item. Softmax converts those scores into a probability distribution. In the earlier lab, <strong>sentence positions</strong> competed to send information. Here, <strong>vocabulary items</strong> compete to be the next output.</p>
+<details><summary>What happens if we keep more than one possible translation?</summary><p>The simulator picks the most probable word every time. This is greedy decoding. With a beam width of two, beam search keeps two promising prefixes, such as <em>I</em> and <em>a</em>. It extends both and compares the sums of log probabilities along the paths. A less likely first word can lead to a better complete translation. A finite beam can still miss the best sequence.</p></details>
+<h3>How does the model learn to choose “thanks”?</h3>
+<p>In the shorter training example the source is <em>merci</em> and the target is <em>thanks</em>. Knowing the target lets us measure the error. Giving the correct token a low probability incurs a large penalty. Move the probability slider to explore cross-entropy loss for a single target without label smoothing.</p>
+<div class="panel"><label>Probability of <bdi>thanks</bdi> <bdi id="probNum"></bdi><input id="prob" type="range" dir="ltr" min="1" max="100" value="20"></label><div class="formula" id="loss"></div><div class="caption">During training, gradients guide weight updates to reduce the loss. The original paper also used label smoothing. Here we isolate the basic calculation.</div></div>
+<p>For the longer sentence we know the correct translation during training. Shift it one place to the right as input and compute losses at many positions in parallel. The mask prevents each position from seeing its own answer. At inference time, we need to generate each token before appending it to the input for the next step.</p>
+<aside>This is the original Transformer for translation. Models such as GPT-2 stack causal self-attention layers without a separate encoder or cross-attention to a source sentence.</aside>
+</section>
+<section id="check" data-title="Check your understanding">
+<div class="label">07 <em></em> RECALL</div><h2>Can you predict the result?</h2>
+<p>Try answering before you look back at the diagrams. Each choice comes with an explanation.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>Next reading &nbsp; / &nbsp; 02</small><h3>How does attention account for the distance between tokens?</h3><p>We added a position signal to each embedding. What if we rotated the query and key so that their dot product directly reflected the difference between their positions?</p><a href="https://huggingface.co/blog/zhangchitc/how-rope-improves-on-sinusoidal-positional-encodin" target="_blank" rel="noopener">Read about <bdi>RoPE</bdi> ↗</a></div>
+</section>
+<div class="refs"><h3>Sources</h3>
+<p>This interactive lesson adapts examples from <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer</a> by Jay Alammar. It includes redrawn diagrams, worked calculations, interactive experiments and questions. Adapted material is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+<ul><li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · Architecture, dimensions and training.</li><li><a href="https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md">Information Flow Graphs</a> · Tracing information across positions.</li><li><a href="https://transformer-circuits.pub/2021/framework/index.html">A Mathematical Framework for Transformer Circuits</a> · QK and OV circuits.</li></ul></div>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="Ibrahim Alobaid"><a href="#top">Back to top ↑</a></footer>
+<script src="/articles/assets/self-attention/lesson.js"></script></body></html>

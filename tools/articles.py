@@ -863,6 +863,52 @@ def collection_list(items):
                                 for i, (title, path) in enumerate(items, 1)]}
 
 
+def attention_lesson(lang: str) -> Article:
+    ar = lang == "ar"
+    return Article(
+        lang=lang, slug="self-attention", n=1, date="2026-12-30", level="",
+        meta={"category": "من الانتباه إلى هندسة الوكلاء" if ar else "From Attention to AI Agents"},
+        title="على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل" if ar else
+              "What does “it” refer to? Self-attention in the Transformer",
+        description="تتبّع كيف يقرأ رأس الانتباه الكلمات، وجرّب تغيير المفاتيح والقيم، ثم شاهد كيف يولّد المحوّل ترجمة كلمةً بكلمة." if ar else
+                    "Trace a pronoun through an attention head, change keys and values in a live calculation, and watch a Transformer translate one word at a time.",
+        cover="/articles/assets/self-attention/cover.jpg",
+    )
+
+
+def attention_page(lesson: Article, editions: dict[str, Article]) -> str:
+    template = ROOT / "src" / "articles" / lesson.slug / f"{lesson.lang}.html"
+    schema = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lesson.lang,
+              "headline": lesson.title, "description": lesson.description, "url": lesson.url,
+              "image": SITE + lesson.cover, "author": PERSON, "datePublished": lesson.date,
+              "isBasedOn": "https://jalammar.github.io/illustrated-transformer/"}
+    metadata = [
+        f'<link rel="canonical" href="{lesson.url}">',
+        *(f'<link rel="alternate" hreflang="{lang}" href="{art.url}">' for lang, art in editions.items()),
+        f'<link rel="alternate" hreflang="x-default" href="{editions["en"].url}">',
+        f'<meta name="description" content="{esc(lesson.description)}">',
+        '<meta property="og:type" content="article">',
+        f'<meta property="og:title" content="{esc(lesson.title)}">',
+        f'<meta property="og:description" content="{esc(lesson.description)}">',
+        f'<meta property="og:url" content="{lesson.url}">',
+        f'<meta property="og:image" content="{SITE}{lesson.cover}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>',
+    ]
+    return template.read_text(encoding="utf-8").replace("@@meta@@", "\n".join(metadata))
+
+
+def attention_card(lesson: Article) -> str:
+    ar = lesson.lang == "ar"
+    kind = "درس تفاعلي" if ar else "Interactive lesson"
+    action = "افتح الدرس" if ar else "Open lesson"
+    return f'''<a class="nn-teaser" href="{lesson.path}">
+      <img src="{lesson.cover}" width="1200" height="630" alt="">
+      <div><p class="caps gold">{lesson.meta["category"]} · {kind}</p>
+      <h2 class="nn-teaser__title">{esc(lesson.title)}</h2><p>{esc(lesson.description)}</p></div>
+      <span class="nn-teaser__link">{action}</span></a>'''
+
+
 def index_page(series, lang, guides, cards):
     t = UI[lang]
     p = "/ar" if lang == "ar" else ""
@@ -1095,6 +1141,7 @@ def build() -> dict:
         if [a.slug for a in editions["en"][1]] != [a.slug for a in editions["ar"][1]]:
             raise ValueError(f"Mismatched chapters in {slug}")
         collections[slug] = editions
+    lessons = {lang: attention_lesson(lang) for lang in ("en", "ar")}
     guide_cards = {lang: "".join(neural_networks.teaser(editions[lang][0]) for editions in collections.values()) for lang in ("en", "ar")}
     series = json.loads((ROOT / "src" / "articles" / "series.json").read_text(encoding="utf-8"))
     legacy_faqs = json.loads((ROOT / "src" / "articles" / "faqs.json").read_text(encoding="utf-8"))
@@ -1145,6 +1192,10 @@ def build() -> dict:
                 encoding="utf-8",
             )
         base.mkdir(parents=True, exist_ok=True)
+        lesson = lessons[lang]
+        dest = base / lesson.slug
+        dest.mkdir(exist_ok=True)
+        (dest / "index.html").write_text(attention_page(lesson, lessons), encoding="utf-8")
         guides, chapters = [], []
         for editions in collections.values():
             guide, parts = editions[lang]
@@ -1157,17 +1208,18 @@ def build() -> dict:
         cover = img_tag(series, series["cover"], "", sizes, sizes_attr="(max-width: 700px) 90vw, 250px")
         status = series_status(UI[lang], len(published[lang]), len(series["roadmap"]))
         voice_card = series_card(lang, voice_hub_path(series, lang), series["name"][lang], status, series["card"][lang], cover)
-        cards = "".join(neural_networks.teaser(guide, "h2") for guide in guides) + voice_card
-        (base / "index.html").write_text(index_page(series, lang, guides, cards), encoding="utf-8")
+        cards = attention_card(lesson) + "".join(neural_networks.teaser(guide, "h2") for guide in guides) + voice_card
+        (base / "index.html").write_text(index_page(series, lang, [lesson, *guides], cards), encoding="utf-8")
         hub = base / series["slug"]
         hub.mkdir(exist_ok=True)
         (hub / "index.html").write_text(voice_hub_page(series, lang, published[lang], sizes, len(terms)), encoding="utf-8")
-        (base / "feed.xml").write_text(feed(series, lang, [*published[lang], *chapters]), encoding="utf-8")
+        (base / "feed.xml").write_text(feed(series, lang, [*published[lang], *chapters, lesson]), encoding="utf-8")
         (base / "glossary").mkdir(exist_ok=True)
         (base / "glossary" / "index.html").write_text(glossary_page(series, lang, published[lang], terms), encoding="utf-8")
 
     cover_og = f"/articles/assets/{series['slug']}/{Path(series['cover']).stem}-og.jpg"
     pages = [("/articles/", "/ar/articles/", cover_og), ("/articles/glossary/", "/ar/articles/glossary/", cover_og)]
+    pages.append((lessons["en"].path, lessons["ar"].path, lessons["en"].cover))
     pages.append((voice_hub_path(series, "en"), voice_hub_path(series, "ar"), cover_og))
     pages += [
         (a.path, by_slug["ar"][a.slug].path, f"/articles/assets/{series['slug']}/{Path(a.cover).stem}-og.jpg")
@@ -1183,6 +1235,7 @@ def build() -> dict:
         "urls": [SITE + x for pair in pages for x in pair[:2]],
         "home_cards": {lang: guide_cards[lang] + home_cards(series, lang, published[lang], sizes) for lang in ("en", "ar")},
         "collections": list(collections.values()),
+        "lessons": lessons,
         "voice_hubs": (voice_hub_path(series, "en"), voice_hub_path(series, "ar")),
         "llms": [(a.title, a.url, by_slug["ar"][a.slug].title, by_slug["ar"][a.slug].url) for a in published["en"]],
     }

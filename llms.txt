@@ -90,6 +90,9 @@
 - [06 · Return the gradient to a repeated character](https://ibrahim-dev.me/articles/manual-backpropagation/lookup/) · [أعد التدرّج إلى الحرف الذي تكرّر](https://ibrahim-dev.me/ar/articles/manual-backpropagation/lookup/)
 - [07 · Test a derivative by nudging one weight](https://ibrahim-dev.me/articles/manual-backpropagation/check/) · [اختبر مشتقتك بتغيير وزن واحد](https://ibrahim-dev.me/ar/articles/manual-backpropagation/check/)
 - [08 · Train with the gradients you derived](https://ibrahim-dev.me/articles/manual-backpropagation/train/) · [درّب الشبكة بالتدرّجات التي كتبتها](https://ibrahim-dev.me/ar/articles/manual-backpropagation/train/)
+
+### From Attention to AI Agents
+- [What does “it” refer to? Self-attention in the Transformer](https://ibrahim-dev.me/articles/self-attention/) · [على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل](https://ibrahim-dev.me/ar/articles/self-attention/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact
