@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How does information travel through a Transformer?</title><link rel="icon" href="/assets/ia/IA.svg">
+<link rel="canonical" href="https://ibrahim-dev.me/articles/information-flow/">
+<link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/information-flow/">
+<link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/information-flow/">
+<link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/information-flow/">
+<meta name="description" content="Trace a signal from token one to eight, dissect an attention head and compare routes across six interactive attention masks.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How does information travel through a Transformer?">
+<meta property="og:description" content="Trace a signal from token one to eight, dissect an attention head and compare routes across six interactive attention masks.">
+<meta property="og:url" content="https://ibrahim-dev.me/articles/information-flow/">
+<meta property="og:image" content="https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "en", "headline": "How does information travel through a Transformer?", "description": "Trace a signal from token one to eight, dissect an attention head and compare routes across six interactive attention masks.", "url": "https://ibrahim-dev.me/articles/information-flow/", "image": "https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "datePublished": "2026-12-30", "isBasedOn": "https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md"}</script>
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/information-flow/flow.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/articles/" title="Back to articles"><img src="/assets/ia/IA.svg" alt="IA"><strong>From Attention to AI Agents</strong></a>
+<div class="tools"><a class="language" lang="ar" hreflang="ar" href="/ar/articles/information-flow/">العربية</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">Contents <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> LESSON 03 OF 30 <em></em><bdi>INFORMATION FLOW</bdi></div>
+<h1>How does information<br>travel through a Transformer?</h1>
+<p>Can the eighth token learn something from the first if we remove their direct connection? Follow the orange signal. With the right links, three hops are enough.</p>
+<div class="go"><a href="#gridview" class="primary">Start reading <span>↓</span></a><a href="#lab">Explore the graph</a></div>
+<a class="prev" href="/articles/rope/">← Lesson 02 · Rotary position embedding · RoPE</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroNet" viewBox="0 0 540 334" role="img" aria-label="A signal crossing eight positions in three layers"></svg></div>
+<div class="switch" id="routes"><button>Power-of-two</button><button>Window of 3</button><button>Full attention</button></div>
+<figcaption id="routeNote" aria-live="polite"></figcaption></figure></div>
+<div class="wrap layout"><nav id="chapters"><div class="navcap">In this lesson</div><div id="toc"></div><a class="return" href="/articles/rope/">Lesson 02 · RoPE</a><a class="return" href="/articles/">All articles ↗</a></nav>
+<article>
+<section id="gridview" data-title="The Transformer grid">
+<div class="label">01 <em></em> FROM POSITION TO PATH</div>
+<h2>Does knowing the distance grant access?</h2>
+<p>In the <a href="/articles/rope/#lab">RoPE lab</a>, the query and key turned by different angles. Their relative position affected their score. Suppose the key for the very next word now earns the highest score. Should the model use that word while learning to predict it?</p>
+<p>That would expose the answer. In a causal GPT-style Transformer, position three can read positions one and two and itself. The mask blocks positions four and five before softmax, giving both zero weight. The mask determines which sources are available. Attention scores divide the weight among them.</p>
+<p>Draw the first example from the article. Five tokens run across the page and four rows show their states. The bottom row is the input, followed by the outputs of three layers. Start with the third column and inspect what flows into it.</p>
+<div class="panel"><div class="cap">Choose the reading position <bdi>t = <span id="readerN">3</span></bdi></div>
+<div id="readers" dir="ltr" class="switch"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<svg viewBox="0 0 540 328" id="streams" role="img" aria-label="A vertical stream reading from earlier positions"></svg>
+<div class="legend"><span>Residual stream</span><span>Attention read</span></div>
+<div class="stepnote" id="streamNote" aria-live="polite"></div></div>
+<p>Call each point <bdi>x(t, ℓ)</bdi>. The first index locates the token in the text. The second counts completed layers. Move up a column to follow the changing representation of one position. This column is its <strong>residual stream</strong>. It still has room for D numbers after reading hundreds of positions.</p>
+<aside>The article draws a horizontal read followed by a vertical update. Here a diagonal edge combines them, from layer input to layer output. A position that has just received information must wait until the next layer to relay that new information.</aside>
+<h3>What happens between two rows?</h3>
+<p>Imagine a worker at each position in each layer, as the author suggests. Everyone reads from the same snapshot. Each position then processes what it collected locally. We omit normalization and biases here to make the two additions visible.</p>
+<div class="formula">zₜ = xₜ + Attention(x₁, …, xₜ)<br>x′ₜ = zₜ + MLP(zₜ)</div>
+<p>Attention brings in information from elsewhere. The feed-forward network, or MLP, applies the same function to each position independently, so the rows can run in parallel. At the end, an output projection turns the third position’s state into vocabulary scores for predicting token four. Later positions can also read intermediate states of position three. One update can therefore help more than one prediction.</p>
+</section>
+<section id="circuits" data-title="QK and OV circuits">
+<div class="label">02 <em></em> INSIDE ONE EDGE</div>
+<h2>Where does a head read, and what does it write?</h2>
+<p>Zoom in on the edge from position one to position three. In <a href="/articles/self-attention/#lab">lesson one</a> we computed source weights. Now bring the last operation into view. Once a head mixes its values, its output projection maps the result into the residual stream. We need to track two parts of the edge.</p>
+<div class="formula">αₜᵤ = softmaxᵤ(qₜᵀ kᵤ / √dₖ)<br>Δxₜ = ∑ᵤ αₜᵤ W<sub>O</sub> W<sub>V</sub> xᵤ</div>
+<p>Here vectors are columns and the sum runs only over unmasked sources. The QK circuit compares the query to the keys to allocate reading weights. The OV circuit maps each source representation to a possible write. Because the output projection is linear, we can project the individual values and then sum their weighted contributions.</p>
+<div class="panel"><div class="cap">Separate weight from effect <button id="resetQ" class="text">Reset ↺</button></div>
+<p class="caption">Track one coordinate in stream three. Scaled scores start at [2, 1, 0]. Projected writes start at [0, 2, −1].</p>
+<div class="controls"><label>First source score <bdi id="qNum"></bdi><input id="qScore" type="range" dir="ltr" min="-3" max="5" step=".1" value="2"></label><label>First source write <bdi id="oNum"></bdi><input id="oWrite" type="range" dir="ltr" min="-3" max="3" step=".1" value="0"></label></div>
+<div id="circuitRows" dir="ltr"></div><div class="formula" id="sumOut"></div><div class="caption">Read each row left to right. Weight times projected write gives the contribution. Add the sum to the original value of 1.</div></div>
+<p>Initially the first source gets about two thirds of the weight but writes zero to this coordinate. Raise only its score. The result still changes because the other two sources lose weight. Reset and change only the write to see the result move with every weight held fixed.</p>
+<h3>How do heads write together?</h3>
+<p>In the article’s formulation, the head outputs are concatenated and multiplied by the output matrix. Partition that matrix into blocks, one per head, to get exactly the same result as a sum.</p>
+<div class="formula">W<sub>O</sub> [h₁ ; h₂] = W<sub>O,1</sub> h₁ + W<sub>O,2</sub> h₂</div>
+<div class="panel"><div class="cap">Two heads writing in two dimensions <bdi>D = 2</bdi></div>
+<svg id="headsPlot" viewBox="0 0 540 228" role="img" aria-label="Two head writes and their sum"></svg>
+<div class="switch" id="vectors"><button>Reinforce</button><button>Cancel</button><button>Orthogonal</button></div>
+<div class="formula" id="vecSum"></div></div>
+<p>If a head produces a single number, its output block is one column. It can scale or reverse a write only along that column’s direction. More generally, a 64-dimensional head writes into a subspace of dimension at most 64, even in a stream of width 512. This is a low-rank write. Two such writes can reinforce or cancel each other.</p>
+</section>
+<section id="paths" data-title="Counting paths">
+<div class="label">03 <em></em> FROM EDGE TO GRAPH</div>
+<h2>How many ways from one to five?</h2>
+<p>Take the article’s path-counting example. A signal must travel from column one to column five with two opportunities to read. In the original drawing we choose where to climb between two rows. In our diagram we choose the intermediate position k after the first update. Try all five choices.</p>
+<div class="panel"><div class="cap">Intermediate position <bdi id="kLabel"></bdi></div>
+<svg viewBox="0 0 540 266" id="pathNet" role="img" aria-label="Routes from one to five through an intermediate position"></svg>
+<div class="switch" dir="ltr" id="ks"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><div id="kNote" class="stepnote" aria-live="polite"></div></div>
+<p>When k = 1 the signal stays in column one, then crosses to five. When k = 5 it arrives early and stays there. Three other routes use the interior columns. That makes five. We count position sequences only, treating a residual connection and self-attention at the same position as one stay.</p>
+<details><summary>Generalize the count to any depth</summary>
+<p>Let p be the gap and L the number of attention updates. In full causal attention each path distributes the gap across L nonnegative jumps. For a gap of four and two updates, choose the size of the first jump from zero to four. The second is then fixed.</p>
+<div class="formula">N(p, L) = C(p + L − 1, L − 1)</div>
+<p>Imagine p dots and L − 1 dividers on a line. The number of dots in each compartment specifies a jump. In the article’s convention q counts vertical moves between reading rows, so q = L − 1. A single attention layer cannot immediately relay its own freshly computed output.</p>
+<label>Updates <bdi id="layersVal"></bdi><input type="range" min="1" max="12" value="2" dir="ltr" id="layers"></label>
+<label>Gap <bdi id="gapVal"></bdi><input type="range" min="0" max="32" value="4" dir="ltr" id="gap"></label><div id="ways" class="formula"></div></details>
+<blockquote>A path makes influence possible. To know what actually arrived, we need the weights, the writes and what subsequent layers did with them.</blockquote>
+</section>
+<section id="window" data-title="Sliding windows">
+<div class="label">04 <em></em> REMOVING EDGES</div>
+<h2>What does token six lose with a smaller window?</h2>
+<p>Take the article’s six tokens. Give each reader three seats, reserving one for itself. Reader three sees 1, 2 and 3. Move to reader four and 4 comes in while 1 drops out. Select successive readers to see the dark band slide across the mask.</p>
+<div class="panel"><div class="cap">Reader in one layer <bdi>w = 3</bdi></div>
+<div class="switch" id="readAt" dir="ltr"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button></div>
+<svg id="mask" viewBox="0 0 540 340" role="img" aria-label="Rows are readers, columns are sources"></svg>
+<div class="formula" id="neighbors"></div>
+<p class="caption">Columns are sources and rows are readers. Orange marks the selected row’s sources. Dark cells show other allowed reads. Pale cells are blocked.</p>
+<label>Trace the inputs back through multiple layers <bdi id="backN"></bdi><input id="back" type="range" min="1" max="3" value="1" dir="ltr"></label>
+<div id="backCells" dir="ltr"></div><div class="stepnote" id="backNote"></div></div>
+<p>Choose six. After one layer it sees 4, 5 and 6. Go back another layer. Four itself read 2, 3 and 4. Five read 3, 4 and 5. Six read 4, 5 and 6. Their union runs from 2 to 6. A third layer brings position one into range.</p>
+<div class="formula">R(t, L) = min(t, 1 + L × (w − 1))</div>
+<p>This is the size of the receptive field, the input positions that can influence the reader. Each layer adds at most two positions because the third seat belongs to the reader. The field also stops at the start of the text. With just one seat, no amount of depth can move information between tokens.</p>
+</section>
+<section id="lab" data-title="Graph lab">
+<div class="label">05 <em></em> EXPERIMENT</div>
+<h2>How do we cover seven positions in three hops?</h2>
+<p>Return to our opening puzzle. Eight positions and three layers. A window of three gets the first signal as far as seven. Rearrange the seats. Each reader may now look at itself and look back by 1, 2, 4, 8 and so on while the source exists. This is the article’s logarithmic attention pattern.</p>
+<div class="formula">N(8) = { 4, 6, 7, 8 }<br>8 − 1 = 7 = 1 + 2 + 4</div>
+<p>Eight cannot read one directly. Two can read one, four can read two and eight can read four. Try two layers first. Seven is reachable with jumps of 2 and 4, but eight needs an extra hop. You can even reorder the three jumps. How many orders work?</p>
+<div class="panel"><div class="cap">Follow one signal <button class="text" id="play">Replay ▷</button></div>
+<div class="switch" id="patterns"><button>Logarithmic</button><button>Window 3</button><button>Full</button><button>Dilated</button><button>Random</button><button>Window + first</button></div>
+<svg id="spread" viewBox="0 0 540 356" role="img" aria-label="Reachable positions at each layer"></svg>
+<div class="legend"><span>One route</span><span>Reachable</span></div>
+<p class="caption">Start at the bottom. Each line connects a source to a reader one row up. Faint lines are allowed connections whose sources have yet to receive the signal.</p>
+<div class="controls"><label>Starting token <bdi id="fromN"></bdi><input id="from" type="range" min="1" max="8" value="1" dir="ltr"></label><label>Depth <bdi id="depthN"></bdi><input id="depth" type="range" min="0" max="4" value="3" dir="ltr"></label></div>
+<div class="results"><div>Reachable positions<bdi dir="ltr" id="seen"></bdi></div><div>Routes to eight<bdi id="count"></bdi></div></div>
+<div class="stepnote" id="route" aria-live="polite"></div><button class="text" id="another">Show another route</button> <button class="text" id="resetLab">Reset lab ↺</button></div>
+<p>At depth three, the six permutations of 1, 2 and 4 give exactly six paths. Two hops cannot suffice because no two powers of two sum to seven. More generally, split the gap into its nonzero binary digits. For a gap of 13, use 8, 4 and 1. The number of available look-back distances per reader grows logarithmically with sequence length.</p>
+<h3>Three more ways to choose neighbors</h3>
+<p><strong>Dilated attention.</strong> Choose the fourth pattern. Each layer keeps a self-link and one backward link. Its stride doubles from 1 in the first layer to 2 and then 4. The same route gets us to eight, but we lose the freedom to reorder its jumps. Skip the jump of 1 and neither of the next two layers can offer it.</p>
+<p><strong>Random masking.</strong> We retain the current position and sample up to two distinct earlier sources per reader per layer. The sample is fixed so you can repeat the experiment. A long edge can shorten a trip, yet a target may have no route at all. Change the starting token to investigate.</p>
+<p><strong>A shared position.</strong> Add the first token to every window. Compare starting at one and starting at two. Every position can read the first token, but in a causal model the first token cannot collect information from later ones. An attention sink is a related observation where a position such as the first token attracts substantial weight even with little relevance to the content. Access is a mask design choice. Weight concentration is measured in the model.</p>
+<aside>All six masks ignore content. Replace names with numbers and the edges stay put. If decisive evidence falls outside the neighborhood, we may need extra layers or content-dependent selection. Dynamic selection carries its own search cost.</aside>
+</section>
+<section id="cost" data-title="The cost of edges">
+<div class="label">06 <em></em> FROM GRAPH TO COMPUTE</div>
+<h2>Do half the edges mean twice the speed?</h2>
+<p>Count the allowed cells in the six-token mask. Full causal attention has 1 + 2 + … + 6 = 21. The window has 1 + 2 + 3 + 3 + 3 + 3 = 15. Each edge has two jobs, comparing a query with a key and incorporating a value into the weighted sum.</p>
+<div class="formula">E<sub>full</sub> = T(T + 1) / 2<br>E<sub>window</sub> = kT − k(k − 1) / 2<br>k = min(w, T)</div>
+<p>The window grows from one seat until full, then stays fixed. Subtract the triangle of empty seats at the start. Try a length near 70 as in the article’s translation discussion, then switch to 8,192 tokens with a window of 128.</p>
+<div class="panel"><div class="cap">Edges in one head and one layer</div>
+<div id="sizes" dir="ltr" class="switch"><button>6 × 3</button><button>70 × 128</button><button>8192 × 128</button></div>
+<div class="controls"><label>Tokens <bdi id="lenN"></bdi><input id="len" type="range" min="1" max="32768" value="6" dir="ltr"></label>
+<label>Window size <bdi id="widthN"></bdi><input id="width" type="range" min="1" max="1024" value="3" dir="ltr"></label></div>
+<div class="meter">Full <bdi id="fullE"></bdi><div><i></i></div></div><div class="meter">Window <bdi id="winE"></bdi><div><i id="barE"></i></div></div>
+<div class="stepnote" id="saving" aria-live="polite"></div></div>
+<h3>Where does the rest of the work go?</h3>
+<p>Represent each token with D numbers. With standard dimensions, constructing queries, keys and values and projecting outputs takes work of order TD². Across heads of combined width D, comparisons and value mixing together take work of order ED. We are processing the entire sequence in one pass.</p>
+<div class="formula">Full ∼ O(TD² + T²D)<br>Window ∼ O(TD² + TwD)</div>
+<p>A window wider than the sentence cuts no edges. Even for long inputs the projections and feed-forward network remain. If software computes the whole matrix before masking cells, it has already paid for them. An implementation must actually skip the removed work. That is why the calculator reports only edge counts.</p>
+<details><summary>Count paths with Python</summary>
+<p>Put one at the source and zero elsewhere. Each layer sums counts from its allowed neighbors into a fresh row. Overwriting the old row could let a signal cross two layers in one step. Run the file without extra packages to check paths and windows.</p>
+<pre dir="ltr"><code>paths = [1] + [0] * 7
+for _ in range(3):
+    paths = [sum(paths[t - j]
+                 for j in (0, 1, 2, 4) if j &lt;= t)
+             for t in range(8)]
+print(paths[7])  # 6</code></pre><a href="/articles/assets/information-flow/flow.py" download>Download code and checks · flow.py ↓</a></details>
+</section>
+<section id="test" data-title="Check your understanding"><div class="label">07 <em></em> REVIEW</div>
+<h2>Can you predict the result before running it?</h2>
+<p>Choose one answer per question. You can revise your answers and read the reasoning as you go.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>Next reading &nbsp; / &nbsp; 04</small><h3>When we generate another token, what needs recomputing?</h3>
+<p>Add a ninth column to the causal graph. No earlier column can read from it. If earlier positions and computations stay fixed, we can keep their keys and values for the new read. That is the starting point for a KV cache.</p>
+<a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">Read about implementing a KV cache ↗</a></div>
+<a href="/articles/rope/">Return to lesson 02 · RoPE</a>
+<div class="refs"><h3>Original article and further reading</h3>
+<p>This independent walkthrough uses Pranav Sriram’s grid, path and mask examples, redrawn for interaction. The head values and experimental masks are teaching simulations, independent of any trained model.</p>
+<ul><li><a href="https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md"><bdi>Pranav Sriram · Information Flow Graphs</bdi></a> · Original article</li>
+<li><a href="https://transformer-circuits.pub/2021/framework/index.html">Elhage et al. · A Mathematical Framework for Transformer Circuits</a> · QK / OV</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need</a></li>
+<li><a href="https://arxiv.org/abs/2004.05150">Beltagy et al. · Longformer</a> · Windows and global attention</li>
+<li><a href="https://arxiv.org/abs/2309.17453">Xiao et al. · StreamingLLM</a> · Attention sinks</li>
+<li><a href="https://jalammar.github.io/illustrated-gpt2/">Jay Alammar · The Illustrated GPT-2</a> · Companion reading</li></ul></div></section>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="Ibrahim Alobaid"><a href="#top">Back to top ↑</a></footer>
+<script src="/articles/assets/information-flow/flow.js"></script></body></html>

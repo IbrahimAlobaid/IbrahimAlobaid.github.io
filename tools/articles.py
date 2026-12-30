@@ -888,13 +888,28 @@ def rope_lesson(lang: str) -> Article:
     )
 
 
+def flow_lesson(lang: str) -> Article:
+    ar = lang == "ar"
+    return Article(
+        lang=lang, slug="information-flow", n=3, date="2026-12-30", level="",
+        meta={"category": "من الانتباه إلى هندسة الوكلاء" if ar else "From Attention to AI Agents"},
+        title="كيف تنتقل المعلومة داخل المحوّل؟" if ar else "How does information travel through a Transformer?",
+        description="تتبّع إشارة من الرمز الأول إلى الثامن، وفكّك عمل رؤوس الانتباه، وقارن المسارات وتكلفتها في ستة أقنعة تفاعلية." if ar else
+                    "Trace a signal from token one to eight, dissect an attention head and compare routes across six interactive attention masks.",
+        cover="/articles/assets/information-flow/cover.jpg",
+    )
+
+
 def attention_page(lesson: Article, editions: dict[str, Article]) -> str:
     template = ROOT / "src" / "articles" / lesson.slug / f"{lesson.lang}.html"
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": lesson.lang,
               "headline": lesson.title, "description": lesson.description, "url": lesson.url,
               "image": SITE + lesson.cover, "author": PERSON, "datePublished": lesson.date,
-              "isBasedOn": ("https://arxiv.org/abs/2104.09864" if lesson.slug == "rope"
-                            else "https://jalammar.github.io/illustrated-transformer/")}
+              "isBasedOn": {
+                  "self-attention": "https://jalammar.github.io/illustrated-transformer/",
+                  "rope": "https://arxiv.org/abs/2104.09864",
+                  "information-flow": "https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md",
+              }[lesson.slug]}
     metadata = [
         f'<link rel="canonical" href="{lesson.url}">',
         *(f'<link rel="alternate" hreflang="{lang}" href="{art.url}">' for lang, art in editions.items()),
@@ -1155,7 +1170,7 @@ def build() -> dict:
             raise ValueError(f"Mismatched chapters in {slug}")
         collections[slug] = editions
     lessons = [{lang: make(lang) for lang in ("en", "ar")}
-               for make in (attention_lesson, rope_lesson)]
+               for make in (attention_lesson, rope_lesson, flow_lesson)]
     guide_cards = {lang: "".join(neural_networks.teaser(editions[lang][0]) for editions in collections.values()) for lang in ("en", "ar")}
     series = json.loads((ROOT / "src" / "articles" / "series.json").read_text(encoding="utf-8"))
     legacy_faqs = json.loads((ROOT / "src" / "articles" / "faqs.json").read_text(encoding="utf-8"))

@@ -94,6 +94,7 @@
 ### From Attention to AI Agents
 - [What does “it” refer to? Self-attention in the Transformer](https://ibrahim-dev.me/articles/self-attention/) · [على مَن يعود الضمير it؟ الانتباه الذاتي في المحوّل](https://ibrahim-dev.me/ar/articles/self-attention/)
 - [How does RoPE measure distance between tokens?](https://ibrahim-dev.me/articles/rope/) · [كيف يقيس RoPE المسافة بين الكلمات؟](https://ibrahim-dev.me/ar/articles/rope/)
+- [How does information travel through a Transformer?](https://ibrahim-dev.me/articles/information-flow/) · [كيف تنتقل المعلومة داخل المحوّل؟](https://ibrahim-dev.me/ar/articles/information-flow/)
 - RSS: https://ibrahim-dev.me/articles/feed.xml · https://ibrahim-dev.me/ar/articles/feed.xml
 
 ## Contact

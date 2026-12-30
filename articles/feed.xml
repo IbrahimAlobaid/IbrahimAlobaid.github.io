@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>Long-form, practical writing on building AI systems that work outside the demo — with diagrams, runnable code and references.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 18:54:30 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 19:42:23 +0000</lastBuildDate>
+  <item>
+    <title>How does information travel through a Transformer?</title>
+    <link>https://ibrahim-dev.me/articles/information-flow/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/articles/information-flow/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Trace a signal from token one to eight, dissect an attention head and compare routes across six interactive attention masks.</description>
+    <category>From Attention to AI Agents</category>
+  </item>
   <item>
     <title>How does RoPE measure distance between tokens?</title>
     <link>https://ibrahim-dev.me/articles/rope/</link>

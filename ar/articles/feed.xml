@@ -6,7 +6,15 @@
   <atom:link href="https://ibrahim-dev.me/ar/articles/feed.xml" rel="self" type="application/rss+xml" />
   <description>كتابة عملية معمّقة عن بناء أنظمة ذكاء اصطناعي تعمل خارج العروض التجريبية — مع مخططات وأكواد قابلة للتشغيل ومراجع.</description>
   <language>ar</language>
-  <lastBuildDate>Wed, 30 Dec 2026 18:54:30 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 19:42:24 +0000</lastBuildDate>
+  <item>
+    <title>كيف تنتقل المعلومة داخل المحوّل؟</title>
+    <link>https://ibrahim-dev.me/ar/articles/information-flow/</link>
+    <guid isPermaLink="true">https://ibrahim-dev.me/ar/articles/information-flow/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <description>تتبّع إشارة من الرمز الأول إلى الثامن، وفكّك عمل رؤوس الانتباه، وقارن المسارات وتكلفتها في ستة أقنعة تفاعلية.</description>
+    <category>من الانتباه إلى هندسة الوكلاء</category>
+  </item>
   <item>
     <title>كيف يقيس RoPE المسافة بين الكلمات؟</title>
     <link>https://ibrahim-dev.me/ar/articles/rope/</link>

@@ -1,0 +1,31 @@
+.hero .opening h1{font-size:clamp(40px,4.45vw,65px);line-height:1.32;letter-spacing:0}
+html[lang=en] .hero .opening h1{font-size:clamp(41px,4.55vw,65px);line-height:1.12;letter-spacing:-.045em}
+.prev{display:inline-block;color:var(--sub);font-size:15px;margin-top:18px}
+.heroArt figcaption{min-height:0}.heroArt .switch{direction:inherit}
+article ol{padding-inline-start:1.5em}article li{margin-bottom:9px}
+.graph{padding:7px 0}.graph svg{max-width:530px;margin:auto}
+.panel svg{max-width:590px;margin:14px auto}
+#patterns{display:grid;grid-template-columns:repeat(3,1fr)}
+.legend{display:flex;justify-content:center;gap:18px;color:var(--sub);font-size:14px;flex-wrap:wrap}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;background:var(--accent)}
+.legend span+span:before{background:var(--sub)}
+#backCells{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;text-align:center}
+#backCells b{padding:9px 0;border-radius:5px;background:var(--mist);color:var(--sub)}
+#backCells b.on{background:var(--ink);color:white;box-shadow:inset 0 -4px var(--accent)}
+#circuitRows>div{display:grid;grid-template-columns:30px 1fr 1fr 1fr;align-items:center;gap:6px;border-bottom:1px solid var(--mist);text-align:center;font-variant-numeric:tabular-nums;padding:8px 0}
+#circuitRows span{background:linear-gradient(90deg,#ffded6 var(--p),transparent var(--p));border-radius:4px}
+#circuitRows strong{font-size:14px}
+.meter{margin-top:14px}.meter bdi{float:inline-end;font-weight:600}.meter div{margin-top:6px;background:#edf1f1;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:14px;background:var(--ink)}#barE{background:var(--accent)}
+#another{margin-inline-end:18px}.text{font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+pre{background:var(--ink);color:white;border-radius:9px;font:15px/1.7 ui-monospace,monospace;overflow-x:auto;padding:18px}
+nav{overflow-x:hidden}a.language{white-space:nowrap}
+#mask{max-width:490px}
+.signal{offset-rotate:0deg;animation:send 4.6s linear infinite}
+@keyframes send{0%{offset-distance:0%}88%,100%{offset-distance:100%}}
+.pause .signal{display:none}
+.arrive{animation:appear .42s ease-out both}
+@keyframes appear{from{opacity:.1;transform:translateY(6px)}}
+.pause .arrive{animation:none}
+@media(max-width:980px){.hero .opening h1,html[lang=en] .hero .opening h1{font-size:38px}.hero{gap:3%}}
+@media(max-width:560px){.hero .opening h1,html[lang=en] .hero .opening h1{font-size:clamp(29px,8.4vw,39px)}.legend{font-size:12px;gap:10px}#circuitRows strong,.text{font-size:13px}#circuitRows{font-size:14px}pre{font-size:12px;padding:9px}#patterns button{font-size:12px}.panel .cap>bdi{font-size:13px}#seen{font-size:15px}}

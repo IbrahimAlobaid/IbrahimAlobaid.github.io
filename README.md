@@ -28,6 +28,10 @@ git add -A && git commit -m "Update site" && git push
 
 ## Articles
 
+Lesson 03 on information flow graphs uses `src/articles/information-flow/{ar,en}.html`
+and `articles/assets/information-flow/`. Run `python3 articles/assets/information-flow/flow.py`
+to check the worked path and edge counts. Both editions link back to lesson 02.
+
 Lesson 02 on rotary position embedding uses `src/articles/rope/{ar,en}.html` and
 `articles/assets/rope/`. It shares the first lesson’s base stylesheet. Both lessons
 are registered in `tools/articles.py` and link to each other in each language.

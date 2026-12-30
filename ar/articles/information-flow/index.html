@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كيف تنتقل المعلومة داخل المحوّل؟</title><link rel="icon" href="/assets/ia/IA.svg">
+<link rel="canonical" href="https://ibrahim-dev.me/ar/articles/information-flow/">
+<link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/information-flow/">
+<link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/information-flow/">
+<link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/information-flow/">
+<meta name="description" content="تتبّع إشارة من الرمز الأول إلى الثامن، وفكّك عمل رؤوس الانتباه، وقارن المسارات وتكلفتها في ستة أقنعة تفاعلية.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="كيف تنتقل المعلومة داخل المحوّل؟">
+<meta property="og:description" content="تتبّع إشارة من الرمز الأول إلى الثامن، وفكّك عمل رؤوس الانتباه، وقارن المسارات وتكلفتها في ستة أقنعة تفاعلية.">
+<meta property="og:url" content="https://ibrahim-dev.me/ar/articles/information-flow/">
+<meta property="og:image" content="https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "inLanguage": "ar", "headline": "كيف تنتقل المعلومة داخل المحوّل؟", "description": "تتبّع إشارة من الرمز الأول إلى الثامن، وفكّك عمل رؤوس الانتباه، وقارن المسارات وتكلفتها في ستة أقنعة تفاعلية.", "url": "https://ibrahim-dev.me/ar/articles/information-flow/", "image": "https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg", "author": {"@type": "Person", "@id": "https://ibrahim-dev.me/#person", "name": "Ibrahim Alobaid", "alternateName": "إبراهيم العبيد", "url": "https://ibrahim-dev.me/"}, "datePublished": "2026-12-30", "isBasedOn": "https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md"}</script>
+<link rel="stylesheet" href="/articles/assets/self-attention/lesson.css">
+<link rel="stylesheet" href="/articles/assets/information-flow/flow.css">
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="/ar/articles/" title="العودة إلى المقالات"><img src="/assets/ia/IA.svg" alt="IA"><strong>من الانتباه إلى هندسة الوكلاء</strong></a>
+<div class="tools"><a class="language" lang="en" hreflang="en" href="/articles/information-flow/">English</a><button id="motion" aria-pressed="false"></button><a class="contents" href="#chapters">فهرس الدرس <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg></a></div></div><i id="progress"></i></header>
+<main>
+<div class="wrap hero">
+<div class="opening"><div class="label"><i></i> الدرس 03 من 30 <em></em><bdi>INFORMATION FLOW</bdi></div>
+<h1>كيف تنتقل المعلومة<br>داخل المحوّل؟</h1>
+<p>هل يستطيع الرمز الثامن أن يقرأ شيئًا من الرمز الأول إذا حذفنا الرابط المباشر بينهما؟ تتبّع الإشارة البرتقالية. ثلاث قفزات تكفي، بشرط أن نختار الروابط المناسبة.</p>
+<div class="go"><a href="#gridview" class="primary">ابدأ الشرح <span>↓</span></a><a href="#lab">جرّب الشبكة</a></div>
+<a class="prev" href="/ar/articles/rope/">→ الدرس الثاني · التضمين الدوراني · RoPE</a></div>
+<figure class="heroArt"><div class="graph"><svg id="heroNet" viewBox="0 0 540 334" role="img" aria-label="تدفق إشارة عبر ثمانية مواضع وثلاث طبقات"></svg></div>
+<div class="switch" id="routes"><button>قفزات أسّية</button><button>نافذة من 3</button><button>انتباه كامل</button></div>
+<figcaption id="routeNote" aria-live="polite"></figcaption></figure></div>
+<div class="wrap layout"><nav id="chapters"><div class="navcap">في هذا الدرس</div><div id="toc"></div><a class="return" href="/ar/articles/rope/">الدرس الثاني · RoPE</a><a class="return" href="/ar/articles/">جميع المقالات ↗</a></nav>
+<article>
+<section id="gridview" data-title="شبكة المحوّل">
+<div class="label">01 <em></em> من الموضع إلى المسار</div>
+<h2>إذا عرفنا المسافة، فهل يُسمح بالقراءة؟</h2>
+<p>في <a href="/ar/articles/rope/#lab">مختبر RoPE</a> دار الاستعلام والمفتاح بزاويتين مختلفتين. رأينا كيف يؤثّر فرق الموضعين في درجة الانتباه. تخيّل الآن أن مفتاح الكلمة التالية حصل على أعلى درجة. هل نسمح للنموذج باستخدامها وهو يتدرّب على توقّعها؟</p>
+<p>لو سمحنا بذلك، لأمكنه رؤية الجواب. في محوّل سببي من نوع <bdi>GPT</bdi> يقرأ الموضع الثالث من الأول والثاني ومن نفسه فقط. يحجب القناع الموضعين الرابع والخامس قبل تطبيق <bdi>Softmax</bdi>، فتكون حصتهما صفرًا. هذا يحدّد المصادر المتاحة، ثم تحدّد درجات الانتباه كيف يتقاسمها الرأس.</p>
+<p>لنرسم مثال المقالة الأصلية. خمسة رموز على المحور الأفقي، وأربعة صفوف من الحالات. الصف السفلي مدخل النموذج، ثم تأتي نتائج ثلاث طبقات. اختر العمود الثالث وراقب ما يدخل إليه.</p>
+<div class="panel"><div class="cap">اختر موضع القارئ <bdi>t = <span id="readerN">3</span></bdi></div>
+<div id="readers" dir="ltr" class="switch"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<svg viewBox="0 0 540 328" id="streams" role="img" aria-label="مسار رأسي يستقبل مساهمات من المواضع السابقة"></svg>
+<div class="legend"><span>المسار المتبقي</span><span>قراءة بالانتباه</span></div>
+<div class="stepnote" id="streamNote" aria-live="polite"></div></div>
+<p>لنسمِّ كل نقطة <bdi>x(t, ℓ)</bdi>. الرقم الأول يحدّد موضع الرمز في النص، والثاني عدد الطبقات المكتملة. تحرّك إلى أعلى في العمود نفسه وسترى كيف يتغيّر تمثيل الرمز. هذا العمود هو <strong>المسار المتبقي</strong>. يظل عرضه <bdi>D</bdi> عددًا، حتى بعد أن يقرأ من مئات المواضع.</p>
+<aside>ترسم المقالة القراءة أفقيًا داخل الصف ثم التحديث رأسيًا. ندمجهما هنا في سهم مائل من مدخل الطبقة إلى خرجها. بهذه الطريقة يظهر أن معلومة وصلت للتو إلى موضع ما يجب أن تنتظر الطبقة التالية قبل أن ينقلها ذلك الموضع مجدّدًا.</aside>
+<h3>ماذا يجري بين صفّين؟</h3>
+<p>تخيّل مسؤولًا عن كل موضع في كل طبقة، كما يقترح الكاتب. يقرأ الجميع من النسخة نفسها للحالات، ثم يعالج كل موضع حصيلته محليًا. نُهمل التطبيع والانحيازات في المعادلتين لإبراز الإضافتين.</p>
+<div class="formula">zₜ = xₜ + Attention(x₁, …, xₜ)<br>x′ₜ = zₜ + MLP(zₜ)</div>
+<p>الانتباه يجلب معلومة من مواضع أخرى. الشبكة الأمامية <bdi>MLP</bdi> تطبّق الدالة نفسها على كل موضع على حدة، ويمكن معالجة المواضع بالتوازي. في النهاية يحوّل إسقاط الخرج حالة الموضع الثالث إلى درجات مفردات لتوقّع الرمز الرابع. وقد تقرأ مواضع لاحقة من الحالات الوسيطة للثالث أيضًا. هذا يفسّر كيف يمكن لتحديث أن يفيد أكثر من تنبؤ واحد.</p>
+</section>
+<section id="circuits" data-title="دائرتا QK وOV">
+<div class="label">02 <em></em> تشريح سهم واحد</div>
+<h2>مِن أين يقرأ الرأس، وماذا يكتب؟</h2>
+<p>كبّر السهم الممتد من الموضع الأول إلى الثالث. في <a href="/ar/articles/self-attention/#lab">الدرس الأول</a> حسبنا وزن كل مصدر. نضيف الآن خطوة كانت تختبئ في نهاية الحساب. بعد مزج القيم، يُسقط الرأس الناتج إلى أبعاد المسار المتبقي. لذا نحتاج إلى تتبّع جزأين من السهم.</p>
+<div class="formula">αₜᵤ = softmaxᵤ(qₜᵀ kᵤ / √dₖ)<br>Δxₜ = ∑ᵤ αₜᵤ W<sub>O</sub> W<sub>V</sub> xᵤ</div>
+<p>نكتب المتجهات كأعمدة ونجمع على المصادر التي يسمح بها القناع فقط. دائرة <bdi>QK</bdi> تقارن الاستعلام بالمفاتيح فتحدّد حصص القراءة. دائرة <bdi>OV</bdi> تحوّل تمثيل كل مصدر إلى ما يستطيع الرأس كتابته. وبما أن إسقاط الخرج خطّي، يمكننا إجراؤه لكل مصدر ثم جمع المساهمات الموزونة.</p>
+<div class="panel"><div class="cap">جرّب فصل الوزن عن الأثر <button id="resetQ" class="text">إعادة الضبط ↺</button></div>
+<p class="caption">نراقب مركبة واحدة في المسار الثالث. الدرجات المحجّمة تبدأ عند <bdi dir="ltr">[2, 1, 0]</bdi>، والكتابات بعد الإسقاط عند <bdi dir="ltr">[0, 2, −1]</bdi>.</p>
+<div class="controls"><label>درجة المصدر الأول <bdi id="qNum"></bdi><input id="qScore" type="range" dir="ltr" min="-3" max="5" step=".1" value="2"></label><label>كتابة المصدر الأول <bdi id="oNum"></bdi><input id="oWrite" type="range" dir="ltr" min="-3" max="3" step=".1" value="0"></label></div>
+<div id="circuitRows" dir="ltr"></div><div class="formula" id="sumOut"></div><div class="caption">من اليسار إلى اليمين لكل مصدر، نضرب وزنه في كتابته لنحصل على مساهمته. نضيف المجموع إلى القيمة الأصلية 1.</div></div>
+<p>في البداية يأخذ المصدر الأول قرابة ثلثي الوزن، لكن مساهمته المباشرة في هذه المركبة صفر. جرّب رفع درجته وحدها. سيتغيّر الناتج لأن الوزن المتبقي للمصدرين الآخرين يتقلّص. أعِد الضبط وحرّك منزلق الكتابة وحده لترى تغيّر الناتج من دون أي تغيّر في الأوزان.</p>
+<h3>كيف تكتب الرؤوس معًا؟</h3>
+<p>في صيغة المقالة، نرصّ نواتج الرؤوس جنبًا إلى جنب ثم نضربها في مصفوفة الخرج. اقسم المصفوفة إلى كتل، واحدة لكل رأس، فتحصل على جمع مكافئ تمامًا.</p>
+<div class="formula">W<sub>O</sub> [h₁ ; h₂] = W<sub>O,1</sub> h₁ + W<sub>O,2</sub> h₂</div>
+<div class="panel"><div class="cap">رأسان يكتبان في بُعدين <bdi>D = 2</bdi></div>
+<svg id="headsPlot" viewBox="0 0 540 228" role="img" aria-label="سهمان ومجموعهما في المسار المتبقي"></svg>
+<div class="switch" id="vectors"><button>تعزيز</button><button>إلغاء</button><button>تعامد</button></div>
+<div class="formula" id="vecSum"></div></div>
+<p>إذا كان خرج الرأس عددًا واحدًا، فإن كتلته في مصفوفة الخرج عمود واحد. يستطيع زيادة الكتابة أو عكسها على اتجاه هذا العمود فقط. وبصورة أعمّ، رأس أبعاده 64 يكتب في فضاء جزئي لا يتجاوز بُعده 64، ولو كان المسار بعرض 512. هذا هو المقصود بالكتابة منخفضة الرتبة. وقد تتعاضد كتابتان أو تلغي إحداهما الأخرى.</p>
+</section>
+<section id="paths" data-title="عدّ المسارات">
+<div class="label">03 <em></em> من سهم إلى شبكة</div>
+<h2>كم طريقًا من الأول إلى الخامس؟</h2>
+<p>خذ مثال المسارات في المقالة. نريد أن تنتقل إشارة من العمود الأول إلى الخامس، ولها فرصتان للقراءة. في الرسم الأصلي نختار العمود الذي نصعد عنده بين صفَّين. في رسمنا نختار موضعًا وسيطًا <bdi>k</bdi> بعد التحديث الأول. جرّب الخيارات الخمسة.</p>
+<div class="panel"><div class="cap">الموضع الوسيط <bdi id="kLabel"></bdi></div>
+<svg viewBox="0 0 540 266" id="pathNet" role="img" aria-label="مسارات من الموضع الأول إلى الخامس عبر موضع وسيط"></svg>
+<div class="switch" dir="ltr" id="ks"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><div id="kNote" class="stepnote" aria-live="polite"></div></div>
+<p>عند <bdi>k = 1</bdi> تبقى الإشارة في العمود الأول ثم تعبر إلى الخامس. عند <bdi>k = 5</bdi> تصل مبكّرًا وتبقى هناك. وهناك ثلاثة مسارات تمرّ بالأعمدة الداخلية. الحصيلة خمسة. نعدّ هنا تسلسلات المواضع فقط، ونجمع البقاء عبر الوصلة المتبقية والانتباه إلى الذات في خيار واحد.</p>
+<details><summary>عمّم الحساب على أي عدد من الطبقات</summary>
+<p>سمِّ المسافة <bdi>p</bdi> وعدد تحديثات الانتباه <bdi>L</bdi>. كل مسار سببي كامل يوزّع المسافة على <bdi>L</bdi> قفزات غير سالبة. حين تكون المسافة 4 وعدد التحديثات 2، تختار مقدار القفزة الأولى من صفر إلى أربعة وتتحدّد الثانية تلقائيًا.</p>
+<div class="formula">N(p, L) = C(p + L − 1, L − 1)</div>
+<p>لتخيّل الصيغة ضع <bdi>p</bdi> نقاط و<bdi>L − 1</bdi> فواصل على خط واحد. يحدّد عدد النقاط بين الفواصل طول كل قفزة. في اصطلاح المقالة يمثّل <bdi>q</bdi> عدد الانتقالات الرأسية بين صفوف القراءة، أي <bdi>q = L − 1</bdi>. لا تسمح طبقة انتباه واحدة بإعادة تمرير خرجها فورًا داخلها.</p>
+<label>عدد التحديثات <bdi id="layersVal"></bdi><input type="range" min="1" max="12" value="2" dir="ltr" id="layers"></label>
+<label>المسافة <bdi id="gapVal"></bdi><input type="range" min="0" max="32" value="4" dir="ltr" id="gap"></label><div id="ways" class="formula"></div></details>
+<blockquote>وجود طريق يجعل التأثير ممكنًا. لمعرفة ما وصل فعلًا نحتاج إلى الأوزان، والكتابات، وما فعلته الطبقات اللاحقة بها.</blockquote>
+</section>
+<section id="window" data-title="النافذة المنزلقة">
+<div class="label">04 <em></em> حذف الروابط</div>
+<h2>ماذا يخسر السادس إذا ضيّقنا نافذته؟</h2>
+<p>لنأخذ ستة رموز كما في المقالة. نمنح كل موضع ثلاثة مقاعد فقط للقراءة، ونحجز له أحدها لنفسه. يقرأ الثالث من 1 و2 و3. حين ننتقل إلى الرابع يدخل 4 ويخرج 1. مرّر إصبعك بين أرقام القرّاء ولاحظ كيف يتحرّك الشريط الداكن في القناع.</p>
+<div class="panel"><div class="cap">القارئ في طبقة واحدة <bdi>w = 3</bdi></div>
+<div class="switch" id="readAt" dir="ltr"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button></div>
+<svg id="mask" viewBox="0 0 540 340" role="img" aria-label="الصف للقارئ والعمود للمصدر"></svg>
+<div class="formula" id="neighbors"></div>
+<p class="caption">الأعمدة مصادر والصفوف قرّاء. البرتقالي مصادر الصف المختار، والداكن قراءات الصفوف الأخرى. الخانة الفاتحة محجوبة.</p>
+<label>تتبّع المصادر إلى الخلف عبر طبقات عدّة <bdi id="backN"></bdi><input id="back" type="range" min="1" max="3" value="1" dir="ltr"></label>
+<div id="backCells" dir="ltr"></div><div class="stepnote" id="backNote"></div></div>
+<p>اختر السادس. بعد طبقة واحدة يرى 4 و5 و6. لنعُد طبقة أخرى إلى الوراء. الرابع نفسه قرأ من 2 و3 و4، والخامس من 3 و4 و5، والسادس من 4 و5 و6. اتحاد المجموعات يمتدّ من 2 حتى 6. في الطبقة الثالثة يدخل الأول أيضًا.</p>
+<div class="formula">R(t, L) = min(t, 1 + L × (w − 1))</div>
+<p>هذا عدد مواضع الإدخال التي يمكن أن تؤثّر في القارئ، ويسمّى حجم المجال الاستقبالي. كل طبقة تضيف موضعين على الأكثر لأن المقعد الثالث يخصّ القارئ. ولا نستطيع تجاوز بداية النص. إذا جعلنا النافذة مقعدًا واحدًا، فلن يفيدنا أي عمق في نقل المعلومة بين الرموز.</p>
+</section>
+<section id="lab" data-title="مختبر الشبكات">
+<div class="label">05 <em></em> التجربة</div>
+<h2>كيف نقطع سبع خطوات في ثلاث قفزات؟</h2>
+<p>عُد إلى السؤال الأول. ثمانية مواضع وثلاث طبقات. في نافذة عرضها ثلاثة، أبعد ما تبلغه إشارة الأول هو السابع. لنغيّر ترتيب المقاعد. نسمح لكل قارئ بالنظر إلى نفسه ثم الرجوع بمقدار 1 أو 2 أو 4 أو 8 وهكذا ما دام المصدر موجودًا. هذا هو الانتباه اللوغاريتمي في المقالة.</p>
+<div class="formula">N(8) = { 4, 6, 7, 8 }<br>8 − 1 = 7 = 1 + 2 + 4</div>
+<p>لا يقرأ الثامن من الأول مباشرة. يستطيع الثاني القراءة من الأول، والرابع من الثاني، والثامن من الرابع. جرّب طبقتين أولًا. ستجد السابع متاحًا بقفزتين 2 و4، بينما يحتاج الثامن إلى قفزة إضافية. بدّل ترتيب القفزات الثلاث وستصل أيضًا. كم ترتيبًا ممكنًا؟</p>
+<div class="panel"><div class="cap">تتبّع إشارة واحدة <button class="text" id="play">شغّل التتبّع ▷</button></div>
+<div class="switch" id="patterns"><button>لوغاريتمي</button><button>نافذة 3</button><button>كامل</button><button>متباعد</button><button>عشوائي</button><button>نافذة + أول</button></div>
+<svg id="spread" viewBox="0 0 540 356" role="img" aria-label="المواضع التي يمكن أن تصل إليها الإشارة في كل طبقة"></svg>
+<div class="legend"><span>مسار مختار</span><span>مواضع متاحة</span></div>
+<p class="caption">ابدأ من الصف السفلي. كل خط يصل مصدرًا بقارئ في الصف الأعلى. الخطوط الباهتة روابط متاحة لم تصل الإشارة إلى مصادرها بعد.</p>
+<div class="controls"><label>مصدر الإشارة <bdi id="fromN"></bdi><input id="from" type="range" min="1" max="8" value="1" dir="ltr"></label><label>عمق الشبكة <bdi id="depthN"></bdi><input id="depth" type="range" min="0" max="4" value="3" dir="ltr"></label></div>
+<div class="results"><div>مواضع وصلتها الإشارة نظريًا<bdi dir="ltr" id="seen"></bdi></div><div>مسارات إلى الثامن<bdi id="count"></bdi></div></div>
+<div class="stepnote" id="route" aria-live="polite"></div><button class="text" id="another">اعرض مسارًا آخر</button> <button class="text" id="resetLab">أعد التجربة ↺</button></div>
+<p>عند العمق 3، تعطي التباديل الستة للقفزات 1 و2 و4 المسارات الستة بالضبط. لا يمكن الوصول في قفزتين لأن 7 لا يساوي مجموع قوتين للعدد 2. بشكل أعمّ، يكفي تفكيك المسافة إلى خاناتها الثنائية غير الصفرية. للمسافة 13 مثلًا نحتاج إلى 8 و4 و1. يزداد عدد مسافات الرجوع المتاحة لكل قارئ لوغاريتميًا مع طول السلسلة.</p>
+<h3>ثلاث طرق أخرى لاختيار الجيران</h3>
+<p><strong>الانتباه المتباعد.</strong> جرّب الخيار الرابع. نضع في كل طبقة رابطًا للنفس وآخر للخلف. يتضاعف طول القفزة من 1 في الطبقة الأولى إلى 2 ثم 4. يصل الأول إلى الثامن بالترتيب نفسه، لكننا فقدنا حرية تبديل القفزات. إذا فاتتنا قفزة 1 فلن تتاح في الطبقتين التاليتين.</p>
+<p><strong>القناع العشوائي.</strong> نُبقي الموضع نفسه ونختار حتى مصدرين سابقين مختلفين لكل قارئ في كل طبقة. ثبّتنا العينة لتستطيع إعادة التجربة. قد يختصر رابط بعيد الطريق، وقد تغيب كل الطرق إلى هدف معيّن. اختبر ذلك بتغيير مصدر الإشارة.</p>
+<p><strong>الموضع المشترك.</strong> أضف الأول إلى كل نافذة. قارن بدء الإشارة عند الأول ثم عند الثاني. كل موضع يستطيع قراءة الأول، لكن الأول لا يستطيع جمع أخبار اللاحقين في نموذج سببي. وهناك ظاهرة تُسمّى <bdi>Attention Sink</bdi>، حين يحصل موضع، كأول رمز، على وزن كبير حتى مع ضآلة صلته بالمحتوى. إتاحة القراءة قرار في القناع، أمّا انجذاب الوزن فملاحظة نقيسها في النموذج.</p>
+<aside>التجارب الست ثابتة بالنسبة للمحتوى. استبدل أسماء الأشخاص بأرقام ولن تتحرك الروابط. إذا كان الدليل الحاسم خارج الجيران، فقد نحتاج إلى طبقات إضافية أو اختيار مصادر بحسب المحتوى. وللاختيار الديناميكي تكلفة بحث ينبغي احتسابها.</aside>
+</section>
+<section id="cost" data-title="تكلفة الروابط">
+<div class="label">06 <em></em> من الرسم إلى الحساب</div>
+<h2>إذا حذفنا نصف الروابط، هل نكسب ضعف السرعة؟</h2>
+<p>ابدأ بعدّ الخانات الداكنة في قناع الرموز الستة. في الانتباه السببي الكامل عددها <bdi dir="ltr">1 + 2 + … + 6 = 21</bdi>. في النافذة <bdi dir="ltr">1 + 2 + 3 + 3 + 3 + 3 = 15</bdi>. لكل رابط عملان، مقارنة الاستعلام بالمفتاح، ثم إدخال القيمة في المجموع الموزون.</p>
+<div class="formula">E<sub>full</sub> = T(T + 1) / 2<br>E<sub>window</sub> = kT − k(k − 1) / 2<br>k = min(w, T)</div>
+<p>في البداية تكبر النافذة من مقعد واحد حتى تمتلئ، ثم تثبت. لذلك نطرح مثلث المقاعد الفارغة. جرّب طولًا يقارب 70 كما في نقاش الترجمة بالمقالة، ثم انتقل إلى 8192 رمزًا مع نافذة 128.</p>
+<div class="panel"><div class="cap">عدد الروابط في رأس واحد وطبقة واحدة</div>
+<div id="sizes" dir="ltr" class="switch"><button>6 × 3</button><button>70 × 128</button><button>8192 × 128</button></div>
+<div class="controls"><label>طول النص <bdi id="lenN"></bdi><input id="len" type="range" min="1" max="32768" value="6" dir="ltr"></label>
+<label>عرض النافذة <bdi id="widthN"></bdi><input id="width" type="range" min="1" max="1024" value="3" dir="ltr"></label></div>
+<div class="meter">كامل <bdi id="fullE"></bdi><div><i></i></div></div><div class="meter">نافذة <bdi id="winE"></bdi><div><i id="barE"></i></div></div>
+<div class="stepnote" id="saving" aria-live="polite"></div></div>
+<h3>أين بقيت التكلفة؟</h3>
+<p>نمثل كل رمز بمتجه عرضه <bdi>D</bdi>. إسقاط المتجهات لبناء الاستعلامات والمفاتيح والقيم ثم إسقاط الخرج يتطلّب عملًا من رتبة <bdi>TD²</bdi> للأبعاد المعتادة. عند جمع الرؤوس بعرض كلّي ثابت، تكلّف المقارنات ومزج القيم معًا عملًا من رتبة <bdi>ED</bdi>. نعالج هنا النص كاملًا دفعة واحدة.</p>
+<div class="formula">Full ∼ O(TD² + T²D)<br>Window ∼ O(TD² + TwD)</div>
+<p>إذا كانت النافذة أعرض من الجملة فلن تحذف رابطًا واحدًا. حتى مع نص طويل، تبقى الإسقاطات والشبكة الأمامية. وإذا حسب البرنامج المصفوفة الكاملة ثم غطّى الخانات المحجوبة، فقد دفع ثمنها بالفعل. نحتاج تنفيذًا يتخطّى العمل المحذوف. ولهذا تعرض الحاسبة عدد الروابط فقط.</p>
+<details><summary>جرّب العدّ ببايثون</summary>
+<p>نضع 1 عند المصدر وصفرًا في البقية. في كل طبقة نجمع أعداد المسارات الواردة من الجيران، ونكتب في صف جديد. لو كتبنا فوق الصف القديم لسمحنا بعبور طبقتين في خطوة واحدة. شغّل الملف بلا مكتبات إضافية لاختبار المسارات والنافذة.</p>
+<pre dir="ltr"><code>paths = [1] + [0] * 7
+for _ in range(3):
+    paths = [sum(paths[t - j]
+                 for j in (0, 1, 2, 4) if j &lt;= t)
+             for t in range(8)]
+print(paths[7])  # 6</code></pre><a href="/articles/assets/information-flow/flow.py" download>نزّل الشيفرة والاختبارات · flow.py ↓</a></details>
+</section>
+<section id="test" data-title="اختبر فهمك"><div class="label">07 <em></em> مراجعة</div>
+<h2>هل تستطيع توقّع النتيجة قبل التجربة؟</h2>
+<p>اختر إجابة لكل سؤال. يمكنك تعديلها ومراجعة السبب فورًا.</p><div id="quiz"></div><div id="score" role="status"></div>
+<div class="after"><small>القراءة التالية &nbsp; / &nbsp; 04</small><h3>عندما نولّد رمزًا جديدًا، ما الذي نحتاج إلى حسابه مجدّدًا؟</h3>
+<p>أضف عمودًا تاسعًا إلى الشبكة السببية. لا يستطيع أيّ عمود سابق أن يقرأ منه. إذا بقيت مواضع الرموز السابقة وحساباتها ثابتة، يمكننا الاحتفاظ بمفاتيحها وقيمها للقراءة الجديدة. هذه بداية فكرة ذاكرة <bdi>KV Cache</bdi>.</p>
+<a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">اقرأ عن تطبيق ذاكرة المفاتيح والقيم ↗</a></div>
+<a href="/ar/articles/rope/">العودة إلى الدرس الثاني · RoPE</a>
+<div class="refs"><h3>المقالة الأصلية ومراجع التوسّع</h3>
+<p>هذا شرح مستقل لمقالة براناف سريرام. أخذنا منها أمثلة الشبكة والمسارات والأقنعة وأعدنا رسمها. الأرقام في تجربة الرأس والأقنعة التجريبية محاكاة تعليمية ولم تُستخرج من نموذج مدرّب.</p>
+<ul><li><a href="https://github.com/PranavSriram18/writing/blob/main/attention/attention0.md"><bdi>Pranav Sriram · Information Flow Graphs</bdi></a> · المقالة الأصلية</li>
+<li><a href="https://transformer-circuits.pub/2021/framework/index.html">Elhage et al. · A Mathematical Framework for Transformer Circuits</a> · QK / OV</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need</a></li>
+<li><a href="https://arxiv.org/abs/2004.05150">Beltagy et al. · Longformer</a> · النوافذ والانتباه العام</li>
+<li><a href="https://arxiv.org/abs/2309.17453">Xiao et al. · StreamingLLM</a> · ظاهرة انجذاب الانتباه</li>
+<li><a href="https://jalammar.github.io/illustrated-gpt2/">جاد العمار · The Illustrated GPT-2</a> · قراءة مرافقة</li></ul></div></section>
+</article></div></main><footer class="wrap"><img src="/assets/ia/Ibrahim-Alobaid.svg" alt="إبراهيم العبيد"><a href="#top">إلى البداية ↑</a></footer>
+<script src="/articles/assets/information-flow/flow.js"></script></body></html>

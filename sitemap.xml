@@ -83,6 +83,22 @@
     <image:image><image:loc>https://ibrahim-dev.me/articles/assets/rope/cover.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://ibrahim-dev.me/articles/information-flow/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/information-flow/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/information-flow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/information-flow/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ibrahim-dev.me/ar/articles/information-flow/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/information-flow/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-dev.me/ar/articles/information-flow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-dev.me/articles/information-flow/" />
+    <image:image><image:loc>https://ibrahim-dev.me/articles/assets/information-flow/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://ibrahim-dev.me/articles/voice-ai-engineering/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-dev.me/articles/voice-ai-engineering/" />
