@@ -9,17 +9,6 @@
     return;
   }
 
-  // Keep previously shared links working with the standalone app.
-  if (location.pathname === "/" || location.pathname === "/ar/") {
-    function openTimeprint() {
-      if (location.hash.toLowerCase() !== "#timeprint") return false;
-      location.replace("/timeprint/");
-      return true;
-    }
-    window.addEventListener("hashchange", openTimeprint);
-    if (openTimeprint()) return;
-  }
-
   function menu(open) {
     document.body.classList.toggle("menu-open", open);
     button.setAttribute("aria-expanded", String(open));
