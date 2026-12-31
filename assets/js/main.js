@@ -9,6 +9,44 @@
     return;
   }
 
+  // Serve Timeprint from ChatGPT Sites without leaving the portfolio URL.
+  if (location.pathname === "/" || location.pathname === "/ar/") {
+    const originalTitle = document.title;
+    const routeStyle = document.createElement("style");
+    routeStyle.textContent = `
+      html, body { overflow: hidden !important; }
+      body > :not(#timeprint-app) { display: none !important; }
+      #timeprint-app {
+        display: block; position: fixed; inset: 0; z-index: 10000;
+        width: 100%; height: 100%; max-width: none; border: 0;
+        background: #FAFBF9; color-scheme: normal;
+      }
+    `;
+    let frame;
+    function showTimeprint() {
+      if (location.hash.toLowerCase() === "#timeprint") {
+        if (frame) return;
+        frame = document.createElement("iframe");
+        frame.id = "timeprint-app";
+        frame.title = "أثر الزمن | Timeprint";
+        frame.allow = "web-share";
+        frame.src = "https://timeprint-ia.perkydrape16.chatgpt.site/";
+        document.title = frame.title;
+        document.head.append(routeStyle);
+        document.body.append(frame);
+        frame.focus({ preventScroll: true });
+      } else if (frame) {
+        frame.remove();
+        frame = null;
+        routeStyle.remove();
+        document.title = originalTitle;
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+      }
+    }
+    window.addEventListener("hashchange", showTimeprint);
+    showTimeprint();
+  }
+
   function menu(open) {
     document.body.classList.toggle("menu-open", open);
     button.setAttribute("aria-expanded", String(open));
