@@ -1,3 +1,58 @@
+// Timeprint is hosted independently; only the explicit homepage hash mounts it.
+(() => {
+  const url = "https://timeprint-life-weeks.perkydrape16.chatgpt.site/";
+  let view = null;
+  let previous = null;
+  function syncTimeprint() {
+    const active = (location.pathname === "/" || location.pathname === "/ar/") && location.hash === "#timeprint";
+    if (!active) {
+      if (!view) return;
+      view.remove();
+      view = null;
+      for (const [node, wasInert] of previous.nodes) node.inert = wasInert;
+      document.body.style.overflow = previous.overflow;
+      document.title = previous.title;
+      previous = null;
+      return;
+    }
+    if (view) return;
+    const arabic = document.documentElement.lang === "ar";
+    previous = { title: document.title, overflow: document.body.style.overflow,
+      nodes: Array.from(document.body.children, node => [node, node.inert]) };
+    view = document.createElement("section");
+    view.setAttribute("aria-label", "Timeprint");
+    view.id = "timeprint-view";
+    view.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;background:#FAFBF9;color:#172028";
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex-wrap:wrap;border-bottom:1px solid #d8dfdb;background:#FAFBF9;font:600 14px/1.5 system-ui,sans-serif";
+    const home = document.createElement("a");
+    home.href = "#top";
+    home.textContent = arabic ? "العودة إلى موقع إبراهيم" : "Back to Ibrahim's website";
+    home.style.cssText = "color:#172028;text-decoration:underline";
+    const direct = document.createElement("a");
+    direct.href = url;
+    direct.target = "_blank";
+    direct.rel = "noopener noreferrer";
+    direct.textContent = arabic ? "فتح Timeprint مباشرة" : "Open Timeprint directly";
+    direct.style.cssText = "color:#172028;text-decoration:underline";
+    bar.append(home, direct);
+    const iframe = document.createElement("iframe");
+    iframe.title = "Timeprint | أثر الزمن";
+    iframe.src = url;
+    iframe.referrerPolicy = "no-referrer";
+    iframe.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-downloads allow-popups");
+    iframe.style.cssText = "width:100%;flex:1;min-height:0;border:0;display:block";
+    view.append(bar, iframe);
+    for (const [node] of previous.nodes) node.inert = true;
+    document.body.style.overflow = "hidden";
+    document.body.append(view);
+    document.title = "Timeprint | أثر الزمن — Ibrahim Alobaid";
+    home.focus({preventScroll:true});
+  }
+  window.addEventListener("hashchange", syncTimeprint);
+  syncTimeprint();
+})();
+
 (() => {
   const nav = document.getElementById("nav");
   const button = document.getElementById("menu-btn");
